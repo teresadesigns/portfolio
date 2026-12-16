@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
+import { Gallery, type GalleryPiece } from "@/components/gallery";
 
 export const metadata: Metadata = {
   title: "Playground",
@@ -7,14 +8,7 @@ export const metadata: Metadata = {
     "Visual design work by Teresa Yeh: illustration, packaging, key visuals, color planning, and interface design.",
 };
 
-type Piece = {
-  src: string;
-  alt: string;
-  title: string;
-  caption: string;
-};
-
-const pieces: Piece[] = [
+const pieces: GalleryPiece[] = [
   {
     src: "/playground/pebble.jpg",
     alt: "A small tan pebble strapped into an open palm, with haptic, light, warmth and cooling levels shown below",
@@ -80,41 +74,7 @@ export default function PlaygroundPage() {
 
       <section>
         <Container size="wide">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-              gap: "var(--spacing-block) var(--spacing-element)",
-            }}
-          >
-            {pieces.map((piece) => (
-              <figure key={piece.src} style={{ margin: 0 }}>
-                <a href={piece.src} target="_blank" rel="noopener noreferrer" style={{ display: "block" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={piece.src}
-                    alt={piece.alt}
-                    loading="lazy"
-                    style={{
-                      width: "100%",
-                      aspectRatio: "4 / 3",
-                      objectFit: "cover",
-                      objectPosition: "top",
-                      display: "block",
-                      borderRadius: "4px",
-                      border: "1px solid var(--border)",
-                    }}
-                  />
-                </a>
-                <figcaption style={{ marginTop: "var(--spacing-inline)" }}>
-                  <p style={{ fontWeight: 600 }}>{piece.title}</p>
-                  <p style={{ marginTop: "0.25rem", color: "var(--foreground-muted)", lineHeight: 1.6 }}>
-                    {piece.caption}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <Gallery pieces={pieces} />
         </Container>
       </section>
     </>

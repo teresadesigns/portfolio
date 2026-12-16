@@ -1,0 +1,141 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+
+export type GalleryPiece = {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+};
+
+export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const close = useCallback(() => setOpen(null), []);
+  const step = useCallback(
+    (d: number) => setOpen((i) => (i === null ? i : (i + d + pieces.length) % pieces.length)),
+    [pieces.length],
+  );
+
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open, close, step]);
+
+  const piece = open === null ? null : pieces[open];
+  const navBtn: React.CSSProperties = {
+    background: "rgba(255,255,255,0.12)",
+    color: "#fff",
+    border: "none",
+    borderRadius: "999px",
+    width: 44,
+    height: 44,
+    fontSize: 20,
+    cursor: "pointer",
+  };
+
+  return (
+    <>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+          gap: "var(--spacing-block) var(--spacing-element)",
+        }}
+      >
+        {pieces.map((p, i) => (
+          <figure key={p.src} style={{ margin: 0 }}>
+            <button
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-label={`View ${p.title} larger`}
+              className="gallery-thumb"
+              style={{ display: "block", width: "100%", padding: 0, border: "none", background: "none", cursor: "zoom-in" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.src}
+                alt={p.alt}
+                loading="lazy"
+                style={{
+                  width: "100%",
+                  aspectRatio: "4 / 3",
+                  objectFit: "cover",
+                  objectPosition: "top",
+                  display: "block",
+                  borderRadius: "4px",
+                  border: "1px solid var(--border)",
+                }}
+              />
+            </button>
+            <figcaption style={{ marginTop: "var(--spacing-inline)" }}>
+              <p style={{ fontWeight: 600 }}>{p.title}</p>
+              <p style={{ marginTop: "0.25rem", color: "var(--foreground-muted)", lineHeight: 1.6 }}>{p.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      {piece && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={piece.title}
+          onClick={close}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 100,
+            background: "rgba(20,20,20,0.92)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "24px",
+            gap: "16px",
+          }}
+        >
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Close"
+            autoFocus
+            style={{ ...navBtn, position: "absolute", top: 16, right: 16 }}
+          >
+            ×
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={piece.src}
+            alt={piece.alt}
+            onClick={(e) => e.stopPropagation()}
+            style={{ maxWidth: "min(1200px, 100%)", maxHeight: "72vh", objectFit: "contain", borderRadius: "4px" }}
+          />
+          <div onClick={(e) => e.stopPropagation()} style={{ color: "#eee", maxWidth: "70ch", textAlign: "center" }}>
+            <p style={{ fontWeight: 600, color: "#fff" }}>{piece.title}</p>
+            <p style={{ marginTop: "0.25rem", color: "#c8c8c8", lineHeight: 1.6 }}>{piece.caption}</p>
+          </div>
+          <div onClick={(e) => e.stopPropagation()} style={{ display: "flex", gap: "12px" }}>
+            <button type="button" onClick={() => step(-1)} aria-label="Previous" style={navBtn}>
+              ←
+            </button>
+            <button type="button" onClick={() => step(1)} aria-label="Next" style={navBtn}>
+              →
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
