@@ -26,7 +26,9 @@ export function CaseStudyHeader({ title, role, timeline, team, tags }: CaseStudy
           </>
         )}
       </div>
-      <Tags items={tags} />
+      <div style={{ marginTop: "28px" }}>
+        <Tags items={tags} />
+      </div>
     </header>
   );
 }
