@@ -6,7 +6,7 @@ export function Footer() {
     <footer style={{
       borderTop: "1px solid var(--border)",
       marginTop: "50px",
-      padding: "var(--spacing-block) 0",
+      padding: "var(--spacing-block) var(--page-padding-x)",
     }}>
       <Container size="wide">
         <div style={{

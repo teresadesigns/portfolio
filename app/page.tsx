@@ -3,7 +3,7 @@ import { Container } from "@/components/container";
 
 export default function Home() {
   return (
-    <div style={{ "--spacing-section": "170px" } as React.CSSProperties}>
+    <div className="home-page" style={{ "--spacing-section": "170px" } as React.CSSProperties}>
       {/* Hero / Introduction */}
       <section id="hero">
         <Container size="wide">
@@ -21,7 +21,7 @@ export default function Home() {
           <h1
             style={{
               fontFamily: "var(--font-inter)",
-              fontSize: "50px",
+              fontSize: "clamp(30px, 5vw, 50px)",
               fontWeight: 600,
               color: "#525252",
               lineHeight: "normal",
@@ -30,7 +30,7 @@ export default function Home() {
               maxWidth: "1096px",
             }}
           >
-            studies what stands between<br />
+            studies what stands between{" "}<br className="br-desktop" />
             people and the support they need.
           </h1>
           <p
@@ -44,8 +44,8 @@ export default function Home() {
               maxWidth: "827px",
             }}
           >
-            UX Researcher. Currently an MS HCDE student at UW.<br />
-            I focus on healthcare, behavior change, and long-term adoption,<br />
+            UX Researcher. Currently an MS HCDE student at UW.{" "}<br className="br-desktop" />
+            I focus on healthcare, behavior change, and long-term adoption,{" "}<br className="br-desktop" />
             with a background in industrial design and a master&apos;s thesis on swallowing training.
           </p>
           <div style={{ marginTop: "55px" }}>
@@ -56,51 +56,8 @@ export default function Home() {
         </Container>
       </section>
 
-      {/*
-      <section id="what-i-do">
-        <Container>
-          <h2>What I Do / How I Work</h2>
-          <p style={{ marginTop: "var(--spacing-block)" }}>
-            I began my training in industrial design, but working in healthcare and rehabilitation contexts
-            made one thing clear: solutions fail when we don&apos;t deeply understand people, systems, and
-            constraints.
-          </p>
-          <p style={{ marginTop: "var(--spacing-element)" }}>
-            My work today focuses on studying real-world use and translating research insights
-            into thoughtful, feasible solutions that support wellbeing over time.
-          </p>
-          <p style={{ marginTop: "var(--spacing-block)", color: "var(--foreground-muted)" }}>
-            In practice, my work typically involves:
-          </p>
-          <div style={{ marginTop: "var(--spacing-element)", display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
-            <div>
-              <h3>Research grounded in real contexts</h3>
-              <p style={{ marginTop: "var(--spacing-inline)" }}>
-                I study behavior, motivation, and experience in context using mixed methods, especially in
-                healthcare, rehabilitation, and life transitions.
-              </p>
-            </div>
-            <div>
-              <h3>From insight to feasible solutions</h3>
-              <p style={{ marginTop: "var(--spacing-inline)" }}>
-                I translate research insights into concepts and systems that are practical, usable, and
-                grounded in real-world constraints.
-              </p>
-            </div>
-            <div>
-              <h3>Alignment across disciplines</h3>
-              <p style={{ marginTop: "var(--spacing-inline)" }}>
-                I work closely with designers, engineers, and clinicians to align perspectives and move
-                complex work forward with clarity.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-      */}
-
       {/* Selected Work */}
-      <section id="selected-work" style={{ marginTop: "200px" }}>
+      <section id="selected-work" style={{ marginTop: "clamp(100px, 20vw, 200px)" }}>
         <Container size="wide">
           <p
             style={{
@@ -123,7 +80,7 @@ export default function Home() {
               <div
                 style={{
                   width: "100%",
-                  height: "546px",
+                  height: "clamp(220px, 48.75vw, 546px)",
                   background: "#E8E8E8",
                   borderRadius: "4px",
                   marginTop: "50px",
@@ -147,13 +104,10 @@ export default function Home() {
             </Link>
           </article>
 
-          {/* Deskes + Coming Soon — 2-column grid */}
+          {/* Deskes — full-width card */}
           <div
             style={{
               marginTop: "0px",
-              display: "grid",
-              gridTemplateColumns: "721fr 423fr",
-              gap: "50px",
             }}
           >
             {/* Deskes */}
@@ -162,7 +116,7 @@ export default function Home() {
                 <div
                   style={{
                     width: "100%",
-                    height: "546px",
+                    height: "clamp(220px, 48.75vw, 546px)",
                     background: "#E8E8E8",
                     borderRadius: "4px",
                     marginTop: "50px",
@@ -180,26 +134,6 @@ export default function Home() {
               </Link>
             </article>
 
-            {/* Coming soon placeholder */}
-            <article>
-              <div
-                style={{
-                  width: "100%",
-                  height: "546px",
-                  background: "#E8E8E8",
-                  borderRadius: "4px",
-                  marginTop: "50px",
-                }}
-              />
-              <div style={{ marginTop: "15px", maxWidth: "650px" }}>
-                <p style={{ fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252", fontWeight: 600, letterSpacing: "-0.2px" }}>
-                  Untitled Study
-                </p>
-                <p style={{ marginTop: "0px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252", letterSpacing: "-0.2px", lineHeight: 1.5 }}>
-                  In progress — details coming soon.
-                </p>
-              </div>
-            </article>
           </div>
 
           <div style={{ marginTop: "90px" }} />
@@ -236,7 +170,7 @@ export default function Home() {
               textAlign: "center",
               color: "#525252",
               textTransform: "uppercase",
-              marginTop: "300px",
+              marginTop: "clamp(140px, 25vw, 300px)",
               marginBottom: "0px",
             }}
           >
@@ -265,7 +199,7 @@ export default function Home() {
       {/* Playground Teaser */}
       <section
         id="playground-teaser"
-        style={{ position: "relative", overflow: "hidden", marginTop: "300px" }}
+        style={{ position: "relative", overflow: "hidden", marginTop: "clamp(140px, 25vw, 300px)" }}
       >
         <Container size="wide">
           {/* Decorative oval */}
@@ -283,20 +217,20 @@ export default function Home() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                width: "660px",
-                height: "260px",
+                width: "min(660px, 100%)",
+                aspectRatio: "660 / 260",
                 borderRadius: "50%",
                 border: "1px solid #6E6E6E",
               }}
             >
               <span
                 style={{
-                  width: "520px",
+                  width: "min(520px, 80%)",
                   height: "25px",
                   color: "#9B9B9B",
                   textAlign: "center",
                   fontFamily: "var(--font-inter)",
-                  fontSize: "80px",
+                  fontSize: "clamp(40px, 10vw, 80px)",
                   fontWeight: 400,
                   lineHeight: "30px",
                   letterSpacing: "-1.6px",
@@ -309,11 +243,12 @@ export default function Home() {
 
           {/* Self portrait + more? */}
           <div
+            className="playground-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "785fr 415fr",
               gap: "var(--spacing-block)",
-              marginTop: "calc(var(--spacing-block) + 170px)",
+              marginTop: "calc(var(--spacing-block) + clamp(60px, 15vw, 170px))",
               alignItems: "center",
             }}
           >
@@ -323,10 +258,10 @@ export default function Home() {
                 aria-hidden="true"
                 style={{
                   position: "absolute",
-                  top: "calc(-1 * (var(--spacing-block) + 170px))",
+                  top: "calc(-1 * (var(--spacing-block) + clamp(60px, 15vw, 170px)))",
                   left: 0,
                   fontFamily: "var(--font-jomhuria)",
-                  fontSize: "600px",
+                  fontSize: "clamp(240px, 50vw, 600px)",
                   fontWeight: 400,
                   color: "#B9B9B9",
                   textAlign: "center",
@@ -341,7 +276,7 @@ export default function Home() {
               </span>
               <div
                 style={{
-                  height: "917px",
+                  height: "clamp(420px, 76.5vw, 917px)",
                   background: "#E8E8E8",
                   borderRadius: "4px",
                   display: "flex",
@@ -367,7 +302,7 @@ export default function Home() {
                     key={char}
                     style={{
                       fontFamily: "var(--font-jomhuria)",
-                      fontSize: "200px",
+                      fontSize: "clamp(90px, 16.7vw, 200px)",
                       fontWeight: 400,
                       color: "#B9B9B9",
                       textAlign: "center",
@@ -391,7 +326,7 @@ export default function Home() {
       </section>
 
       {/* Closing / CTA */}
-      <section id="closing" style={{ marginTop: "250px" }}>
+      <section id="closing" style={{ marginTop: "clamp(120px, 21vw, 250px)" }}>
         <Container size="wide">
           <p
             style={{
@@ -402,7 +337,10 @@ export default function Home() {
               textAlign: "center",
             }}
           >
-            Still curious about [ teresa ]? Let&apos;s connect!
+            Still curious about [ teresa ]?{" "}
+            <a href="mailto:chyeh12@uw.edu" style={{ color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "5px" }}>
+              Let&apos;s connect!
+            </a>
           </p>
         </Container>
       </section>

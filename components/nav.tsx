@@ -5,7 +5,7 @@ export function Nav() {
   return (
     <nav style={{
       borderBottom: "1px solid var(--border)",
-      padding: "var(--spacing-element) 0"
+      padding: "var(--spacing-element) var(--page-padding-x)"
     }}>
       <Container size="wide">
         <div style={{
@@ -28,8 +28,10 @@ export function Nav() {
             [t]
           </Link>
 
-          <ul style={{
+          <ul className="nav-links" style={{
             display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "flex-end",
             gap: "var(--spacing-block)",
             alignItems: "center"
           }}>
