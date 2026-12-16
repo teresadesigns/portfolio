@@ -49,10 +49,10 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <p style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", marginBottom: "var(--spacing-inline)" }}>
-            Master's Thesis Case Study
+            Master&apos;s Thesis Case Study
           </p>
           <h1 style={{ maxWidth: "18ch" }}>
-            The Adoption Gap: Why Older Adults Don't Keep Training?
+            The Adoption Gap: Why Older Adults Don&apos;t Keep Training?
           </h1>
         </Container>
       </section>
@@ -188,10 +188,10 @@ export default function CTARCaseStudy() {
               </p>
               <p>
                 That raised the <strong>research question</strong> I kept coming back to: what actually
-                drives an older adult to keep doing a preventive exercise that doesn't yet feel necessary?
+                drives an older adult to keep doing a preventive exercise that doesn&apos;t yet feel necessary?
               </p>
               <p>
-                I didn't want to answer that question from the outside. So I used the system itself as a
+                I didn&apos;t want to answer that question from the outside. So I used the system itself as a
                 research instrument: building a gamified, biofeedback-enabled CTAR device to create the
                 conditions where I could study engagement, motivation, and long-term use intent in a
                 realistic context.
@@ -354,11 +354,11 @@ export default function CTARCaseStudy() {
                   </li>
                   <li>
                     Conducted qualitative interviews alongside the questionnaire to surface patterns the
-                    model alone couldn't capture.
+                    model alone couldn&apos;t capture.
                   </li>
                   <li>
                     Applied <strong>PLS-SEM</strong> (structural equation modeling, via SmartPLS) rather
-                    than covariance-based SEM. PLS-SEM is built for smaller sample sizes like this study's
+                    than covariance-based SEM. PLS-SEM is built for smaller sample sizes like this study&apos;s
                     n=30, while still letting me test how multiple latent variables jointly shape an outcome,
                     rather than examining predictors in isolation.
                   </li>
@@ -443,7 +443,7 @@ export default function CTARCaseStudy() {
             <p style={labelStyle}>Reflections & Next Steps</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
-                The gap between design intent and user reality wasn't a failure, it was diagnostic. It
+                The gap between design intent and user reality wasn&apos;t a failure, it was diagnostic. It
                 clarified the actual design problem: not building a better training device, but designing
                 for the full adoption journey and lifestyle fit.
               </p>
@@ -451,7 +451,7 @@ export default function CTARCaseStudy() {
               <ul style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-inline)", paddingLeft: "1.25rem" }}>
                 <li>
                   Run <strong>longitudinal testing</strong> over weeks or months, and triangulate the
-                  questionnaire's attitudinal data against behavioral data, the gameplay and biofeedback
+                  questionnaire&apos;s attitudinal data against behavioral data, the gameplay and biofeedback
                   logs the system already captures, rather than relying on self-reported intent alone.
                   Intent and long-term adherence are different things, and behavioral data would close
                   that gap.
@@ -490,7 +490,7 @@ export default function CTARCaseStudy() {
               <li>Received an &ldquo;Excellent&rdquo; rating in a government-funded research project</li>
               <li>
                 Found that device confidence mattered less for adoption than existing health identity,
-                an explanation the SEM data alone couldn't have provided
+                an explanation the SEM data alone couldn&apos;t have provided
               </li>
             </ul>
           </div>
@@ -505,18 +505,18 @@ export default function CTARCaseStudy() {
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
                 This project is where I learned what it actually means to mix methods. The SEM told me
-                which variables mattered, and which didn't: intrinsic motivation was the strongest
+                which variables mattered, and which didn&apos;t: intrinsic motivation was the strongest
                 predictor of long-term use, while self-efficacy, which I expected to be a strong driver,
-                came out weak and negative. On its own, that's just a number. The interviews told me
-                why: for this population, self-efficacy wasn't about confidence in the device. It was
+                came out weak and negative. On its own, that&apos;s just a number. The interviews told me
+                why: for this population, self-efficacy wasn&apos;t about confidence in the device. It was
                 about whether someone already saw themselves as a person who takes preventive action at
                 all. That gap between what the model predicted and what the interviews explained is what
                 shaped the design guidelines I propose in Reflections & Next Steps, away from interface
                 polish and toward the trust infrastructure and service context surrounding the device.
               </p>
               <p>
-                A well-researched, theoretically grounded design can still encode the researcher's
-                assumptions rather than the user's reality. Rigor isn't a guarantee of fit. Getting to
+                A well-researched, theoretically grounded design can still encode the researcher&apos;s
+                assumptions rather than the user&apos;s reality. Rigor isn&apos;t a guarantee of fit. Getting to
                 fit means staying genuinely curious about the gap between the model and the person, and
                 treating that gap as the most important data.
               </p>

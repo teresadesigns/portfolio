@@ -83,6 +83,7 @@ export default function PlaygroundPage() {
             {pieces.map((piece) => (
               <figure key={piece.src} style={{ margin: 0 }}>
                 <a href={piece.src} target="_blank" rel="noopener noreferrer" style={{ display: "block" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={piece.src}
                     alt={piece.alt}
