@@ -1,88 +1,95 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/container";
+
+export const metadata: Metadata = {
+  title: "Work",
+  description: "Case studies in UX research for healthcare, behavior change and long-term adoption.",
+};
+
+// Titles, descriptions and tags match the homepage Selected Work cards.
+const projects = [
+  {
+    href: "/work/ctar-training",
+    title: "Preventive Swallowing Training Interaction System (CTAR)",
+    meta: "Lead UX Researcher & Interaction Designer · Master's thesis",
+    description:
+      "Investigating how flow-informed interaction design influences engagement and continuous intention to use in preventive swallowing training.",
+    tags: "Research design · Moderated user testing · SEM analysis · Contextual observation · Interdisciplinary collaboration",
+    image: null,
+    alt: "",
+  },
+  {
+    href: "/work/deskes",
+    title: "Də'skəs Usability Study",
+    meta: "UX Researcher · Jan 2026 – Mar 2026",
+    description:
+      "End-to-end usability evaluation of a mental wellness social platform for young people in Kenya.",
+    tags: "Usability testing · Think-aloud · SUS · Cross-cultural research · Severity rating",
+    image: "/work/deskes/cover.jpg",
+    alt: "Də'skəs home page with activity feed and AI assistant, tested in the study",
+  },
+  {
+    href: "/work/spendsense",
+    title: "SpendSense: a budget you can recover from",
+    meta: "UX Researcher · 10 weeks, UW HCDE",
+    description:
+      "A budgeting app that helps early-career professionals rebalance after overspending, without guilt.",
+    tags: "Survey & interviews · Synthesis · Usability testing · Rebalance flow design",
+    image: "/work/spendsense/hero.jpg",
+    alt: "SpendSense app screens: goal setting, visual tracking, budget rebalance, and personalized support",
+  },
+];
+
+const text = { fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252", letterSpacing: "-0.2px", lineHeight: 1.5 };
 
 export default function WorkPage() {
   return (
     <>
       <section>
-        <Container>
+        <Container size="wide">
           <h1>Work</h1>
           <p style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)" }}>
-            Case studies exploring research, design, and systems thinking.
+            Case studies in UX research for healthcare, behavior change, and long-term adoption.
           </p>
         </Container>
       </section>
 
-      {/* Featured Case Studies */}
       <section>
-        <Container>
-          <h2>Featured case studies</h2>
-
-          <div style={{ marginTop: "var(--spacing-block)", display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
-            <article style={{ paddingTop: "var(--spacing-block)", borderTop: "1px solid var(--border)" }}>
-              <h3>
-                <Link href="/work/ctar-training">Preventive Swallowing-Strength Training System (CTAR)</Link>
-              </h3>
-              <p style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)", fontSize: "0.875rem" }}>
-                Lead UX Researcher & Interaction Designer | Feb 2024 – Jun 2024
-              </p>
-              <p style={{ marginTop: "var(--spacing-element)" }}>
-                Investigating how flow-informed interaction design influences engagement and continuous
-                intention to use in preventive swallowing training for adults 50+.
-              </p>
-              <ul style={{ marginTop: "var(--spacing-element)", display: "flex", gap: "var(--spacing-inline)", flexWrap: "wrap", listStyle: "none", padding: 0 }}>
-                <li style={{ fontSize: "0.875rem", color: "var(--foreground-muted)" }}>UX Research</li>
-                <li style={{ fontSize: "0.875rem", color: "var(--foreground-muted)" }}>Health Innovation</li>
-                <li style={{ fontSize: "0.875rem", color: "var(--foreground-muted)" }}>Mixed Methods</li>
-              </ul>
+        <Container size="wide">
+          {projects.map((p) => (
+            <article key={p.href} style={{ marginBottom: "90px" }}>
+              <Link href={p.href} className="work-card" style={{ display: "block", borderBottom: "none", color: "inherit" }}>
+                <div
+                  style={{
+                    width: "100%",
+                    height: "clamp(220px, 48.75vw, 546px)",
+                    background: "#E8E8E8",
+                    borderRadius: "4px",
+                    overflow: "hidden",
+                  }}
+                >
+                  {p.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={p.image}
+                      alt={p.alt}
+                      loading="lazy"
+                      style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }}
+                    />
+                  )}
+                </div>
+                <div style={{ marginTop: "15px", maxWidth: "650px" }}>
+                  <p style={{ ...text, fontWeight: 600 }}>{p.title}</p>
+                  <p style={{ ...text, fontSize: "14px", color: "#6E6E6E" }}>{p.meta}</p>
+                  <p style={{ ...text, marginTop: "6px" }}>{p.description}</p>
+                  <div className="work-card-tags">
+                    <p style={{ ...text, marginTop: "10px", color: "#6E6E6E" }}>{p.tags}</p>
+                  </div>
+                </div>
+              </Link>
             </article>
-
-            <article style={{ paddingTop: "var(--spacing-block)", borderTop: "1px solid var(--border)" }}>
-              <h3>
-                <Link href="/work/deskes">Də&apos;skəs Usability Study</Link>
-              </h3>
-              <p style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)", fontSize: "0.875rem" }}>
-                UX Researcher | Jan 2026 – Mar 2026
-              </p>
-              <p style={{ marginTop: "var(--spacing-element)" }}>
-                End-to-end usability evaluation of a mental wellness social platform for young people
-                in Kenya, surfacing critical barriers to engagement, trust, and content discovery.
-              </p>
-              <ul style={{ marginTop: "var(--spacing-element)", display: "flex", gap: "var(--spacing-inline)", flexWrap: "wrap", listStyle: "none", padding: 0 }}>
-                <li style={{ fontSize: "0.875rem", color: "var(--foreground-muted)" }}>UX Research</li>
-                <li style={{ fontSize: "0.875rem", color: "var(--foreground-muted)" }}>Health Tech</li>
-                <li style={{ fontSize: "0.875rem", color: "var(--foreground-muted)" }}>Mixed Methods</li>
-              </ul>
-            </article>
-
-            <article style={{ paddingTop: "var(--spacing-block)", borderTop: "1px solid var(--border)" }}>
-              <h3>
-                <Link href="/work/spendsense">SpendSense: a budget you can recover from</Link>
-              </h3>
-              <p style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)", fontSize: "0.875rem" }}>
-                UX Researcher | 10 weeks, UW HCDE
-              </p>
-              <p style={{ marginTop: "var(--spacing-element)" }}>
-                Most budgeting tools make you feel guilty when you slip. SpendSense helps early-career
-                professionals rebalance and keep going.
-              </p>
-              <ul style={{ marginTop: "var(--spacing-element)", display: "flex", gap: "var(--spacing-inline)", flexWrap: "wrap", listStyle: "none", padding: 0 }}>
-                <li style={{ fontSize: "0.875rem", color: "var(--foreground-muted)" }}>UX Research</li>
-                <li style={{ fontSize: "0.875rem", color: "var(--foreground-muted)" }}>Fintech</li>
-                <li style={{ fontSize: "0.875rem", color: "var(--foreground-muted)" }}>Mobile</li>
-              </ul>
-            </article>
-          </div>
-        </Container>
-      </section>
-
-      {/* Other Projects */}
-      <section>
-        <Container>
-          <h2>Other projects</h2>
-
-          <div style={{ marginTop: "var(--spacing-block)", display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
-          </div>
+          ))}
         </Container>
       </section>
     </>

@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# teresayeh.xyz
 
-## Getting Started
+Portfolio site of Teresa Yeh, UX Researcher (MS HCDE, University of Washington). Live at **[www.teresayeh.xyz](https://www.teresayeh.xyz)**.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19 and Tailwind CSS v4. Hosted on Vercel, which deploys every push to `main`.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before pushing, check that it builds and lints cleanly:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm build
+pnpm lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+| Path | What it is |
+| --- | --- |
+| `app/page.tsx` | Homepage: hero, Selected Work cards, Thinking Out Loud, Playground teaser |
+| `app/work/page.tsx` | Work index |
+| `app/work/ctar-training/` | CTAR case study (master's thesis) |
+| `app/work/deskes/` | Də'skəs usability study |
+| `app/work/spendsense/` | SpendSense case study |
+| `app/work/project-4/` | Older backup of the CTAR case study (not linked) |
+| `app/about/`, `app/playground/`, `app/thinking/` | About, visual work gallery, writing (coming soon) |
+| `app/layout.tsx` | Site title, description and link-preview metadata |
+| `app/opengraph-image.tsx` | Generated link-preview image |
+| `app/globals.css` | Colors, spacing variables, mobile rules |
+| `components/` | Nav, footer, container and case-study header |
+| `public/work/<project>/` | Case study images |
+| `public/playground/` | Playground gallery images |
 
-To learn more about Next.js, take a look at the following resources:
+Unknown `/work/<slug>` and `/thinking/<slug>` URLs return a 404 page.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding or updating content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **New case study:** copy `app/work/spendsense/page.tsx` into a new folder under `app/work/`, put its images in `public/work/<name>/`, then add a card in `app/page.tsx` and an entry in `app/work/page.tsx`.
+- **Images:** use JPGs around 1600–2400px wide and under about 400 KB.
+- **Resume:** add a public version (no phone number or personal email) at `public/resume.pdf`, then re-enable the commented-out link in `app/about/page.tsx`.
+- **Page titles:** each page exports `metadata.title`; the layout adds " · Teresa Yeh".
 
-## Deploy on Vercel
+## Style
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Inter for text, Jomhuria for the bracketed `[t]` wordmark, ClashGrotesk (`app/fonts/`) available. Text colors are `#525252` and `#6E6E6E`; keep lighter greys like `#B9B9B9` for decorative elements only, because they're too faint to read as text.
