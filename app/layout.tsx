@@ -36,7 +36,7 @@ const siteDescription =
   "UX Researcher studying what stands between people and the support they need. MS HCDE at UW; healthcare, behavior change, long-term adoption.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://teresayeh.xyz"),
+  metadataBase: new URL("https://www.teresayeh.xyz"),
   title: {
     default: "Teresa Yeh — UX Researcher",
     template: "%s · Teresa Yeh",
@@ -45,12 +45,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Teresa Yeh — UX Researcher",
     description: siteDescription,
-    url: "https://teresayeh.xyz",
+    url: "https://www.teresayeh.xyz",
     siteName: "Teresa Yeh",
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Teresa Yeh — UX Researcher",
     description: siteDescription,
   },

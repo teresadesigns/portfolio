@@ -53,7 +53,7 @@ export function Footer() {
           <nav style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>
             <Link href="/"          style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>Home</Link>
             <Link href="/work"      style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>Work</Link>
-            <Link href="/thinking"  style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>Thoughts</Link>
+            <Link href="/thinking"  style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>Thinking</Link>
             <Link href="/about"     style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>About</Link>
             <Link href="/playground" style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>Playground</Link>
           </nav>

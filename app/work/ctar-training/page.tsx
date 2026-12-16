@@ -57,26 +57,6 @@ export default function CTARCaseStudy() {
         </Container>
       </section>
 
-      {/* ── HERO IMAGE ── */}
-      <section>
-        <Container size="wide">
-          <div style={{
-            width: "100%",
-            aspectRatio: "16 / 7",
-            background: "var(--border)",
-            borderRadius: "4px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "var(--foreground-muted)",
-            fontSize: "0.875rem",
-            marginTop: "var(--spacing-block)",
-          }}>
-            [Hero image: system in use]
-          </div>
-        </Container>
-      </section>
-
       {/* ── METADATA BAND ── */}
       <section>
         <Container size="wide">
@@ -106,6 +86,54 @@ export default function CTARCaseStudy() {
         </Container>
       </section>
 
+      {/* ── TL;DR ── */}
+      <section>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
+            <h2 style={{ ...labelStyle, fontWeight: 400 }}>TL;DR</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)", minWidth: 0 }}>
+              <div>
+                <h3>Question</h3>
+                <p style={{ marginTop: "var(--spacing-inline)" }}>
+                  What drives an older adult to keep doing a preventive exercise that doesn&rsquo;t yet feel
+                  necessary?
+                </p>
+              </div>
+              <div>
+                <h3>Participants &amp; methods</h3>
+                <p style={{ marginTop: "var(--spacing-inline)" }}>
+                  30 adults 50+ with no diagnosed swallowing difficulty, recruited through community centers.
+                  They used a gamified, biofeedback CTAR device I built as a research instrument, then took a
+                  27-item questionnaire and qualitative interviews. Analyzed with PLS-SEM.
+                </p>
+              </div>
+              <div>
+                <h3>Key finding</h3>
+                <p style={{ marginTop: "var(--spacing-inline)" }}>
+                  Intrinsic motivation, not self-efficacy, was the strongest predictor of long-term use;
+                  self-efficacy came out weak and negative. Interviews explained why: what mattered was whether
+                  someone already saw themselves as a person who takes preventive health action.
+                </p>
+              </div>
+              <div>
+                <h3>Impact</h3>
+                <p style={{ marginTop: "var(--spacing-inline)" }}>
+                  Presented at IEEE-ICASI 2025 and the Journal of Design 2024 conference, Taiwan. Received an
+                  &ldquo;Excellent&rdquo; rating in a government-funded research project.
+                </p>
+              </div>
+              <div>
+                <h3>My role</h3>
+                <p style={{ marginTop: "var(--spacing-inline)" }}>
+                  Lead UX Researcher. I led the research and design end to end across five phases, from
+                  framing and instrument design to data collection and PLS-SEM analysis.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* ── OVERVIEW ── */}
       <section>
         <Container size="wide">
@@ -113,22 +141,32 @@ export default function CTARCaseStudy() {
             <p style={labelStyle}>Overview</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
               <div>
-                <p style={metaLabelStyle}>OUTCOME</p>
+                <p style={metaLabelStyle}>METHODS</p>
+                <p>
+                  Literature review, expert interviews, theory-driven measurement model, 27-item survey (n=30),
+                  qualitative interviews, PLS-SEM
+                </p>
+              </div>
+              <div>
+                <p style={metaLabelStyle}>CONTEXT</p>
                 <p>
                   Preventive training device for dysphagia (swallowing difficulty), designed for adults 50+,
-                  targeting the window before symptom onset. The core challenge: what drives someone to keep
-                  doing a preventive exercise that doesn't yet feel necessary?
+                  before symptom onset
                 </p>
               </div>
               <div>
-                <p style={metaLabelStyle}>APPROACH</p>
+                <p style={metaLabelStyle}>THE FINDING</p>
                 <p>
-                  Used the system itself as a research instrument: a gamified, biofeedback-enabled CTAR device to
-                  study engagement, motivation, and long-term use intent. PLS-SEM analysis (n=30) combined with
-                  qualitative interviews.
+                  My model showed intrinsic motivation, not self-efficacy, as the strongest predictor of
+                  long-term use. I&rsquo;d expected self-efficacy (confidence in using the device) to matter
+                  most; instead it came out weak and negative. Interviews explained why: for this population,
+                  sticking with the system wasn&rsquo;t about confidence in the device, it was about already
+                  seeing themselves as someone who takes preventive health action. That gap between the model
+                  and the interviews became the basis for the design guidelines I propose later in this case
+                  study.
                 </p>
               </div>
-              <div>
+                     <div>
                 <p style={metaLabelStyle}>PRESENTED AT</p>
                 <p>IEEE-ICASI 2025 conference; Journal of Design 2024 conference, Taiwan</p>
               </div>
@@ -227,19 +265,6 @@ export default function CTARCaseStudy() {
                 the game with the sensor-equipped device into one working system and iterated on data
                 calibration.
               </p>
-              <div style={{
-                width: "100%",
-                aspectRatio: "16 / 7",
-                background: "var(--border)",
-                borderRadius: "4px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "var(--foreground-muted)",
-                fontSize: "0.875rem",
-              }}>
-                [System diagram: device to Arduino to game data flow, with my role vs. team contributions]
-              </div>
             </div>
           </div>
         </Container>
@@ -256,19 +281,6 @@ export default function CTARCaseStudy() {
               </p>
               <div className="cs-two-up" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--spacing-block)" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
-                  <div style={{
-                    width: "100%",
-                    aspectRatio: "4 / 3",
-                    background: "var(--border)",
-                    borderRadius: "4px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "var(--foreground-muted)",
-                    fontSize: "0.875rem",
-                  }}>
-                    [Photo: physical device]
-                  </div>
                   <div>
                     <p style={{ fontWeight: 600, marginBottom: "var(--spacing-inline)" }}>Physical device</p>
                     <p style={{ color: "var(--foreground-muted)" }}>
@@ -284,19 +296,6 @@ export default function CTARCaseStudy() {
                   </div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
-                  <div style={{
-                    width: "100%",
-                    aspectRatio: "4 / 3",
-                    background: "var(--border)",
-                    borderRadius: "4px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "var(--foreground-muted)",
-                    fontSize: "0.875rem",
-                  }}>
-                    [Screenshot: game interface]
-                  </div>
                   <div>
                     <p style={{ fontWeight: 600, marginBottom: "var(--spacing-inline)" }}>Game interface</p>
                     <p style={{ color: "var(--foreground-muted)" }}>
@@ -350,7 +349,8 @@ export default function CTARCaseStudy() {
                   </li>
                   <li>
                     Developed and administered a 27-item questionnaire post-use to 30 participants. This
-                    captures self-reported perception and attitude, not observed behavior.
+                    captures self-reported perception and attitude, not observed behavior. I address that
+                    distinction directly in the Reflections section.
                   </li>
                   <li>
                     Conducted qualitative interviews alongside the questionnaire to surface patterns the
@@ -366,22 +366,10 @@ export default function CTARCaseStudy() {
                     Recruited 30 participants independently through neighborhood community centers. Inclusion
                     criteria: age 50+, no diagnosed swallowing difficulty (screened via the{" "}
                     <strong>EAT-10</strong>, a standard 10-item clinical tool for swallowing-difficulty risk;
-                    score of 3+ excluded), no history of head or neck injury or surgery.
+                    a score of 3+ was excluded), no history of head or neck injury or surgery, per speech
+                    therapist guidance.
                   </li>
                 </ul>
-              </div>
-              <div style={{
-                width: "100%",
-                aspectRatio: "16 / 6",
-                background: "var(--border)",
-                borderRadius: "4px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "var(--foreground-muted)",
-                fontSize: "0.875rem",
-              }}>
-                [Diagram: measurement model and research process]
               </div>
             </div>
           </div>
@@ -414,12 +402,12 @@ export default function CTARCaseStudy() {
                   {
                     n: "3",
                     heading: "Medical professionals are the trust gatekeepers.",
-                    body: "Users consistently said they'd adopt the system if a doctor or therapist recommended it. This wasn't skepticism toward the device — it was how this population makes health decisions. The adoption pathway needs to run through clinical relationships, not just consumer appeal."
+                    body: "Users consistently said they'd adopt the system if a doctor or therapist recommended it. This wasn't skepticism toward the device, it was how this population makes health decisions. The adoption pathway needs to run through clinical relationships, not just consumer appeal."
                   },
                   {
                     n: "4",
                     heading: "Setup complexity competed with the actual goal.",
-                    body: `I had assumed engagement was the goal. For most participants, the goal was effortless training that fit an existing routine. Even participants who enjoyed the experience flagged setup as a barrier: "I might need a tech person or my kids to help me." One suggested a simpler mechanical device used while watching TV; another said content matched to personal interests, like classical music, would feel more sustainable. Setup became its own cognitive task, competing with the training goal instead of supporting it.`
+                    body: `I had assumed engagement was the goal. For most participants, the goal was effortless training that fit an existing routine. Even participants who enjoyed the experience flagged setup as a barrier: "I might need a tech person or my kids to help me." One suggested a simpler mechanical device used while watching TV would be more realistic for daily life; another said content matched to personal interests, like classical music, would feel more sustainable. Setup became its own cognitive task, competing with the training goal instead of supporting it.`
                   },
                   {
                     n: "5",
@@ -443,20 +431,6 @@ export default function CTARCaseStudy() {
                   </div>
                 ))}
               </div>
-              <div style={{
-                width: "100%",
-                aspectRatio: "16 / 6",
-                background: "rgba(0,0,0,0.08)",
-                borderRadius: "4px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "var(--foreground-muted)",
-                fontSize: "0.875rem",
-                marginTop: "var(--spacing-block)",
-              }}>
-                [User journey map: motivational entry points, trust pathway, service barriers]
-              </div>
             </div>
           </div>
         </Container>
@@ -469,7 +443,7 @@ export default function CTARCaseStudy() {
             <p style={labelStyle}>Reflections & Next Steps</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
-                The gap between design intent and user reality wasn't a failure — it was diagnostic. It
+                The gap between design intent and user reality wasn't a failure, it was diagnostic. It
                 clarified the actual design problem: not building a better training device, but designing
                 for the full adoption journey and lifestyle fit.
               </p>
@@ -477,8 +451,8 @@ export default function CTARCaseStudy() {
               <ul style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-inline)", paddingLeft: "1.25rem" }}>
                 <li>
                   Run <strong>longitudinal testing</strong> over weeks or months, and triangulate the
-                  questionnaire's attitudinal data against behavioral data — the gameplay and biofeedback
-                  logs the system already captures — rather than relying on self-reported intent alone.
+                  questionnaire's attitudinal data against behavioral data, the gameplay and biofeedback
+                  logs the system already captures, rather than relying on self-reported intent alone.
                   Intent and long-term adherence are different things, and behavioral data would close
                   that gap.
                 </li>
@@ -489,7 +463,7 @@ export default function CTARCaseStudy() {
                 </li>
                 <li>
                   Bring medical professionals into the design process earlier, treating referral and trust
-                  as design requirements — not external factors — and building the clinical handoff into
+                  as design requirements, not external factors, and building the clinical handoff into
                   the system architecture from the start.
                 </li>
                 <li>
@@ -515,7 +489,7 @@ export default function CTARCaseStudy() {
               <li>Presented at IEEE-ICASI 2025 and at the Journal of Design 2024 conference, Taiwan</li>
               <li>Received an &ldquo;Excellent&rdquo; rating in a government-funded research project</li>
               <li>
-                Found that device confidence mattered less for adoption than existing health identity —
+                Found that device confidence mattered less for adoption than existing health identity,
                 an explanation the SEM data alone couldn't have provided
               </li>
             </ul>
@@ -532,8 +506,8 @@ export default function CTARCaseStudy() {
               <p>
                 This project is where I learned what it actually means to mix methods. The SEM told me
                 which variables mattered, and which didn't: intrinsic motivation was the strongest
-                predictor of long-term use, while self-efficacy — which I expected to be a strong driver
-                — came out weak and negative. On its own, that's just a number. The interviews told me
+                predictor of long-term use, while self-efficacy, which I expected to be a strong driver,
+                came out weak and negative. On its own, that's just a number. The interviews told me
                 why: for this population, self-efficacy wasn't about confidence in the device. It was
                 about whether someone already saw themselves as a person who takes preventive action at
                 all. That gap between what the model predicted and what the interviews explained is what

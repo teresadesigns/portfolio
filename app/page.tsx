@@ -95,7 +95,7 @@ export default function Home() {
                   intention to use in preventive swallowing training.
                 </p>
                 <div className="work-card-tags">
-                  <p style={{ marginTop: "10px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#a6a6a6",letterSpacing:"-0.2px", lineHeight: 1.5 }}>
+                  <p style={{ marginTop: "10px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#6E6E6E",letterSpacing:"-0.2px", lineHeight: 1.5 }}>
                     Research design · Moderated user testing · SEM analysis · Contextual observation ·
                     Interdisciplinary collaboration
                   </p>
@@ -120,8 +120,17 @@ export default function Home() {
                     background: "#E8E8E8",
                     borderRadius: "4px",
                     marginTop: "50px",
+                    overflow: "hidden",
                   }}
-                />
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/work/deskes/cover.jpg"
+                    alt="Də'skəs home page with activity feed and AI assistant, tested in the study"
+                    loading="lazy"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }}
+                  />
+                </div>
                 <div style={{ marginTop: "15px", maxWidth: "600px" }}>
                   <p style={{ fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252", fontWeight: 600, letterSpacing: "-0.2px" }}>
                     Də&apos;skəs Usability Study
@@ -130,6 +139,43 @@ export default function Home() {
                     End-to-end usability evaluation of a mental wellness social platform for young people
                     in Kenya.
                   </p>
+                </div>
+              </Link>
+            </article>
+
+            {/* SpendSense */}
+            <article>
+              <Link href="/work/spendsense" className="work-card" style={{ display: "block", borderBottom: "none", color: "inherit" }}>
+                <div
+                  style={{
+                    width: "100%",
+                    height: "clamp(220px, 48.75vw, 546px)",
+                    background: "#E8E8E8",
+                    borderRadius: "4px",
+                    marginTop: "50px",
+                    overflow: "hidden",
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/work/spendsense/hero.jpg"
+                    alt="SpendSense app screens: goal setting, visual tracking, budget rebalance, and personalized support"
+                    loading="lazy"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  />
+                </div>
+                <div style={{ marginTop: "15px", maxWidth: "600px" }}>
+                  <p style={{ fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252", fontWeight: 600, letterSpacing: "-0.2px" }}>
+                    SpendSense: a budget you can recover from
+                  </p>
+                  <p style={{ marginTop: "0px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252", letterSpacing: "-0.2px", lineHeight: 1.5 }}>
+                    A budgeting app that helps early-career professionals rebalance after overspending, without guilt.
+                  </p>
+                  <div className="work-card-tags">
+                    <p style={{ marginTop: "10px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#6E6E6E", letterSpacing: "-0.2px", lineHeight: 1.5 }}>
+                      Survey &amp; interviews · Synthesis · Usability testing · Rebalance flow design
+                    </p>
+                  </div>
                 </div>
               </Link>
             </article>
@@ -186,10 +232,10 @@ export default function Home() {
               borderBottom: "1px solid #B9B9B9",
             }}
           >
-            <p style={{ fontFamily: "var(--font-inter)", fontSize: "16px", color: "#a6a6a6", fontWeight: 600, letterSpacing: "-0.2px" }}>
+            <p style={{ fontFamily: "var(--font-inter)", fontSize: "16px", color: "#6E6E6E", fontWeight: 600, letterSpacing: "-0.2px" }}>
               coming soon.
             </p>
-            <p style={{ marginTop: "4px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#a6a6a6", fontWeight: 400, letterSpacing: "-0.2px" }}>
+            <p style={{ marginTop: "4px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#6E6E6E", fontWeight: 400, letterSpacing: "-0.2px" }}>
               my thoughts on trends, technology, design, and more.
             </p>
           </div>
@@ -208,8 +254,6 @@ export default function Home() {
               display: "flex",
               justifyContent: "center",
               paddingTop: "var(--spacing-block)",
-              position: "relative",
-              zIndex: 1,
             }}
           >
             <div
@@ -225,14 +269,12 @@ export default function Home() {
             >
               <span
                 style={{
-                  width: "min(520px, 80%)",
-                  height: "25px",
                   color: "#9B9B9B",
                   textAlign: "center",
                   fontFamily: "var(--font-inter)",
                   fontSize: "clamp(40px, 10vw, 80px)",
                   fontWeight: 400,
-                  lineHeight: "30px",
+                  lineHeight: 1,
                   letterSpacing: "-1.6px",
                 }}
               >
@@ -241,56 +283,36 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Self portrait + more? */}
+          {/* "[ ]t" letterform beside "more?" + link, centered below the oval */}
           <div
-            className="playground-grid"
             style={{
-              display: "grid",
-              gridTemplateColumns: "785fr 415fr",
-              gap: "var(--spacing-block)",
-              marginTop: "calc(var(--spacing-block) + clamp(60px, 15vw, 170px))",
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
               alignItems: "center",
+              columnGap: "clamp(40px, 8vw, 120px)",
+              rowGap: "20px",
+              marginTop: "clamp(60px, 10vw, 120px)",
             }}
           >
-            <div style={{ position: "relative" }}>
-              {/* Decorative Jomhuria letterform */}
-              <span
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  top: "calc(-1 * (var(--spacing-block) + clamp(60px, 15vw, 170px)))",
-                  left: 0,
-                  fontFamily: "var(--font-jomhuria)",
-                  fontSize: "clamp(240px, 50vw, 600px)",
-                  fontWeight: 400,
-                  color: "#B9B9B9",
-                  textAlign: "center",
-                  lineHeight: "26px",
-                  opacity: 0.2,
-                  userSelect: "none",
-                  pointerEvents: "none",
-                  zIndex: 0,
-                }}
-              >
-                [ ]t
-              </span>
-              <div
-                style={{
-                  height: "clamp(420px, 76.5vw, 917px)",
-                  background: "#E8E8E8",
-                  borderRadius: "4px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  position: "relative",
-                  zIndex: 1,
-                }}
-              >
-                <span style={{ fontSize: "0.875rem", color: "#B9B9B9" }}>my self portrait</span>
-              </div>
-            </div>
-            <div style={{ textAlign: "right" }}>
-              <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "flex-end", opacity: 0.2, marginRight: "-20px" }}>
+            <span
+              aria-hidden="true"
+              style={{
+                fontFamily: "var(--font-jomhuria)",
+                fontSize: "clamp(160px, 28vw, 340px)",
+                fontWeight: 400,
+                color: "#B9B9B9",
+                lineHeight: 0.55,
+                paddingTop: "0.12em",
+                opacity: 0.2,
+                userSelect: "none",
+                pointerEvents: "none",
+              }}
+            >
+              [ ]t
+            </span>
+            <div style={{ textAlign: "center" }}>
+              <div aria-hidden="true" style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", opacity: 0.2 }}>
                 {[
                   { char: "m", rotate: "-8deg" },
                   { char: "o", rotate: "5deg" },
@@ -305,8 +327,7 @@ export default function Home() {
                       fontSize: "clamp(90px, 16.7vw, 200px)",
                       fontWeight: 400,
                       color: "#B9B9B9",
-                      textAlign: "center",
-                      lineHeight: "26px",
+                      lineHeight: 0.55,
                       display: "inline-block",
                       transform: `rotate(${rotate})`,
                     }}

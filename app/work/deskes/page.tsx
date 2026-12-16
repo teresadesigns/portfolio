@@ -9,19 +9,15 @@ export const metadata: Metadata = {
     "Mixed-methods usability evaluation of Də'skəs, a mental-wellness social platform for young people in Kenya, with an AI assistant: a UW MS HCDE sponsored project with a real client.",
 };
 
-function Placeholder({ label }: { label: string }) {
+function Figure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
   return (
-    <div
-      style={{
-        marginTop: "var(--spacing-element)",
-        padding: "var(--spacing-element)",
-        border: "1px dashed var(--border)",
-        color: "var(--foreground-muted)",
-        fontSize: "0.875rem",
-      }}
-    >
-      Visual in progress: {label.replace(/^Placeholder:\s*/, "")}
-    </div>
+    <figure style={{ margin: 0 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} style={{ width: "100%", height: "auto", display: "block", borderRadius: 4 }} loading="lazy" />
+      <figcaption style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)", fontSize: "0.875rem" }}>
+        {caption}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -37,6 +33,58 @@ export default function DeskesCaseStudy() {
             timeline="Jan 2026 – Mar 2026"
             tags={["UX Research", "Usability Testing", "Mixed Methods", "Health Tech"]}
           />
+          <div style={{ marginTop: "var(--spacing-block)" }}>
+            <Figure
+              src="/work/deskes/cover.jpg"
+              alt="Də'skəs desktop home page showing the top navigation, an Activity feed of peer posts, a Files panel, and the AI Assistant chat window open in the corner."
+              caption="Də'skəs home page, tested in the study"
+            />
+          </div>
+        </Container>
+      </section>
+
+      {/* TL;DR */}
+      <section>
+        <Container>
+          <h2>TL;DR</h2>
+          <div style={{ marginTop: "var(--spacing-block)", display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
+            <div>
+              <h3>Question</h3>
+              <p style={{ marginTop: "var(--spacing-inline)" }}>
+                Do young people understand what Də&apos;skəs and its AI Assistant are for, can they use
+                it, and does the content feel relevant and supportive?
+              </p>
+            </div>
+            <div>
+              <h3>Participants &amp; methods</h3>
+              <p style={{ marginTop: "var(--spacing-inline)" }}>
+                10 participants aged 18–24 recruited across Seattle and Kenya, 9 analysed. Remote,
+                60-minute Zoom sessions on mobile and desktop, combining task success, think-aloud,
+                Likert ratings, SUS, and post-test interviews.
+              </p>
+            </div>
+            <div>
+              <h3>Key findings</h3>
+              <p style={{ marginTop: "var(--spacing-inline)" }}>
+                SUS mean of 77.78, above the benchmark of 68, but what participants reported did not
+                match what they did. 20 findings, each rated by severity.
+              </p>
+            </div>
+            <div>
+              <h3>Impact</h3>
+              <p style={{ marginTop: "var(--spacing-inline)" }}>
+                The client confirmed the findings would inform the platform&apos;s next development cycle.
+              </p>
+            </div>
+            <div>
+              <h3>My role</h3>
+              <p style={{ marginTop: "var(--spacing-inline)" }}>
+                UX Researcher on a team of four. Contributed equally across all phases; individually owned
+                the observation protocol design, participant account setup, and bug documentation and
+                remediation coordination.
+              </p>
+            </div>
+          </div>
         </Container>
       </section>
 
@@ -215,7 +263,6 @@ export default function DeskesCaseStudy() {
               </p>
             </div>
 
-            <Placeholder label="Placeholder: Research process overview — timeline, methods, and participant breakdown." />
           </div>
         </Container>
       </section>
@@ -250,7 +297,11 @@ export default function DeskesCaseStudy() {
               </p>
             </div>
 
-            <Placeholder label="Placeholder: Chart showing task completion scores alongside SUS scores per participant, highlighting the divergence for Kenyan participants." />
+            <Figure
+              src="/work/deskes/success-criteria-chart.jpg"
+              alt="Bar chart of success criteria score out of 8 per participant. Seattle participants P1 to P5 and P10 score between 5 and 7; Kenyan participants P6, P7 and P9 score 5, 5.5 and 2."
+              caption="Success criteria score per participant (out of 8). Kenyan participants (P6, P7, P9) in yellow, Seattle participants in blue; D = desktop, M = mobile. Kenyan participants had a lower median success score than Seattle participants (5 vs. 6) but a higher mean SUS score (88.33 vs. 72.5)."
+            />
           </div>
         </Container>
       </section>
@@ -413,7 +464,11 @@ export default function DeskesCaseStudy() {
               </p>
             </div>
 
-            <Placeholder label="Placeholder: Summary table of all 20 findings with severity ratings and corresponding design considerations." />
+            <Figure
+              src="/work/deskes/key-findings-table.jpg"
+              alt="Table of the six key findings grouped by theme (Purpose, Safety and Privacy, Navigation), each with a severity rating and corresponding design considerations."
+              caption="Key findings from the final report, grouped by theme, with severity ratings and design considerations. The full list of 20 findings is in the report appendix."
+            />
           </div>
         </Container>
       </section>
