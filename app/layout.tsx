@@ -1,25 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Jomhuria, Inter, Instrument_Serif } from "next/font/google";
-import localFont from "next/font/local";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const jomhuria = Jomhuria({
-  variable: "--font-jomhuria",
-  weight: "400",
-  subsets: ["latin"],
-});
 
 const serif = Instrument_Serif({
   variable: "--font-serif",
@@ -33,17 +16,34 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const clashGrotesk = localFont({
-  src: "./fonts/ClashGrotesk-Variable.woff2",
-  variable: "--font-clash",
-  weight: "200 700",
-});
-
+const siteUrl = "https://www.teresayeh.xyz";
 const siteDescription =
-  "UX Researcher studying what stands between people and the support they need. MS HCDE at UW; healthcare, behavior change, long-term adoption.";
+  "Teresa Yeh is a UX researcher and MS HCDE student at the University of Washington, studying what stands between people and the support they need: healthcare, behavior change and long-term adoption.";
+
+// Structured data so search engines can connect the name "Teresa Yeh" to this site.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Teresa Yeh",
+  url: siteUrl,
+  image: `${siteUrl}/about/teresa.jpg`,
+  jobTitle: "UX Researcher",
+  description: siteDescription,
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "University of Washington" },
+    { "@type": "CollegeOrUniversity", name: "Tatung University" },
+  ],
+  knowsAbout: ["UX research", "Usability testing", "Healthcare", "Behavior change", "Human-centered design"],
+  sameAs: ["https://www.linkedin.com/in/teresa-yeh"],
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.teresayeh.xyz"),
+  metadataBase: new URL(siteUrl),
+  applicationName: "Teresa Yeh",
+  authors: [{ name: "Teresa Yeh", url: siteUrl }],
+  creator: "Teresa Yeh",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   title: {
     default: "Teresa Yeh — UX Researcher",
     template: "%s · Teresa Yeh",
@@ -52,7 +52,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Teresa Yeh — UX Researcher",
     description: siteDescription,
-    url: "https://www.teresayeh.xyz",
+    url: siteUrl,
+    locale: "en_US",
     siteName: "Teresa Yeh",
     type: "website",
   },
@@ -71,8 +72,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${jomhuria.variable} ${inter.variable} ${serif.variable} ${clashGrotesk.variable} antialiased`}
+        className={`${inter.variable} ${serif.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <Nav />
         <main>{children}</main>
         <Footer />

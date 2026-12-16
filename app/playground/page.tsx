@@ -5,6 +5,7 @@ import { PageHeader, Section } from "@/components/section";
 
 export const metadata: Metadata = {
   title: "Playground",
+  alternates: { canonical: "/playground" },
   description:
     "Visual design work by Teresa Yeh: illustration, packaging, key visuals, color planning, and interface design.",
 };

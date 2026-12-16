@@ -6,6 +6,7 @@ import { CaseStudyToc } from "@/components/case-study-toc";
 
 export const metadata: Metadata = {
   title: "The Adoption Gap: CTAR Swallowing Training",
+  alternates: { canonical: "/work/ctar-training" },
   description:
     "Master's thesis case study: a gamified, biofeedback CTAR swallowing-training device used as a research instrument to study why older adults do or don't keep up preventive training.",
 };

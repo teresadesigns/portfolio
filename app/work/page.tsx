@@ -6,7 +6,8 @@ import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies in UX research for healthcare, behavior change and long-term adoption.",
+  description: "UX research case studies by Teresa Yeh: healthcare, behavior change and long-term adoption.",
+  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {

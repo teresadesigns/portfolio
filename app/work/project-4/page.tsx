@@ -5,6 +5,8 @@ import { CaseStudyHeader } from "@/components/case-study-header";
 
 export const metadata: Metadata = {
   title: "Preventive Swallowing-Strength Training System (CTAR)",
+  // Older backup of the CTAR case study: not linked, kept out of search.
+  robots: { index: false, follow: false },
   description:
     "Master's thesis case study: designing and studying a gamified, biofeedback CTAR swallowing-training system for adults 50+.",
 };

@@ -7,6 +7,7 @@ import { CaseStudyHeader } from "@/components/case-study-header";
 
 export const metadata: Metadata = {
   title: "SpendSense",
+  alternates: { canonical: "/work/spendsense" },
   description:
     "SpendSense: a budget you can recover from. A mobile budgeting app that helps early-career professionals rebalance after overspending, without guilt.",
 };
