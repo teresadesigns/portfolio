@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Container } from "@/components/container";
+import { CaseStudyToc } from "@/components/case-study-toc";
 import { CaseStudyHeader } from "@/components/case-study-header";
 
 export const metadata: Metadata = {
@@ -62,6 +63,7 @@ function Labeled({ label, children }: { label: string; children: ReactNode }) {
 export default function SpendSenseCaseStudy() {
   return (
     <article className="case-study">
+      <CaseStudyToc />
       {/* Header */}
       <section>
         <Container>

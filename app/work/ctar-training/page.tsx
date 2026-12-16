@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import Link from "next/link";
 import { MetaRow } from "@/components/section";
+import { CaseStudyToc } from "@/components/case-study-toc";
 
 export const metadata: Metadata = {
   title: "The Adoption Gap: CTAR Swallowing Training",
@@ -46,6 +47,7 @@ export default function CTARCaseStudy() {
   return (
     <article>
       <style href="cs-responsive" precedence="default">{responsiveCss}</style>
+      <CaseStudyToc />
 
       {/* ── HEADER ── */}
       <section>
@@ -90,7 +92,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <h2 style={{ ...labelStyle, fontWeight: 400 }}>TL;DR</h2>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>TL;DR</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)", minWidth: 0 }}>
               <div>
                 <h3>Question</h3>
@@ -138,7 +140,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>Overview</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>Overview</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
               <div>
                 <p style={metaLabelStyle}>METHODS</p>
@@ -179,7 +181,7 @@ export default function CTARCaseStudy() {
       <section style={{ background: "var(--band-highlight)" }}>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>The Challenge</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>The Challenge</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
                 Dysphagia affects nutrition, health, and independence in older adults. By the time symptoms
@@ -205,7 +207,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>My Contributions</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>My Contributions</h2>
             <div>
               <p style={{ color: "var(--foreground-muted)", marginBottom: "var(--spacing-block)" }}>
                 I led the research and design end to end, across five phases:
@@ -255,7 +257,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>Team</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>Team</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
                 I collaborated with a game design studio, which built the game to my specifications,
@@ -274,7 +276,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>What I Built</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>What I Built</h2>
             <div>
               <p style={{ color: "var(--foreground-muted)", marginBottom: "var(--spacing-block)" }}>
                 The system has two integrated components.
@@ -316,7 +318,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>My Approach</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>My Approach</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
                 I took a research-driven approach: ground the design in theory first, then test whether
@@ -380,7 +382,7 @@ export default function CTARCaseStudy() {
       <section style={{ background: "var(--band-highlight)" }}>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>Key Insights</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>Key Insights</h2>
             <div>
               <p style={{ color: "var(--foreground-muted)", marginBottom: "var(--spacing-block)" }}>
                 Going in, I expected gamification and engagement quality to be the primary drivers of
@@ -440,7 +442,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>Reflections & Next Steps</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>Reflections & Next Steps</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
                 The gap between design intent and user reality wasn&apos;t a failure, it was diagnostic. It
@@ -484,7 +486,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>Impact</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>Impact</h2>
             <ul style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-inline)", paddingLeft: "1.25rem" }}>
               <li>Presented at IEEE-ICASI 2025 and at the Journal of Design 2024 conference, Taiwan</li>
               <li>Received an &ldquo;Excellent&rdquo; rating in a government-funded research project</li>
@@ -501,7 +503,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <div className="cs-row" style={rowStyle}>
-            <p style={labelStyle}>Why This Matters</p>
+            <h2 style={{ ...labelStyle, fontWeight: 500 }}>Why This Matters</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
                 This project is where I learned what it actually means to mix methods. The SEM told me
