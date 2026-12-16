@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { CaseStudyHeader } from "@/components/case-study-header";
+
+export const metadata: Metadata = {
+  title: "Preventive Swallowing-Strength Training System (CTAR)",
+  description:
+    "Master's thesis case study: designing and studying a gamified, biofeedback CTAR swallowing-training system for adults 50+.",
+};
 
 function Placeholder({ label }: { label: string }) {
   return (
@@ -13,7 +20,7 @@ function Placeholder({ label }: { label: string }) {
         fontSize: "0.875rem",
       }}
     >
-      {label}
+      Visual in progress: {label.replace(/^Placeholder:\s*/, "")}
     </div>
   );
 }

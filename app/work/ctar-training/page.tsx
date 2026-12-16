@@ -1,5 +1,22 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "The Adoption Gap: CTAR Swallowing Training",
+  description:
+    "Master's thesis case study: a gamified, biofeedback CTAR swallowing-training device used as a research instrument to study why older adults do or don't keep up preventive training.",
+};
+
+// Collapse multi-column grids on narrow screens. Inline styles can't hold
+// media queries, so these classes override them below 640px.
+const responsiveCss = `
+@media (max-width: 640px) {
+  .cs-row, .cs-meta, .cs-phase, .cs-two-up { grid-template-columns: minmax(0, 1fr) !important; }
+  .cs-row { gap: var(--spacing-element) !important; }
+  .cs-phase { gap: var(--spacing-inline) !important; }
+}
+`;
 
 const rowStyle: React.CSSProperties = {
   display: "grid",
@@ -26,10 +43,11 @@ const metaLabelStyle: React.CSSProperties = {
 export default function CTARCaseStudy() {
   return (
     <article>
+      <style href="cs-responsive" precedence="default">{responsiveCss}</style>
 
       {/* ── HEADER ── */}
       <section>
-        <Container>
+        <Container size="wide">
           <p style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", marginBottom: "var(--spacing-inline)" }}>
             Master's Thesis Case Study
           </p>
@@ -61,8 +79,8 @@ export default function CTARCaseStudy() {
 
       {/* ── METADATA BAND ── */}
       <section>
-        <Container>
-          <div style={{
+        <Container size="wide">
+          <div className="cs-meta" style={{
             display: "grid",
             gridTemplateColumns: "repeat(3, 1fr)",
             gap: "var(--spacing-block)",
@@ -90,8 +108,8 @@ export default function CTARCaseStudy() {
 
       {/* ── OVERVIEW ── */}
       <section>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>Overview</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
               <div>
@@ -121,8 +139,8 @@ export default function CTARCaseStudy() {
 
       {/* ── THE CHALLENGE ── yellow band */}
       <section style={{ background: "var(--band-highlight)" }}>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>The Challenge</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
@@ -147,8 +165,8 @@ export default function CTARCaseStudy() {
 
       {/* ── MY CONTRIBUTIONS ── */}
       <section>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>My Contributions</p>
             <div>
               <p style={{ color: "var(--foreground-muted)", marginBottom: "var(--spacing-block)" }}>
@@ -177,7 +195,7 @@ export default function CTARCaseStudy() {
                     detail: "Ran PLS-SEM analysis in SmartPLS and synthesized quantitative and qualitative findings into design recommendations."
                   }
                 ].map(({ phase, detail }) => (
-                  <div key={phase} style={{
+                  <div key={phase} className="cs-phase" style={{
                     display: "grid",
                     gridTemplateColumns: "1fr 2fr",
                     gap: "var(--spacing-block)",
@@ -197,8 +215,8 @@ export default function CTARCaseStudy() {
 
       {/* ── TEAM ── */}
       <section>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>Team</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
@@ -229,14 +247,14 @@ export default function CTARCaseStudy() {
 
       {/* ── WHAT I BUILT ── */}
       <section>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>What I Built</p>
             <div>
               <p style={{ color: "var(--foreground-muted)", marginBottom: "var(--spacing-block)" }}>
                 The system has two integrated components.
               </p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--spacing-block)" }}>
+              <div className="cs-two-up" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--spacing-block)" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
                   <div style={{
                     width: "100%",
@@ -297,8 +315,8 @@ export default function CTARCaseStudy() {
 
       {/* ── MY APPROACH ── */}
       <section>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>My Approach</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
@@ -372,8 +390,8 @@ export default function CTARCaseStudy() {
 
       {/* ── KEY INSIGHTS ── yellow band */}
       <section style={{ background: "var(--band-highlight)" }}>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>Key Insights</p>
             <div>
               <p style={{ color: "var(--foreground-muted)", marginBottom: "var(--spacing-block)" }}>
@@ -446,8 +464,8 @@ export default function CTARCaseStudy() {
 
       {/* ── REFLECTIONS & NEXT STEPS ── */}
       <section>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>Reflections & Next Steps</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
@@ -490,8 +508,8 @@ export default function CTARCaseStudy() {
 
       {/* ── IMPACT ── */}
       <section>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>Impact</p>
             <ul style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-inline)", paddingLeft: "1.25rem" }}>
               <li>Presented at IEEE-ICASI 2025 and at the Journal of Design 2024 conference, Taiwan</li>
@@ -507,8 +525,8 @@ export default function CTARCaseStudy() {
 
       {/* ── WHY THIS MATTERS ── */}
       <section>
-        <Container>
-          <div style={rowStyle}>
+        <Container size="wide">
+          <div className="cs-row" style={rowStyle}>
             <p style={labelStyle}>Why This Matters</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
               <p>
@@ -535,7 +553,7 @@ export default function CTARCaseStudy() {
 
       {/* ── BACK NAV ── */}
       <section>
-        <Container>
+        <Container size="wide">
           <nav style={{
             paddingTop: "var(--spacing-block)",
             paddingBottom: "var(--spacing-block)",

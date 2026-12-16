@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { CaseStudyHeader } from "@/components/case-study-header";
+
+export const metadata: Metadata = {
+  title: "Də'skəs Usability Study",
+  description:
+    "Mixed-methods usability evaluation of Də'skəs, a mental-wellness social platform for young people in Kenya, with an AI assistant: a UW MS HCDE sponsored project with a real client.",
+};
 
 function Placeholder({ label }: { label: string }) {
   return (
@@ -13,7 +20,7 @@ function Placeholder({ label }: { label: string }) {
         fontSize: "0.875rem",
       }}
     >
-      {label}
+      Visual in progress: {label.replace(/^Placeholder:\s*/, "")}
     </div>
   );
 }

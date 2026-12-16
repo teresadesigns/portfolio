@@ -149,6 +149,40 @@ nav ul {
   }
 }
 
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Homepage: clip decorative overflow (giant letters, full-bleed divider) */
+.home-page {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  /* Inline styles set desktop values; !important needed to override */
+  .playground-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .home-page #hero br {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 0.5rem 1rem !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-links {
+    gap: 0.25rem 0.75rem !important;
+    font-size: 0.9375rem;
+  }
+}
+
 /* Selected Work card hover — tags line */
 .work-card-tags {
   max-height: 0;

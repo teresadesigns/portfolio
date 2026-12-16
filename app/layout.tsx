@@ -32,9 +32,28 @@ const clashGrotesk = localFont({
   weight: "200 700",
 });
 
+const siteDescription =
+  "UX Researcher studying what stands between people and the support they need. MS HCDE at UW; healthcare, behavior change, long-term adoption.";
+
 export const metadata: Metadata = {
-  title: "Your Name | UX Researcher & Product Designer",
-  description: "UX researcher and product designer focused on reducing cognitive load in high-stakes environments.",
+  metadataBase: new URL("https://teresayeh.xyz"),
+  title: {
+    default: "Teresa Yeh — UX Researcher",
+    template: "%s · Teresa Yeh",
+  },
+  description: siteDescription,
+  openGraph: {
+    title: "Teresa Yeh — UX Researcher",
+    description: siteDescription,
+    url: "https://teresayeh.xyz",
+    siteName: "Teresa Yeh",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Teresa Yeh — UX Researcher",
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({
