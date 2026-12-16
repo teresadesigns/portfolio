@@ -8,12 +8,11 @@ export default function Home() {
       <section id="hero">
         <Container size="wide">
           <p
+            className="wordmark"
             style={{
-              fontFamily: "var(--font-jomhuria)",
-              fontSize: "clamp(80px, 14vw, 200px)",
-              color: "#B9B9B9",
-              lineHeight: 0.5,
-              marginTop: "90px",
+              fontSize: "clamp(56px, 9vw, 104px)",
+              lineHeight: 1,
+              marginTop: "60px",
             }}
           >
             [teresa yeh]
@@ -198,7 +197,7 @@ export default function Home() {
         style={{
           marginLeft: "calc(-1 * var(--page-padding-x))",
           marginRight: "calc(-1 * var(--page-padding-x))",
-          borderTop: "1px solid #B9B9B9",
+          borderTop: "1px solid var(--border)",
         }}
       />
       <Container size="wide">
@@ -236,8 +235,8 @@ export default function Home() {
               marginTop: "var(--spacing-block)",
               paddingTop: "var(--spacing-block)",
               paddingBottom: "var(--spacing-block)",
-              borderTop: "1px solid #B9B9B9",
-              borderBottom: "1px solid #B9B9B9",
+              borderTop: "1px solid var(--border)",
+              borderBottom: "1px solid var(--border)",
             }}
           >
             <p style={{ fontFamily: "var(--font-inter)", fontSize: "16px", color: "#6E6E6E", fontWeight: 600, letterSpacing: "-0.2px" }}>
@@ -272,12 +271,12 @@ export default function Home() {
                 width: "min(660px, 100%)",
                 aspectRatio: "660 / 260",
                 borderRadius: "50%",
-                border: "1px solid #6E6E6E",
+                border: "1px solid var(--accent)",
               }}
             >
               <span
                 style={{
-                  color: "#9B9B9B",
+                  color: "var(--accent)",
                   textAlign: "center",
                   fontFamily: "var(--font-inter)",
                   fontSize: "clamp(40px, 10vw, 80px)",
@@ -306,13 +305,13 @@ export default function Home() {
             <span
               aria-hidden="true"
               style={{
-                fontFamily: "var(--font-jomhuria)",
-                fontSize: "clamp(160px, 28vw, 340px)",
+                fontFamily: "var(--font-serif), Georgia, serif",
+                fontStyle: "italic",
+                fontSize: "clamp(90px, 15vw, 180px)",
                 fontWeight: 400,
-                color: "#B9B9B9",
-                lineHeight: 0.55,
-                paddingTop: "0.12em",
-                opacity: 0.2,
+                color: "var(--accent)",
+                lineHeight: 1,
+                opacity: 0.25,
                 userSelect: "none",
                 pointerEvents: "none",
               }}
@@ -331,11 +330,12 @@ export default function Home() {
                   <span
                     key={char}
                     style={{
-                      fontFamily: "var(--font-jomhuria)",
-                      fontSize: "clamp(90px, 16.7vw, 200px)",
+                      fontFamily: "var(--font-serif), Georgia, serif",
+                      fontStyle: "italic",
+                      fontSize: "clamp(50px, 8vw, 96px)",
                       fontWeight: 400,
-                      color: "#B9B9B9",
-                      lineHeight: 0.55,
+                      color: "var(--accent)",
+                      lineHeight: 1,
                       display: "inline-block",
                       transform: `rotate(${rotate})`,
                     }}

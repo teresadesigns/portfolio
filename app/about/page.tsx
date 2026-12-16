@@ -136,14 +136,12 @@ export default function AboutPage() {
         <Container>
           <h2>Resume</h2>
           <p style={{ marginTop: "var(--spacing-element)" }}>
-            Want the full details? Connect with me on LinkedIn or email chyeh12@uw.edu for my resume.
+            Want the full details? Download my resume or connect with me on LinkedIn.
           </p>
           <div style={{ marginTop: "var(--spacing-block)", display: "flex", gap: "var(--spacing-block)", flexWrap: "wrap" }}>
-            {/* TODO: re-enable once a public resume (no phone/personal email) is in public/resume.pdf
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
               Download resume (PDF)
             </a>
-            */}
             <a href="mailto:chyeh12@uw.edu">Email me</a>
             <a href="https://www.linkedin.com/in/teresa-yeh" target="_blank" rel="noopener noreferrer">
               View LinkedIn profile

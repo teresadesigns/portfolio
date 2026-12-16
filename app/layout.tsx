@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Jomhuria, Inter } from "next/font/google";
+import { Geist, Geist_Mono, Jomhuria, Inter, Instrument_Serif } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Nav } from "@/components/nav";
@@ -18,6 +18,13 @@ const geistMono = Geist_Mono({
 const jomhuria = Jomhuria({
   variable: "--font-jomhuria",
   weight: "400",
+  subsets: ["latin"],
+});
+
+const serif = Instrument_Serif({
+  variable: "--font-serif",
+  weight: "400",
+  style: "italic",
   subsets: ["latin"],
 });
 
@@ -64,7 +71,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${jomhuria.variable} ${inter.variable} ${clashGrotesk.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${jomhuria.variable} ${inter.variable} ${serif.variable} ${clashGrotesk.variable} antialiased`}
       >
         <Nav />
         <main>{children}</main>

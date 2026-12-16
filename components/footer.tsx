@@ -19,14 +19,8 @@ export function Footer() {
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-inline)" }}>
             <Link
               href="/"
-              style={{
-                fontFamily: "var(--font-jomhuria)",
-                fontSize: "60px",
-                fontWeight: 400,
-                lineHeight: "26px",
-                color: "#B9B9B9",
-                borderBottom: "none",
-              }}
+              className="wordmark"
+              style={{ fontSize: "30px", lineHeight: 1, borderBottom: "none" }}
             >
               [t]
             </Link>
