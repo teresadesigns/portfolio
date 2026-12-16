@@ -79,6 +79,7 @@ const pieces: GalleryPiece[] = [
       "I was one of two product designers on a four-person team with a PM and an ML engineer. I pair-designed most screens and owned the interaction flow and visual system: typography, color logic and data visualization.",
       "Instead of raw numbers, the app shows a line chart against a personal baseline, with color as the urgency signal. We shipped a working, deployed prototype within the hackathon, using Figma Make to iterate quickly.",
     ],
+    link: { href: "https://my-rythm.vercel.app", label: "Try the live prototype" },
   },
   {
     src: "/playground/chinatown-hacks-poster.jpg",
