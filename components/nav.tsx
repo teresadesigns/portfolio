@@ -32,9 +32,7 @@ export function Nav() {
             <li>
               <Link href="/work" style={{ borderBottom: "none" }}>Work</Link>
             </li>
-            <li>
-              <Link href="/thinking" style={{ borderBottom: "none" }}>Thinking</Link>
-            </li>
+            {/* Thinking is hidden until there is writing to show. */}
             <li>
               <Link href="/about" style={{ borderBottom: "none" }}>About</Link>
             </li>

@@ -50,16 +50,8 @@ export default function Home() {
           <ProjectSection key={p.href} project={p} num={String(i + 1).padStart(2, "0")} />
         ))}
 
-        {/* Thinking out loud */}
-        <Section label="Thinking out loud" num="04" id="thinking-out-loud">
-          <h2 className="sec-title">Coming soon</h2>
-          <p className="sec-text" style={{ marginTop: "10px" }}>
-            My thoughts on trends, technology, design, and more.
-          </p>
-        </Section>
-
         {/* Playground */}
-        <Section label="Playground" num="05" id="playground-teaser">
+        <Section label="Playground" num="04" id="playground-teaser">
           <Link href="/playground" className="work-card" style={{ display: "block", borderBottom: "none", color: "inherit" }}>
             <h2 className="sec-title">Visual and interaction side projects</h2>
             <p className="sec-text" style={{ marginTop: "10px" }}>

@@ -14,6 +14,12 @@ export function ProjectSection({ project: p, num }: { project: Project; num: str
           <img src={p.image} alt={p.alt} loading="lazy" style={{ objectPosition: p.imagePosition ?? "center" }} />
         </div>
         <p className="sec-text">{p.description}</p>
+        {p.result && (
+          <p className="sec-result">
+            <span>Result</span>
+            {p.result}
+          </p>
+        )}
         <Tags items={p.tags} />
         <p className="sec-link">Read case study →</p>
       </Link>
