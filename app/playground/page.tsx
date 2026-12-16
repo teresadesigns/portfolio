@@ -16,17 +16,11 @@ type Piece = {
 
 const pieces: Piece[] = [
   {
-    src: "/playground/pebble-storyboard.jpg",
-    alt: "Sketch of a patient in a clinic waiting room squeezing a small warm pebble in her hand",
+    src: "/playground/pebble.jpg",
+    alt: "A small tan pebble strapped into an open palm, with haptic, light, warmth and cooling levels shown below",
     title: "Pebble",
     caption:
       "A small object a patient squeezes at a clinic visit to quietly ask for comfort, through warmth, light or a soft pulse, without speaking up to staff. HCDE 536 Interaction Design.",
-  },
-  {
-    src: "/playground/pebble-panel.jpg",
-    alt: "Interface panel of the pebble strapped into a palm, with haptic, light and warmth levels",
-    title: "Pebble: comfort controls",
-    caption: "About 7 × 5 × 2 cm and strapped into the palm, mixing haptic, light and warmth feedback.",
   },
   {
     src: "/playground/ruilong-illustrations.jpg",

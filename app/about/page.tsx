@@ -21,6 +21,19 @@ export default function AboutPage() {
       {/* Intro */}
       <section>
         <Container>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/about/teresa.jpg"
+            alt="Portrait of Teresa Yeh"
+            style={{
+              width: "min(280px, 70%)",
+              aspectRatio: "1 / 1",
+              objectFit: "cover",
+              borderRadius: "8px",
+              display: "block",
+              marginBottom: "var(--spacing-block)",
+            }}
+          />
           <p style={{ fontSize: "1.125rem", lineHeight: 1.7 }}>
             Hi, I&apos;m Teresa. I&apos;m a UX researcher and product designer focused on
             healthcare and behavior change — on what makes solutions actually reach
