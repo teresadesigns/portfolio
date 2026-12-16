@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const projects = [
   {
     href: "/work/ctar-training",
-    title: "Preventive Swallowing Training Interaction System (CTAR)",
+    title: "The Adoption Gap: Why Older Adults Don't Keep Training?",
     meta: "Lead UX Researcher & Interaction Designer · Sep 2022 – Jun 2024",
     description:
       "Investigating how flow-informed interaction design influences engagement and continuous intention to use in preventive swallowing training.",

@@ -88,7 +88,7 @@ export default function Home() {
               />
               <div style={{ marginTop: "15px", maxWidth: "650px" }}>
                 <p style={{ fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252", fontWeight: 600, letterSpacing:"-0.2px" }}>
-                  Preventive Swallowing Training Interaction System (CTAR)
+                  The Adoption Gap: Why Older Adults Don&apos;t Keep Training?
                 </p>
                 <p style={{ marginTop: "0px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252",letterSpacing:"-0.2px",lineHeight: 1.5 }}>
                   Investigating how flow-informed interaction design influences engagement and continuous
