@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { Container } from "@/components/container";
 import { CaseStudyToc } from "@/components/case-study-toc";
+import { NextProject } from "@/components/next-project";
 import { CaseStudyHeader } from "@/components/case-study-header";
 
 export const metadata: Metadata = {
@@ -503,7 +503,7 @@ export default function SpendSenseCaseStudy() {
               flexWrap: "wrap",
             }}
           >
-            <Link href="/work">← Back to work</Link>
+            <NextProject current="/work/spendsense" />
           </nav>
         </Container>
       </section>

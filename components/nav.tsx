@@ -13,7 +13,7 @@ export function Nav() {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          gap: "var(--spacing-block)"
+          gap: "var(--spacing-inline)"
         }}>
           <Link
             href="/"
@@ -39,6 +39,9 @@ export function Nav() {
             </li>
             <li>
               <Link href="/playground" style={{ borderBottom: "none" }}>Playground</Link>
+            </li>
+            <li>
+              <a href="/resume.pdf" target="_blank" rel="noopener" style={{ borderBottom: "none" }}>Résumé</a>
             </li>
             <li>
               <ThemeToggle />

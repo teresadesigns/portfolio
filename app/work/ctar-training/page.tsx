@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
-import Link from "next/link";
 import { CaseStudyToc } from "@/components/case-study-toc";
+import { NextProject } from "@/components/next-project";
 
 export const metadata: Metadata = {
   title: "The Adoption Gap: CTAR Swallowing Training",
@@ -51,7 +51,7 @@ export default function CTARCaseStudy() {
       <section>
         <Container size="wide">
           <h1 className="page-title" style={{ maxWidth: "20ch" }}>
-            The Adoption Gap: Why Older Adults Don&apos;t Keep Training?
+            The Adoption Gap: Why Older Adults Don&apos;t Keep Training
           </h1>
         </Container>
       </section>
@@ -109,7 +109,7 @@ export default function CTARCaseStudy() {
               <div>
                 <h3>Key finding</h3>
                 <p style={{ marginTop: "var(--spacing-inline)" }}>
-                  Intrinsic motivation, not self-efficacy, was the strongest predictor of long-term use;
+                  Intrinsic motivation, not self-efficacy, was the strongest predictor of intention for long-term use;
                   self-efficacy came out weak and negative. Interviews explained why: what mattered was whether
                   someone already saw themselves as a person who takes preventive health action.
                 </p>
@@ -157,12 +157,13 @@ export default function CTARCaseStudy() {
                 <p style={metaLabelStyle}>The finding</p>
                 <p>
                   My model showed intrinsic motivation, not self-efficacy, as the strongest predictor of
-                  long-term use. I&rsquo;d expected self-efficacy (confidence in using the device) to matter
+                  intention for long-term use. I&rsquo;d expected self-efficacy (confidence in using the device) to matter
                   most; instead it came out weak and negative. Interviews explained why: for this population,
                   sticking with the system wasn&rsquo;t about confidence in the device, it was about already
                   seeing themselves as someone who takes preventive health action. That gap between the model
                   and the interviews became the basis for the design guidelines I propose later in this case
-                  study.
+                  study. The study measured intention after a session, not actual use over time; that would
+                  need a longitudinal study.
                 </p>
               </div>
                      <div>
@@ -505,7 +506,7 @@ export default function CTARCaseStudy() {
               <p>
                 This project is where I learned what it actually means to mix methods. The SEM told me
                 which variables mattered, and which didn&apos;t: intrinsic motivation was the strongest
-                predictor of long-term use, while self-efficacy, which I expected to be a strong driver,
+                predictor of intention for long-term use, while self-efficacy, which I expected to be a strong driver,
                 came out weak and negative. On its own, that&apos;s just a number. The interviews told me
                 why: for this population, self-efficacy wasn&apos;t about confidence in the device. It was
                 about whether someone already saw themselves as a person who takes preventive action at
@@ -531,8 +532,12 @@ export default function CTARCaseStudy() {
             paddingTop: "var(--spacing-block)",
             paddingBottom: "var(--spacing-block)",
             borderTop: "1px solid var(--border)",
+            display: "flex",
+            justifyContent: "space-between",
+            gap: "var(--spacing-block)",
+            flexWrap: "wrap",
           }}>
-            <Link href="/work">← Back to work</Link>
+            <NextProject current="/work/ctar-training" />
           </nav>
         </Container>
       </section>

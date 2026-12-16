@@ -15,7 +15,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     href: "/work/ctar-training",
-    title: "The Adoption Gap: Why Older Adults Don't Keep Training?",
+    title: "The Adoption Gap: Why Older Adults Don't Keep Training",
     meta: "Lead UX Researcher · Sep 2022 – Jun 2024",
     description:
       "Investigating how flow-informed interaction design influences engagement and continuous intention to use in preventive swallowing training.",
@@ -23,7 +23,7 @@ export const projects: Project[] = [
     image: "/work/ctar/cover.jpg",
     alt: "An older woman eating a spoonful of food with a focused expression",
     imagePosition: "center 30%",
-    result: "Intrinsic motivation, not self-efficacy, predicted long-term use. Presented at IEEE-ICASI 2025.",
+    result: "Intrinsic motivation, not self-efficacy, predicted intention for long-term use. Presented at IEEE-ICASI 2025.",
   },
   {
     href: "/work/deskes",

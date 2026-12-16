@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Container } from "@/components/container";
 import { CaseStudyToc } from "@/components/case-study-toc";
+import { NextProject } from "@/components/next-project";
 import { CaseStudyHeader } from "@/components/case-study-header";
 
 export const metadata: Metadata = {
   title: "Də'skəs Usability Study",
   alternates: { canonical: "/work/deskes" },
   description:
-    "Mixed-methods usability evaluation of Də'skəs, a mental-wellness social platform for young people in Kenya, with an AI assistant: a UW MS HCDE sponsored project with a real client.",
+    "Mixed-methods usability evaluation of Də'skəs, a mental-wellness social platform for young people in Kenya, with an AI assistant: a UW MS HCDE sponsored project for an external client.",
 };
 
 function Figure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
@@ -32,7 +32,7 @@ export default function DeskesCaseStudy() {
         <Container>
           <CaseStudyHeader
             title="Də'skəs Usability Study"
-            role="UX Researcher | Sponsored Course Project, Real Client"
+            role="UX Researcher | UW HCDE sponsored project"
             timeline="Jan 2026 – Mar 2026"
             tags={["UX Research", "Usability Testing", "Mixed Methods", "Health Tech"]}
           />
@@ -286,10 +286,12 @@ export default function DeskesCaseStudy() {
               <p style={{ marginTop: "var(--spacing-element)" }}>
                 Rather than treating either measure as definitive, I triangulated every self-reported rating
                 against observed behavior. Where they diverged, the discrepancy itself became the finding.
-                The likely contributor was social desirability bias — a well-documented pattern in
+                One possible contributor was social desirability bias — a well-documented pattern in
                 cross-cultural research where participants respond in ways they believe the researcher wants
                 to hear, particularly when power dynamics, language barriers, or unfamiliarity with the
-                research context are present.
+                research context are present. Recruitment channel, language and technical conditions also
+                differed between the groups, and with three Kenyan participants the sample was too small to
+                say which of these mattered.
               </p>
               <p style={{ marginTop: "var(--spacing-element)" }}>
                 This is a real limitation of the study design, and I named it clearly in the report. It
@@ -405,7 +407,7 @@ export default function DeskesCaseStudy() {
                 participants did not post and stayed on the home page throughout the task — yet their
                 Likert ratings for ease of finding the desired destination yielded a median of 4 out of 5.
                 That discrepancy between self-reported ease and observed behavior is consistent with the
-                social desirability dynamic noted in the cross-cultural section, and it is why I did not
+                possible social desirability dynamic noted in the cross-cultural section, and it is why I did not
                 rely on the ratings alone. The behavioral data told a clearer story: the posting function
                 was not discoverable from the home page, regardless of how participants reported the
                 experience.
@@ -602,7 +604,7 @@ export default function DeskesCaseStudy() {
               flexWrap: "wrap",
             }}
           >
-            <Link href="/work">← Back to work</Link>
+            <NextProject current="/work/deskes" />
           </nav>
         </Container>
       </section>

@@ -28,7 +28,6 @@ pnpm lint
 | `app/work/ctar-training/` | CTAR case study (master's thesis) |
 | `app/work/deskes/` | Də'skəs usability study |
 | `app/work/spendsense/` | SpendSense case study |
-| `app/work/project-4/` | Older backup of the CTAR case study (not linked, marked noindex) |
 | `app/about/`, `app/playground/` | About, visual work gallery with a detail viewer |
 | `app/thinking/` | Writing. Hidden from the nav and search until the first post; re-add the link in `components/nav.tsx`, `components/footer.tsx` and the homepage, and remove its `robots` noindex |
 | `app/layout.tsx` | Fonts, site title, description, link-preview metadata and Person structured data for search |
