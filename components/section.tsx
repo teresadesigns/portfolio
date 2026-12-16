@@ -33,3 +33,13 @@ export function MetaRow({ items }: { items: string[] }) {
     </div>
   );
 }
+
+export function PageHeader({ meta, title, lede }: { meta: string[]; title: string; lede?: ReactNode }) {
+  return (
+    <header>
+      <MetaRow items={meta} />
+      <h1 className="page-title">{title}</h1>
+      {lede && <p className="sec-text" style={{ marginTop: 0, maxWidth: "600px" }}>{lede}</p>}
+    </header>
+  );
+}

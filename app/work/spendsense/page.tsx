@@ -61,7 +61,7 @@ function Labeled({ label, children }: { label: string; children: ReactNode }) {
 
 export default function SpendSenseCaseStudy() {
   return (
-    <article>
+    <article className="case-study">
       {/* Header */}
       <section>
         <Container>

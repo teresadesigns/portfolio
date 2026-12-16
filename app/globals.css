@@ -314,8 +314,7 @@ nav ul {
     line-height: 1;
     margin-top: 0;
   }
-  .meta-row span:nth-child(2),
-  .meta-row span:nth-child(3) {
+  .meta-row span:not(:first-child) {
     display: none;
   }
 }
@@ -351,3 +350,122 @@ nav ul {
   padding-right: 0;
 }
 
+
+/* About page */
+.about-intro {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-intro img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.about-lead {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.45;
+  font-weight: 300;
+  color: var(--foreground);
+  max-width: 720px;
+}
+
+.about-p {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--foreground-muted);
+  max-width: 720px;
+}
+
+.about-lead + .about-p {
+  margin-top: 18px;
+}
+
+.about-h3 {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #919191;
+}
+
+@media (max-width: 768px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .about-intro img {
+    width: min(240px, 70%);
+  }
+}
+
+/* Case study pages (Deskes, SpendSense): Pebble-style numbered sections */
+.cs-facts {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 8px 16px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--foreground-muted);
+  max-width: 720px;
+}
+
+.cs-facts-lab {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  padding-top: 2px;
+}
+
+.case-study {
+  counter-reset: cs;
+}
+
+.case-study > section + section {
+  margin-top: clamp(64px, 9vw, 96px);
+}
+
+.case-study > section + section > div {
+  border-top: 1.5px solid var(--accent);
+  padding-top: 32px;
+}
+
+.case-study > section > div > h2 {
+  counter-increment: cs;
+  font-size: clamp(24px, 2.8vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.case-study > section > div > h2::before {
+  content: counter(cs, decimal-leading-zero);
+  display: block;
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.case-study h3 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.case-study p,
+.case-study li {
+  color: var(--foreground-muted);
+}
+
+.case-study a {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
+import { PageHeader, Section } from "@/components/section";
 
 export const metadata: Metadata = {
   title: "About",
@@ -9,48 +10,33 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <article>
-      <header>
-        <section>
-          <Container>
-            <h1>About</h1>
-          </Container>
-        </section>
-      </header>
+    <Container size="wide" padded>
+      <PageHeader
+        meta={["Teresa Yeh", "About", "UX Researcher", "MS HCDE, University of Washington"]}
+        title="About"
+      />
 
-      {/* Intro */}
-      <section>
-        <Container>
+      <Section label="Intro" num="01">
+        <div className="about-intro">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/about/teresa.jpg"
-            alt="Portrait of Teresa Yeh"
-            style={{
-              width: "min(280px, 70%)",
-              aspectRatio: "1 / 1",
-              objectFit: "cover",
-              borderRadius: "8px",
-              display: "block",
-              marginBottom: "var(--spacing-block)",
-            }}
-          />
-          <p style={{ fontSize: "1.125rem", lineHeight: 1.7 }}>
+          <img src="/about/teresa.jpg" alt="Portrait of Teresa Yeh" />
+          <div>
+            <p className="about-lead">
             Hi, I&apos;m Teresa. I&apos;m a UX researcher and product designer focused on
             healthcare and behavior change — on what makes solutions actually reach
             the people they&apos;re built for, and sustain a place in their lives.
           </p>
-          <p style={{ marginTop: "var(--spacing-element)", lineHeight: 1.7 }}>
+          <p className="about-p">
             I study what stands between a person and the support they need. Sometimes
             it&apos;s awareness and access. Sometimes, I&apos;ve learned, it&apos;s the design itself.
           </p>
-        </Container>
-      </section>
+          </div>
+        </div>
+      </Section>
 
-      {/* Journey */}
-      <section>
-        <Container>
-          <h2>Journey</h2>
-          <p style={{ marginTop: "var(--spacing-element)", lineHeight: 1.7 }}>
+      <Section label="Journey" num="02">
+        <h2 className="sec-title">Why well-designed solutions go unused</h2>
+          <p className="about-p">
             I trained in industrial design in Taiwan (B.Des &amp; M.Des, Tatung University),
             where one question kept unsettling me: why are so many well-designed solutions
             never actually used? Working across assistive technology, healthcare, and a
@@ -59,7 +45,7 @@ export default function AboutPage() {
             accounted for real constraints (budget, supply chains, existing workflows)
             were the ones that actually reached people.
           </p>
-          <p style={{ marginTop: "var(--spacing-element)", lineHeight: 1.7 }}>
+          <p className="about-p">
             That question became personal watching my grandmother — a farmer&apos;s wife who
             learned to read as an adult and took painting classes in her later years —
             slowly withdraw after my grandfather passed, until Parkinson&apos;s and dementia
@@ -68,7 +54,7 @@ export default function AboutPage() {
             existed. It was in everything surrounding the moment a person or family
             needed to act.
           </p>
-          <p style={{ marginTop: "var(--spacing-element)", lineHeight: 1.7 }}>
+          <p className="about-p">
             My master&apos;s thesis put that question to the test: I designed a biofeedback
             swallowing-rehabilitation device for older adults, grounded in Flow Theory and
             speech-therapist interviews. It worked — but user testing revealed the
@@ -79,14 +65,10 @@ export default function AboutPage() {
             brought me to the M.S. in Human Centered Design &amp; Engineering at the
             University of Washington.
           </p>
-        </Container>
-      </section>
+      </Section>
 
-      {/* Values & mindset */}
-      <section>
-        <Container>
-          <h2>Values &amp; mindset</h2>
-          <p style={{ marginTop: "var(--spacing-element)", lineHeight: 1.7 }}>
+      <Section label="Values & mindset" num="03">
+          <p className="about-p">
             I&apos;m drawn to problems with long-term consequences: health behavior, daily
             habits, well-being — places where getting it right means earning a quiet,
             lasting place in someone&apos;s life.
@@ -97,58 +79,49 @@ export default function AboutPage() {
             <li>Bridging research and making — evidence that shapes decisions</li>
             <li>Empathy with rigor: caring about impact, not just output</li>
           </ul>
-        </Container>
-      </section>
+      </Section>
 
-      {/* Skills & Expertise */}
-      <section>
-        <Container>
-          <h2>Skills &amp; expertise</h2>
+      <Section label="Skills & expertise" num="04">
           <div style={{ marginTop: "var(--spacing-block)", display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
             <div>
-              <h3>Research methods</h3>
-              <p style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)", lineHeight: 1.7 }}>
+              <h3 className="about-h3">Research methods</h3>
+              <p className="about-p" style={{ marginTop: "6px" }}>
                 Mixed-methods research design · Usability testing &amp; moderation · User interviews ·
                 Survey design · Thematic analysis · Accessibility audits · Statistical analysis
                 (Spearman&apos;s, Mann-Whitney U, SEM)
               </p>
             </div>
             <div>
-              <h3>Tools</h3>
-              <p style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)", lineHeight: 1.7 }}>
+              <h3 className="about-h3">Tools</h3>
+              <p className="about-p" style={{ marginTop: "6px" }}>
                 Atlas.ti · NVivo · SmartPLS · Python &amp; Excel (analysis &amp; visualization) ·
                 Tableau · Figma
               </p>
             </div>
             <div>
-              <h3>Domains</h3>
-              <p style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)", lineHeight: 1.7 }}>
+              <h3 className="about-h3">Domains</h3>
+              <p className="about-p" style={{ marginTop: "6px" }}>
                 Healthcare · Behavior change · Accessibility · Aging &amp; rehabilitation ·
                 Assistive technology
               </p>
             </div>
           </div>
-        </Container>
-      </section>
+      </Section>
 
-      {/* Resume */}
-      <section>
-        <Container>
-          <h2>Resume</h2>
-          <p style={{ marginTop: "var(--spacing-element)" }}>
+      <Section label="Resume" num="05">
+          <p className="about-p" style={{ marginTop: 0 }}>
             Want the full details? Download my resume or connect with me on LinkedIn.
           </p>
           <div style={{ marginTop: "var(--spacing-block)", display: "flex", gap: "var(--spacing-block)", flexWrap: "wrap" }}>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
               Download resume (PDF)
             </a>
-            <a href="mailto:chyeh12@uw.edu">Email me</a>
-            <a href="https://www.linkedin.com/in/teresa-yeh" target="_blank" rel="noopener noreferrer">
+            <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="mailto:chyeh12@uw.edu">Email me</a>
+            <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="https://www.linkedin.com/in/teresa-yeh" target="_blank" rel="noopener noreferrer">
               View LinkedIn profile
             </a>
           </div>
-        </Container>
-      </section>
-    </article>
+      </Section>
+    </Container>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
+import { PageHeader, Section } from "@/components/section";
 
 export const metadata: Metadata = {
   title: "Thinking",
@@ -9,34 +10,18 @@ export const metadata: Metadata = {
 
 export default function ThinkingPage() {
   return (
-    <>
-      <section>
-        <Container>
-          <h1>Thinking</h1>
-          <p style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)" }}>
-            Writing about UX research, design, and human-centered systems.
-          </p>
-        </Container>
-      </section>
-
-      <section>
-        <Container>
-          <div
-            style={{
-              marginTop: "var(--spacing-block)",
-              paddingTop: "var(--spacing-block)",
-              paddingBottom: "var(--spacing-block)",
-              borderTop: "1px solid var(--border)",
-              borderBottom: "1px solid var(--border)",
-            }}
-          >
-            <p style={{ color: "var(--foreground-muted)", fontWeight: 600 }}>coming soon.</p>
-            <p style={{ marginTop: "0.25rem", color: "var(--foreground-muted)" }}>
-              my thoughts on trends, technology, design, and more.
-            </p>
-          </div>
-        </Container>
-      </section>
-    </>
+    <Container size="wide" padded>
+      <PageHeader
+        meta={["Teresa Yeh", "Thinking out loud", "Notes and essays", "2026"]}
+        title="Thinking"
+        lede="Writing about UX research, design, and human-centered systems."
+      />
+      <Section label="Writing" num="01">
+        <h2 className="sec-title">Coming soon</h2>
+        <p className="sec-text" style={{ marginTop: "10px" }}>
+          My thoughts on trends, technology, design, and more.
+        </p>
+      </Section>
+    </Container>
   );
 }

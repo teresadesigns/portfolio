@@ -23,7 +23,7 @@ function Figure({ src, alt, caption }: { src: string; alt: string; caption: stri
 
 export default function DeskesCaseStudy() {
   return (
-    <article>
+    <article className="case-study">
       {/* Header */}
       <section>
         <Container>

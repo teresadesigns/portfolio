@@ -52,7 +52,7 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-          gap: "var(--spacing-block) var(--spacing-element)",
+          gap: "48px 24px",
         }}
       >
         {pieces.map((p, i) => (
@@ -75,14 +75,14 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
                   objectFit: "cover",
                   objectPosition: "top",
                   display: "block",
-                  borderRadius: "4px",
-                  border: "1px solid var(--border)",
+                  borderRadius: "8px",
+                  background: "#F4F5F7",
                 }}
               />
             </button>
-            <figcaption style={{ marginTop: "var(--spacing-inline)" }}>
-              <p style={{ fontWeight: 600 }}>{p.title}</p>
-              <p style={{ marginTop: "0.25rem", color: "var(--foreground-muted)", lineHeight: 1.6 }}>{p.caption}</p>
+            <figcaption style={{ marginTop: "14px" }}>
+              <p style={{ fontSize: "18px", fontWeight: 400, letterSpacing: "-0.01em", color: "var(--foreground)" }}>{p.title}</p>
+              <p style={{ marginTop: "4px", fontSize: "14px", color: "var(--foreground-muted)", lineHeight: 1.6 }}>{p.caption}</p>
             </figcaption>
           </figure>
         ))}

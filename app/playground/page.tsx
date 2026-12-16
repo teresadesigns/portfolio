@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { Gallery, type GalleryPiece } from "@/components/gallery";
+import { PageHeader, Section } from "@/components/section";
 
 export const metadata: Metadata = {
   title: "Playground",
@@ -99,21 +100,15 @@ const pieces: GalleryPiece[] = [
 
 export default function PlaygroundPage() {
   return (
-    <>
-      <section>
-        <Container>
-          <h1>Playground</h1>
-          <p style={{ marginTop: "var(--spacing-inline)", color: "var(--foreground-muted)" }}>
-            Visual work outside of research: illustration, packaging, key visuals, and interfaces.
-          </p>
-        </Container>
-      </section>
-
-      <section>
-        <Container size="wide">
-          <Gallery pieces={pieces} />
-        </Container>
-      </section>
-    </>
+    <Container size="wide" padded>
+      <PageHeader
+        meta={["Teresa Yeh", "Playground", "Visual and interaction design", "2026"]}
+        title="Playground"
+        lede="Visual work outside of research: illustration, packaging, key visuals, and interfaces. Click a piece to read more."
+      />
+      <Section label="Selected pieces" num="01">
+        <Gallery pieces={pieces} />
+      </Section>
+    </Container>
   );
 }

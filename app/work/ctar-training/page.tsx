@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import Link from "next/link";
+import { MetaRow } from "@/components/section";
 
 export const metadata: Metadata = {
   title: "The Adoption Gap: CTAR Swallowing Training",
@@ -24,12 +25,13 @@ const rowStyle: React.CSSProperties = {
   gap: "var(--spacing-block)",
   paddingTop: "var(--spacing-block)",
   paddingBottom: "var(--spacing-block)",
-  borderTop: "1px solid var(--border)",
+  borderTop: "1.5px solid var(--accent)",
 };
 
 const labelStyle: React.CSSProperties = {
-  fontSize: "0.875rem",
-  color: "var(--foreground-muted)",
+  fontSize: "12px",
+  fontWeight: 500,
+  color: "var(--accent)",
 };
 
 const metaLabelStyle: React.CSSProperties = {
@@ -48,10 +50,8 @@ export default function CTARCaseStudy() {
       {/* ── HEADER ── */}
       <section>
         <Container size="wide">
-          <p style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", marginBottom: "var(--spacing-inline)" }}>
-            Master&apos;s Thesis Case Study
-          </p>
-          <h1 style={{ maxWidth: "18ch" }}>
+          <MetaRow items={["Teresa Yeh", "Master's thesis case study", "Sep 2022 – Jun 2024"]} />
+          <h1 className="page-title" style={{ maxWidth: "20ch" }}>
             The Adoption Gap: Why Older Adults Don&apos;t Keep Training?
           </h1>
         </Container>
