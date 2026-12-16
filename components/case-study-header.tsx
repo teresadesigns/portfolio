@@ -1,4 +1,3 @@
-import { MetaRow } from "@/components/section";
 import { Tags } from "@/components/tags";
 
 type CaseStudyHeaderProps = {
@@ -12,7 +11,6 @@ type CaseStudyHeaderProps = {
 export function CaseStudyHeader({ title, role, timeline, team, tags }: CaseStudyHeaderProps) {
   return (
     <header>
-      <MetaRow items={["Teresa Yeh", "Case study", timeline.split(" · ")[0]]} />
       <h1 className="page-title" style={{ maxWidth: "20ch" }}>{title}</h1>
       <div className="cs-facts">
         <p className="cs-facts-lab">Role</p>

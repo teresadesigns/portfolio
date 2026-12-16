@@ -8,7 +8,7 @@ export function Section({
   id,
   children,
 }: {
-  label: string;
+  label?: string;
   num?: string;
   id?: string;
   children: ReactNode;
@@ -16,7 +16,7 @@ export function Section({
   return (
     <section id={id} className="sec">
       <div className="sec-lab">
-        <div className="q">{label}</div>
+        {label && <div className="q">{label}</div>}
         {num && <div className="num">{num}</div>}
       </div>
       <div className="sec-body">{children}</div>
@@ -24,20 +24,10 @@ export function Section({
   );
 }
 
-export function MetaRow({ items }: { items: string[] }) {
-  return (
-    <div className="meta-row">
-      {items.map((t) => (
-        <span key={t}>{t}</span>
-      ))}
-    </div>
-  );
-}
 
-export function PageHeader({ meta, title, lede }: { meta: string[]; title: string; lede?: ReactNode }) {
+export function PageHeader({ title, lede }: { title: string; lede?: ReactNode }) {
   return (
     <header>
-      <MetaRow items={meta} />
       <h1 className="page-title">{title}</h1>
       {lede && <p className="sec-text" style={{ marginTop: 0, maxWidth: "600px" }}>{lede}</p>}
     </header>

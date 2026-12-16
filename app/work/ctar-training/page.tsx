@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import Link from "next/link";
-import { MetaRow } from "@/components/section";
 import { CaseStudyToc } from "@/components/case-study-toc";
 
 export const metadata: Metadata = {
@@ -39,8 +38,6 @@ const labelStyle: React.CSSProperties = {
 const metaLabelStyle: React.CSSProperties = {
   fontSize: "0.75rem",
   color: "var(--foreground-muted)",
-  letterSpacing: "0.08em",
-  textTransform: "uppercase",
   marginBottom: "0.25rem",
 };
 
@@ -53,7 +50,6 @@ export default function CTARCaseStudy() {
       {/* ── HEADER ── */}
       <section>
         <Container size="wide">
-          <MetaRow items={["Teresa Yeh", "Master's thesis case study", "Sep 2022 – Jun 2024"]} />
           <h1 className="page-title" style={{ maxWidth: "20ch" }}>
             The Adoption Gap: Why Older Adults Don&apos;t Keep Training?
           </h1>
@@ -74,15 +70,15 @@ export default function CTARCaseStudy() {
             marginTop: "var(--spacing-block)",
           }}>
             <div>
-              <p style={metaLabelStyle}>ROLE</p>
+              <p style={metaLabelStyle}>Role</p>
               <p>Lead UX Researcher</p>
             </div>
             <div>
-              <p style={metaLabelStyle}>START / END</p>
+              <p style={metaLabelStyle}>Dates</p>
               <p>Sep 2022 – Jun 2024</p>
             </div>
             <div>
-              <p style={metaLabelStyle}>SECTOR</p>
+              <p style={metaLabelStyle}>Sector</p>
               <p>Preventive Health · Aging · Behavior Change</p>
             </div>
           </div>
@@ -144,21 +140,21 @@ export default function CTARCaseStudy() {
             <h2 style={{ ...labelStyle, fontWeight: 500 }}>Overview</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
               <div>
-                <p style={metaLabelStyle}>METHODS</p>
+                <p style={metaLabelStyle}>Methods</p>
                 <p>
                   Literature review, expert interviews, theory-driven measurement model, 27-item survey (n=30),
                   qualitative interviews, PLS-SEM
                 </p>
               </div>
               <div>
-                <p style={metaLabelStyle}>CONTEXT</p>
+                <p style={metaLabelStyle}>Context</p>
                 <p>
                   Preventive training device for dysphagia (swallowing difficulty), designed for adults 50+,
                   before symptom onset
                 </p>
               </div>
               <div>
-                <p style={metaLabelStyle}>THE FINDING</p>
+                <p style={metaLabelStyle}>The finding</p>
                 <p>
                   My model showed intrinsic motivation, not self-efficacy, as the strongest predictor of
                   long-term use. I&rsquo;d expected self-efficacy (confidence in using the device) to matter
@@ -170,7 +166,7 @@ export default function CTARCaseStudy() {
                 </p>
               </div>
                      <div>
-                <p style={metaLabelStyle}>PRESENTED AT</p>
+                <p style={metaLabelStyle}>Presented at</p>
                 <p>IEEE-ICASI 2025 conference; Journal of Design 2024 conference, Taiwan</p>
               </div>
             </div>

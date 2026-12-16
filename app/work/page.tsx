@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
-import { MetaRow } from "@/components/section";
 import { ProjectSection } from "@/components/project-section";
 import { projects } from "@/lib/projects";
 
@@ -14,7 +13,6 @@ export default function WorkPage() {
   return (
     <Container size="wide" padded>
       <section style={{ padding: 0 }}>
-        <MetaRow items={["Teresa Yeh", "Selected work", "UX research case studies", "2022 – 2026"]} />
         <h1 className="page-title">Work</h1>
         <p style={{ fontSize: "15px", color: "var(--foreground-muted)", maxWidth: "600px" }}>
           Case studies in UX research for healthcare, behavior change, and long-term adoption.

@@ -103,7 +103,6 @@ export default function PlaygroundPage() {
   return (
     <Container size="wide" padded>
       <PageHeader
-        meta={["Teresa Yeh", "Playground", "Visual and interaction design", "2026"]}
         title="Playground"
         lede="Visual work outside of research: illustration, packaging, key visuals, and interfaces. Click a piece to read more."
       />

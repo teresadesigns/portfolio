@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
-import { MetaRow, Section } from "@/components/section";
+import { Section } from "@/components/section";
 import { ProjectSection } from "@/components/project-section";
 import { projects } from "@/lib/projects";
 
@@ -16,8 +16,7 @@ export default function Home() {
       <Container size="wide" padded>
         {/* Intro */}
         <section id="hero" style={{ padding: 0 }}>
-          <MetaRow items={["Teresa Yeh", "UX Researcher", "MS HCDE, University of Washington", "2026"]} />
-          <p className="wordmark" style={{ fontSize: "clamp(56px, 9vw, 104px)", lineHeight: 1, marginTop: "56px" }}>
+          <p className="wordmark" style={{ fontSize: "clamp(56px, 9vw, 104px)", lineHeight: 1, marginTop: "24px" }}>
             [teresa yeh]
           </p>
           <h1

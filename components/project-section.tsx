@@ -5,7 +5,7 @@ import type { Project } from "@/lib/projects";
 
 export function ProjectSection({ project: p, num }: { project: Project; num: string }) {
   return (
-    <Section label="Case study" num={num}>
+    <Section num={num}>
       <Link href={p.href} className="work-card" style={{ display: "block", borderBottom: "none", color: "inherit" }}>
         <h2 className="sec-title">{p.title}</h2>
         <p className="sec-meta">{p.meta}</p>
@@ -15,10 +15,7 @@ export function ProjectSection({ project: p, num }: { project: Project; num: str
         </div>
         <p className="sec-text">{p.description}</p>
         {p.result && (
-          <p className="sec-result">
-            <span>Result</span>
-            {p.result}
-          </p>
+          <p className="sec-result">{p.result}</p>
         )}
         <Tags items={p.tags} />
         <p className="sec-link">Read case study →</p>

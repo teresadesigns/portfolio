@@ -13,7 +13,6 @@ export default function AboutPage() {
   return (
     <Container size="wide" padded>
       <PageHeader
-        meta={["Teresa Yeh", "About", "UX Researcher", "MS HCDE, University of Washington"]}
         title="About"
       />
 

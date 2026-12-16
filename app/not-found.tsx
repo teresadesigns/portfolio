@@ -6,7 +6,6 @@ export default function NotFound() {
   return (
     <Container size="wide" padded>
       <PageHeader
-        meta={["Teresa Yeh", "404"]}
         title="Page not found"
         lede="This page doesn't exist or has moved."
       />

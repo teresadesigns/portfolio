@@ -14,7 +14,6 @@ export default function ThinkingPage() {
   return (
     <Container size="wide" padded>
       <PageHeader
-        meta={["Teresa Yeh", "Thinking out loud", "Notes and essays", "2026"]}
         title="Thinking"
         lede="Writing about UX research, design, and human-centered systems."
       />
