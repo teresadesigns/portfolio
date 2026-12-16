@@ -8,6 +8,7 @@ export type GalleryPiece = {
   title: string;
   caption: string;
   details?: string[];
+  link?: { href: string; label: string };
 };
 
 export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
@@ -83,6 +84,16 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
             <figcaption style={{ marginTop: "14px" }}>
               <p style={{ fontSize: "18px", fontWeight: 400, letterSpacing: "-0.01em", color: "var(--foreground)" }}>{p.title}</p>
               <p style={{ marginTop: "4px", fontSize: "14px", color: "var(--foreground-muted)", lineHeight: 1.6 }}>{p.caption}</p>
+              {p.link && (
+                <a
+                  href={p.link.href}
+                  target="_blank"
+                  rel="noopener"
+                  style={{ display: "inline-block", marginTop: "8px", fontSize: "14px", color: "var(--accent)", borderBottom: "1px solid var(--accent)" }}
+                >
+                  {p.link.label} ↗
+                </a>
+              )}
             </figcaption>
           </figure>
         ))}
@@ -132,6 +143,16 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
                 {d}
               </p>
             ))}
+            {piece.link && (
+              <a
+                href={piece.link.href}
+                target="_blank"
+                rel="noopener"
+                style={{ display: "inline-block", marginTop: "1rem", color: "#8FA4FF", borderBottom: "1px solid #8FA4FF" }}
+              >
+                {piece.link.label} ↗
+              </a>
+            )}
           </div>
           <div onClick={(e) => e.stopPropagation()} style={{ display: "flex", gap: "12px" }}>
             <button type="button" onClick={() => step(-1)} aria-label="Previous" style={navBtn}>

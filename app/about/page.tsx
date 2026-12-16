@@ -116,7 +116,7 @@ export default function AboutPage() {
             <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
               Download resume (PDF)
             </a>
-            <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="mailto:chyeh12@uw.edu">Email me</a>
+            <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="mailto:teresa.yeh1999@gmail.com">Email me</a>
             <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="https://www.linkedin.com/in/teresa-yeh" target="_blank" rel="noopener noreferrer">
               View LinkedIn profile
             </a>

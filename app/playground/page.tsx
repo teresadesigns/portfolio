@@ -23,6 +23,7 @@ const pieces: GalleryPiece[] = [
       "A squeeze turns on warmth, cooling, a breathing light or a soft pulse, with no screen and no sound. A longer hold calls the companion, and the nurse's screen shows the request. I built the prototype and ran a blind test with one participant, who learned every gesture from the instruction card alone and liked the soothing modes layered together.",
       "In critique, the soothing part worked, but the calling part needs fixes. Soothing and calling were too easy to mix up, and reviewers felt that a nurse seeing every call could hurt their trust in Pebble, so my next step is a physical switch between the two modes and letting patients pre-approve their companion.",
     ],
+    link: { href: "https://claude.ai/artifact/KqA52z87WeXvnzywh7uk5E", label: "Try the interactive prototype" },
   },
   {
     src: "/playground/ruilong-illustrations.jpg",

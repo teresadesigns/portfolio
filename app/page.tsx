@@ -72,7 +72,7 @@ export default function Home() {
         <Section label="Contact" id="closing">
           <p style={{ fontSize: "clamp(18px, 2vw, 22px)", lineHeight: 1.45, fontWeight: 300, color: "var(--foreground)" }}>
             Still curious about [ teresa ]?{" "}
-            <a href="mailto:chyeh12@uw.edu" style={{ color: "var(--accent)", borderBottom: "1px solid var(--accent)" }}>
+            <a href="mailto:teresa.yeh1999@gmail.com" style={{ color: "var(--accent)", borderBottom: "1px solid var(--accent)" }}>
               Let&apos;s connect!
             </a>
           </p>

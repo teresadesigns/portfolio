@@ -27,10 +27,10 @@ export function Footer() {
             <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "0px" }}>
               <p style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", fontWeight: 600 }}>Let&apos;s connect!</p>
               <a
-                href="mailto:chyeh12@uw.edu"
+                href="mailto:teresa.yeh1999@gmail.com"
                 style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}
               >
-                chyeh12@uw.edu
+                teresa.yeh1999@gmail.com
               </a>
               <a
                 href="https://linkedin.com/in/teresa-yeh"
