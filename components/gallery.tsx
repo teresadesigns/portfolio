@@ -7,6 +7,7 @@ export type GalleryPiece = {
   alt: string;
   title: string;
   caption: string;
+  details?: string[];
 };
 
 export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
@@ -101,9 +102,10 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
-            padding: "24px",
-            gap: "16px",
+            justifyContent: "flex-start",
+            overflowY: "auto",
+            padding: "72px 24px 40px",
+            gap: "20px",
           }}
         >
           <button
@@ -111,7 +113,7 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
             onClick={close}
             aria-label="Close"
             autoFocus
-            style={{ ...navBtn, position: "absolute", top: 16, right: 16 }}
+            style={{ ...navBtn, position: "fixed", top: 16, right: 16 }}
           >
             ×
           </button>
@@ -120,11 +122,16 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
             src={piece.src}
             alt={piece.alt}
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: "min(1200px, 100%)", maxHeight: "72vh", objectFit: "contain", borderRadius: "4px" }}
+            style={{ maxWidth: "min(1200px, 100%)", maxHeight: "62vh", objectFit: "contain", borderRadius: "4px" }}
           />
-          <div onClick={(e) => e.stopPropagation()} style={{ color: "#eee", maxWidth: "70ch", textAlign: "center" }}>
-            <p style={{ fontWeight: 600, color: "#fff" }}>{piece.title}</p>
+          <div onClick={(e) => e.stopPropagation()} style={{ color: "#eee", maxWidth: "70ch", textAlign: "left" }}>
+            <p style={{ fontWeight: 600, color: "#fff", fontSize: "1.25rem" }}>{piece.title}</p>
             <p style={{ marginTop: "0.25rem", color: "#c8c8c8", lineHeight: 1.6 }}>{piece.caption}</p>
+            {piece.details?.map((d) => (
+              <p key={d} style={{ marginTop: "0.75rem", color: "#e4e4e4", lineHeight: 1.7 }}>
+                {d}
+              </p>
+            ))}
           </div>
           <div onClick={(e) => e.stopPropagation()} style={{ display: "flex", gap: "12px" }}>
             <button type="button" onClick={() => step(-1)} aria-label="Previous" style={navBtn}>

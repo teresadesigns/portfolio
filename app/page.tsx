@@ -84,8 +84,16 @@ export default function Home() {
                   background: "#E8E8E8",
                   borderRadius: "4px",
                   marginTop: "50px",
+                  overflow: "hidden",
                 }}
-              />
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/work/ctar/cover.jpg"
+                  alt="An older woman eating a spoonful of food with a focused expression"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%", display: "block" }}
+                />
+              </div>
               <div style={{ marginTop: "15px", maxWidth: "650px" }}>
                 <p style={{ fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252", fontWeight: 600, letterSpacing:"-0.2px" }}>
                   The Adoption Gap: Why Older Adults Don&apos;t Keep Training?

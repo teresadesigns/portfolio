@@ -16,8 +16,8 @@ const projects = [
     description:
       "Investigating how flow-informed interaction design influences engagement and continuous intention to use in preventive swallowing training.",
     tags: "Research design · Moderated user testing · SEM analysis · Contextual observation · Interdisciplinary collaboration",
-    image: null,
-    alt: "",
+    image: "/work/ctar/cover.jpg",
+    alt: "An older woman eating a spoonful of food with a focused expression",
   },
   {
     href: "/work/deskes",
@@ -75,7 +75,7 @@ export default function WorkPage() {
                       src={p.image}
                       alt={p.alt}
                       loading="lazy"
-                      style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: p.href === "/work/ctar-training" ? "center 30%" : "top", display: "block" }}
                     />
                   )}
                 </div>
