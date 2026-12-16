@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/work/spendsense", priority: 0.8 },
     { path: "/about", priority: 0.8 },
     { path: "/playground", priority: 0.6 },
+    { path: "/reading", priority: 0.5 },
   ];
   return pages.map(({ path, priority }) => ({
     url: `${base}${path}`,

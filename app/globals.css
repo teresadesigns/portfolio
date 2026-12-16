@@ -591,3 +591,78 @@ nav ul {
   color: var(--accent);
   border-color: var(--accent);
 }
+
+/* Reading page (Curius saves and highlights) */
+.reading-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reading-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.reading-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.reading-date {
+  font-size: 13px;
+  color: var(--foreground-subtle);
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reading-title {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.reading-title a {
+  border-bottom: none;
+}
+
+.reading-meta {
+  font-size: 13px;
+  color: var(--foreground-subtle);
+  margin-top: 4px;
+}
+
+.reading-quote {
+  margin: 12px 0 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--rule-soft);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--foreground-muted);
+}
+
+.reading-more {
+  margin-top: 10px;
+}
+
+.reading-more summary {
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+  width: fit-content;
+}
+
+@media (max-width: 480px) {
+  .reading-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .nav-hide-sm {
+    display: none;
+  }
+}

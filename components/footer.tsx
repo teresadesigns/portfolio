@@ -49,6 +49,7 @@ export function Footer() {
             <Link href="/work"      style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Work</Link>
             <Link href="/about"     style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>About</Link>
             <Link href="/playground" style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Playground</Link>
+            <Link href="/reading"    style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Reading</Link>
           </nav>
         </div>
       </Container>
