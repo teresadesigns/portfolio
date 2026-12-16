@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
+import { Tags } from "@/components/tags";
 
 export default function Home() {
   return (
@@ -101,12 +102,7 @@ export default function Home() {
                   Investigating how flow-informed interaction design influences engagement and continuous
                   intention to use in preventive swallowing training.
                 </p>
-                <div className="work-card-tags">
-                  <p style={{ marginTop: "10px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#6E6E6E",letterSpacing:"-0.2px", lineHeight: 1.5 }}>
-                    Research design · Moderated user testing · SEM analysis · Contextual observation ·
-                    Interdisciplinary collaboration
-                  </p>
-                </div>
+                <Tags items={["Research design", "Moderated user testing", "SEM analysis", "Contextual observation", "Interdisciplinary collaboration"]} />
               </div>
             </Link>
           </article>
@@ -146,6 +142,7 @@ export default function Home() {
                     End-to-end usability evaluation of a mental wellness social platform for young people
                     in Kenya.
                   </p>
+                  <Tags items={["Usability testing", "Think-aloud", "SUS", "Cross-cultural research", "Severity rating"]} />
                 </div>
               </Link>
             </article>
@@ -178,11 +175,7 @@ export default function Home() {
                   <p style={{ marginTop: "0px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#525252", letterSpacing: "-0.2px", lineHeight: 1.5 }}>
                     A budgeting app that helps early-career professionals rebalance after overspending, without guilt.
                   </p>
-                  <div className="work-card-tags">
-                    <p style={{ marginTop: "10px", fontFamily: "var(--font-inter)", fontSize: "16px", color: "#6E6E6E", letterSpacing: "-0.2px", lineHeight: 1.5 }}>
-                      Survey &amp; interviews · Synthesis · Usability testing · Rebalance flow design
-                    </p>
-                  </div>
+                  <Tags items={["Survey & interviews", "Synthesis", "Usability testing", "Rebalance flow design"]} />
                 </div>
               </Link>
             </article>

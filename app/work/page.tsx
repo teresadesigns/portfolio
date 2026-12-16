@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/container";
+import { Tags } from "@/components/tags";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -83,9 +84,7 @@ export default function WorkPage() {
                   <p style={{ ...text, fontWeight: 600 }}>{p.title}</p>
                   <p style={{ ...text, fontSize: "14px", color: "#6E6E6E" }}>{p.meta}</p>
                   <p style={{ ...text, marginTop: "6px" }}>{p.description}</p>
-                  <div className="work-card-tags">
-                    <p style={{ ...text, marginTop: "10px", color: "#6E6E6E" }}>{p.tags}</p>
-                  </div>
+                  <Tags items={p.tags.split(" · ")} />
                 </div>
               </Link>
             </article>
