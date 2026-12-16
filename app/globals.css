@@ -5,8 +5,13 @@
   --background: #FFFFFF;
   --foreground: #2B2B2B;
   --foreground-muted: #525252;
+  --foreground-subtle: #6E6E6E;
   --border: #DDDDDD;
+  --surface: #F4F5F7;
+  --rule-soft: #D3D6DB;
+  --shadow: var(--shadow);
   --accent: #0431E3;
+  color-scheme: light;
 
   /* Layout */
   --content-width: 65ch;
@@ -26,14 +31,33 @@
   --font-sans: var(--font-inter);
 }
 
+/* Dark theme: follows the system unless the visitor picked light; the nav toggle can force it. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --foreground-muted: #a3a3a3;
-    --border: #333333;
-    --accent: #7D96FF;
+  :root:not([data-theme="light"]) {
+    --background: #101114;
+    --foreground: #ECECEC;
+    --foreground-muted: #B3B3B3;
+    --foreground-subtle: #959595;
+    --border: #2C2F35;
+    --surface: #1A1C21;
+    --rule-soft: #3A3E45;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --accent: #8FA4FF;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --background: #101114;
+  --foreground: #ECECEC;
+  --foreground-muted: #B3B3B3;
+  --foreground-subtle: #959595;
+  --border: #2C2F35;
+  --surface: #1A1C21;
+  --rule-soft: #3A3E45;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --accent: #8FA4FF;
+  color-scheme: dark;
 }
 
 * {
@@ -246,7 +270,7 @@ nav ul {
 .sec-meta {
   margin-top: 6px;
   font-size: 13px;
-  color: #6E6E6E;
+  color: var(--foreground-subtle);
 }
 
 .sec-img {
@@ -254,7 +278,7 @@ nav ul {
   aspect-ratio: 16 / 9;
   border-radius: 8px;
   overflow: hidden;
-  background: #F4F5F7;
+  background: var(--surface);
 }
 
 .sec-img img {
@@ -488,7 +512,7 @@ nav ul {
   width: 16px;
   height: 2px;
   border-radius: 1px;
-  background: #D3D6DB;
+  background: var(--rule-soft);
   transition: width 0.2s ease, background 0.2s ease;
 }
 
@@ -512,7 +536,7 @@ nav ul {
 .cs-toc:hover ul,
 .cs-toc:focus-within ul {
   background: var(--background);
-  box-shadow: 0 0 0 1px var(--border), 0 8px 24px rgba(22, 25, 29, 0.08);
+  box-shadow: 0 0 0 1px var(--border), 0 8px 24px var(--shadow);
 }
 
 .cs-toc:hover .cs-toc-text,
@@ -541,3 +565,24 @@ nav ul {
   color: var(--foreground);
 }
 
+
+/* Light/dark switch in the nav */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}

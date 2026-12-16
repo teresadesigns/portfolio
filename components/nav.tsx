@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "./container";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Nav() {
   return (
@@ -38,6 +39,9 @@ export function Nav() {
             </li>
             <li>
               <Link href="/playground" style={{ borderBottom: "none" }}>Playground</Link>
+            </li>
+            <li>
+              <ThemeToggle />
             </li>
           </ul>
         </div>

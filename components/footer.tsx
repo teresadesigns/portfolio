@@ -25,10 +25,10 @@ export function Footer() {
               [t]
             </Link>
             <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "0px" }}>
-              <p style={{ fontSize: "0.875rem", color: "#525252", fontWeight: 600 }}>Let&apos;s connect!</p>
+              <p style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", fontWeight: 600 }}>Let&apos;s connect!</p>
               <a
                 href="mailto:chyeh12@uw.edu"
-                style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}
+                style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}
               >
                 chyeh12@uw.edu
               </a>
@@ -36,7 +36,7 @@ export function Footer() {
                 href="https://linkedin.com/in/teresa-yeh"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}
+                style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}
               >
                 LinkedIn
               </a>
@@ -45,10 +45,10 @@ export function Footer() {
 
           {/* Right: nav links */}
           <nav style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>
-            <Link href="/"          style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>Home</Link>
-            <Link href="/work"      style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>Work</Link>
-            <Link href="/about"     style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>About</Link>
-            <Link href="/playground" style={{ fontSize: "0.875rem", color: "#525252", borderBottom: "none", textDecoration: "underline", textDecorationColor: "#525252", textUnderlineOffset: "3px" }}>Playground</Link>
+            <Link href="/"          style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Home</Link>
+            <Link href="/work"      style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Work</Link>
+            <Link href="/about"     style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>About</Link>
+            <Link href="/playground" style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Playground</Link>
           </nav>
         </div>
       </Container>

@@ -76,7 +76,7 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
                   objectPosition: "top",
                   display: "block",
                   borderRadius: "8px",
-                  background: "#F4F5F7",
+                  background: "var(--surface)",
                 }}
               />
             </button>

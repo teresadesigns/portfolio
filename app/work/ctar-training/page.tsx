@@ -420,7 +420,7 @@ export default function CTARCaseStudy() {
                     gap: "var(--spacing-element)",
                     paddingTop: "var(--spacing-element)",
                     paddingBottom: "var(--spacing-element)",
-                    borderTop: "1px solid rgba(0,0,0,0.1)",
+                    borderTop: "1px solid var(--border)",
                   }}>
                     <p style={{ fontWeight: 600, fontSize: "1.125rem" }}>{n}.</p>
                     <div>
