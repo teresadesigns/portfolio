@@ -47,6 +47,33 @@ function decodeEntities(s: string) {
     .trim();
 }
 
+// Page titles often repeat the site name ("… | HealthTech Magazine"); the source line already says it.
+const SITE_SUFFIXES = ["NCBI Bookshelf", "NN/G", "EBSCO", "PMC"];
+
+function cleanTitle(raw: string, host: string) {
+  const parts = raw.split(/\s*\|\s*/).filter(Boolean);
+  const fullText = parts.indexOf("Free Full-Text");
+  let t = parts[0] ?? raw;
+  if (fullText >= 0 && parts[fullText + 1]) t = parts[fullText + 1];
+  else if (t.length < 15 && parts.length > 1) t = parts.reduce((a, b) => (b.length > a.length ? b : a));
+  const m = t.match(/^(.{12,}?)\s+[-–—·]\s+([^-–—·]+)$/);
+  if (m) {
+    const tail = m[2].toLowerCase().replace(/[^a-z0-9]/g, "");
+    const site = host.split(".").slice(-2)[0] ?? "";
+    if (SITE_SUFFIXES.includes(m[2].trim()) || (site.length > 3 && tail.includes(site))) t = m[1];
+  }
+  t = t.replace(/\s+(?:on JSTOR|:: SSRN)$/, "").replace(/([^.])\.$/, "$1").trim();
+  // Library databases shout some titles in capitals.
+  if (t.length > 12 && t === t.toUpperCase() && /\p{Lu}/u.test(t)) {
+    t = t
+      .toLowerCase()
+      .replace(/(^|\s)(\p{Ll})(\p{L}*)/gu, (_, sp, first, rest) =>
+        sp && /^(a|an|and|for|in|of|on|or|the|to)$/.test(first + rest) ? sp + first + rest : sp + first.toUpperCase() + rest,
+      );
+  }
+  return t || raw;
+}
+
 function toItem(b: RawBookmark): ReadingItem {
   let host = "";
   try {
@@ -56,7 +83,7 @@ function toItem(b: RawBookmark): ReadingItem {
   return {
     id: String(b.id),
     date: new Date(b.createdAt),
-    title: decodeEntities(b.link.title || host),
+    title: cleanTitle(decodeEntities(b.link.title || host), host),
     url: loginOnly ? null : b.link.url,
     source: loginOnly ? "Library database" : host,
     tags: (b.tags ?? []).map((t) => t.name),

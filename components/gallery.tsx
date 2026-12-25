@@ -133,7 +133,7 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
             src={piece.src}
             alt={piece.alt}
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: "min(1200px, 100%)", maxHeight: "62vh", objectFit: "contain", borderRadius: "4px" }}
+            style={{ maxWidth: "min(1200px, 100%)", maxHeight: "62vh", objectFit: "contain", borderRadius: "8px" }}
           />
           <div onClick={(e) => e.stopPropagation()} style={{ color: "#eee", maxWidth: "70ch", textAlign: "left" }}>
             <p style={{ fontWeight: 600, color: "#fff", fontSize: "1.25rem" }}>{piece.title}</p>

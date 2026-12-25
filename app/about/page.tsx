@@ -22,11 +22,11 @@ export default function AboutPage() {
           <img src="/about/teresa.jpg" alt="Portrait of Teresa Yeh" />
           <div>
             <p className="about-lead">
-            Hi, I&apos;m Teresa. I&apos;m a UX researcher focused on healthcare and behavior
-            change. I study why people do or don&apos;t keep using things meant to help them.
+            Hi, I’m Teresa. I’m a UX researcher focused on healthcare and behavior
+            change. I study why people do or don’t keep using things meant to help them.
           </p>
           <p className="about-p">
-            Sometimes the barrier is awareness or access. Sometimes, I&apos;ve learned, it&apos;s the
+            Sometimes the barrier is awareness or access. Sometimes, I’ve learned, it’s the
             design itself.
           </p>
           </div>
@@ -44,14 +44,14 @@ export default function AboutPage() {
             workflows.
           </p>
           <p className="about-p">
-            That question became personal with my grandmother, a farmer&apos;s wife who
+            That question became personal with my grandmother, a farmer’s wife who
             learned to read as an adult and took painting classes in her later years. After my
-            grandfather passed, I watched her slowly withdraw, until Parkinson&apos;s and dementia
+            grandfather passed, I watched her slowly withdraw, until Parkinson’s and dementia
             took hold. By the time she could no longer remember my name, the window for
             early intervention had long passed. Treatment existed. Knowing when and how to act was the hard part.
           </p>
           <p className="about-p">
-            My master&apos;s thesis put that question to the test: I designed a biofeedback
+            My master’s thesis put that question to the test: I designed a biofeedback
             swallowing-training prototype for older adults, grounded in Flow Theory and
             speech-therapist interviews. The prototype worked as a research tool, but user
             testing revealed the motivational logic was mine, not theirs. Older adults brought their own rhythms,
@@ -63,7 +63,7 @@ export default function AboutPage() {
 
       <Section label="Values & mindset" num="03">
           <p className="about-p">
-            I&apos;m drawn to problems with long-term consequences: health behavior, daily habits
+            I’m drawn to problems with long-term consequences: health behavior, daily habits
             and well-being. I look for the root cause before the solution, and for long-term use over novelty.
           </p>
       </Section>
@@ -75,7 +75,7 @@ export default function AboutPage() {
               <p className="about-p" style={{ marginTop: "6px" }}>
                 Mixed-methods research design · Usability testing &amp; moderation · User interviews ·
                 Survey design · Thematic analysis · Accessibility audits · Statistical analysis
-                (Spearman&apos;s, Mann-Whitney U, SEM)
+                (Spearman’s, Mann-Whitney U, SEM)
               </p>
             </div>
             <div>

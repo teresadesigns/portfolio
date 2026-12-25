@@ -13,7 +13,7 @@ export const metadata = pageMetadata({ path, title, description, ownImage: true,
 const methods = [
   {
     label: "Three tasks",
-    text: "Find content, create a post, and use the AI Assistant. The first two asked people to draw on their own lives and interests, because a made-up persona wouldn't show whether the content felt relevant to them.",
+    text: "Find content, create a post, and use the AI Assistant. The first two asked people to draw on their own lives and interests, because a made-up persona wouldn’t show whether the content felt relevant to them.",
   },
   {
     label: "Observation",
@@ -43,17 +43,17 @@ const findings: Finding[] = [
     title: "People misread what the AI Assistant was for",
     severity: "High",
     quote: {
-      text: "I think it should help me navigate the platform, that's all I'd need from an embedded AI assistant.",
+      text: "I think it should help me navigate the platform, that’s all I’d need from an embedded AI assistant.",
       who: "P4, Seattle, mobile",
     },
     evidence:
-      "5 of 9 participants expected a navigation or search tool. Many closed or ignored it, and several said they wouldn't return.",
+      "5 of 9 participants expected a navigation or search tool. Many closed or ignored it, and several said they wouldn’t return.",
     matters:
       "It was designed as a mental wellness consultant. On mobile it filled nearly half the home screen, so the misreading was also the first impression.",
     rec: "State its purpose in the opening message and on the home page.",
   },
   {
-    title: "People couldn't tell who would see their posts",
+    title: "People couldn’t tell who would see their posts",
     severity: "High",
     quote: {
       text: "I think one thing I do wish, especially if I were in a more sensitive topic, is I wish there was an option to make an anonymous post.",
@@ -61,7 +61,7 @@ const findings: Finding[] = [
     },
     evidence:
       "3 of 6 Seattle participants were confused by “private,” “friends” and “logged in users.” 2 of 9 participants asked for anonymous posting.",
-    matters: "Someone who isn't sure who can read a post about their mental health has a good reason not to write it.",
+    matters: "Someone who isn’t sure who can read a post about their mental health has a good reason not to write it.",
     rec: "Define each privacy setting in plain words, and offer anonymous posts.",
   },
   {
@@ -72,7 +72,7 @@ const findings: Finding[] = [
   {
     title: "Posting was hard to find",
     severity: "High",
-    quote: { text: "There's no way I can post here.", who: "P6, Kenya, mobile" },
+    quote: { text: "There’s no way I can post here.", who: "P6, Kenya, mobile" },
     evidence:
       "None of the 3 Kenyan participants posted. All three stayed on the home page for the whole task. Two others struggled to find where to post.",
     matters:
@@ -83,7 +83,7 @@ const findings: Finding[] = [
     title: "The home page hid most of the content",
     severity: "High",
     quote: {
-      text: "It shows just a small set of blogs and it's not necessary that something I resonate with is there, and I did not see an option for looking more.",
+      text: "It shows just a small set of blogs and it’s not necessary that something I resonate with is there, and I did not see an option for looking more.",
       who: "P5, Seattle, mobile",
     },
     evidence: "2 participants found nothing that resonated with them. 3 more found something, but with difficulty.",
@@ -97,7 +97,7 @@ const findings: Finding[] = [
       text: "I still am confused on the difference, and I think that would affect what do I share.",
       who: "P3, Seattle, desktop",
     },
-    evidence: "3 of 9 participants couldn't tell the features apart, even after exploring the platform.",
+    evidence: "3 of 9 participants couldn’t tell the features apart, even after exploring the platform.",
     matters: "It adds to the privacy problem: people were unsure both who would read a post and where it belonged.",
     rec: "Reduce the number of features, and give each one an icon and a short description.",
   },
@@ -190,7 +190,7 @@ export default function DeskesCaseStudy() {
           </p>
           <p className="ctar-p">
             The platform was still being built, and the client wanted to know whether it worked for people before building
-            more. Finishing a task wouldn&apos;t answer that alone. Someone can know how to post about their mental health and
+            more. Finishing a task wouldn’t answer that alone. Someone can know how to post about their mental health and
             still decide not to.
           </p>
         </Container>
@@ -214,12 +214,12 @@ export default function DeskesCaseStudy() {
             <summary>Who took part, and what got in the way</summary>
             <p>
               We recruited 6 people in Seattle through team connections. The client recruited 4 in Kenya using screening
-              criteria. We excluded one Kenyan participant&apos;s data because of technical difficulties and a possible language
+              criteria. We excluded one Kenyan participant’s data because of technical difficulties and a possible language
               barrier.
             </p>
             <p>
-              Before testing, we documented 5 desktop and 4 mobile bugs. The most critical couldn&apos;t be fixed without
-              risking the system&apos;s stability, so they stayed in the version people used.
+              Before testing, we documented 5 desktop and 4 mobile bugs. The most critical couldn’t be fixed without
+              risking the system’s stability, so they stayed in the version people used.
             </p>
           </details>
         </Container>
@@ -254,7 +254,7 @@ export default function DeskesCaseStudy() {
           <p className="ctar-p">
             So we checked every rating against what we saw. Participants may have told us what they thought we wanted to hear,
             a known risk when researchers and participants come from different cultures. Recruitment, language and technical
-            conditions also differed between the groups. With 3 Kenyan participants, we couldn&apos;t say which mattered, and
+            conditions also differed between the groups. With 3 Kenyan participants, we couldn’t say which mattered, and
             the report says so.
           </p>
         </Container>
@@ -265,7 +265,7 @@ export default function DeskesCaseStudy() {
           <h2>What we found</h2>
           <p className="ctar-p">
             We rated 20 findings on a four-level severity scale so the client could decide what to fix first. These are the
-            report&apos;s six key findings.
+            report’s six key findings.
           </p>
           <div className="ctar-findings">
             {findings.map((f, i) => (
@@ -327,10 +327,10 @@ export default function DeskesCaseStudy() {
             them to settle first: is Də&apos;skəs mainly an AI Assistant or a peer community?
           </p>
           <p className="ctar-p">
-            Participants expected different things from each, and the design doesn&apos;t say which comes first. Several of the
+            Participants expected different things from each, and the design doesn’t say which comes first. Several of the
             findings above trace back to that.
           </p>
-          <h3 className="ctar-h3">What this study can&apos;t tell us</h3>
+          <h3 className="ctar-h3">What this study can’t tell us</h3>
           <p className="ctar-p">
             Only 3 of the 9 participants came from the audience the platform is for. The findings show where people got stuck,
             not how common each problem is among young people in Kenya.
@@ -351,7 +351,7 @@ export default function DeskesCaseStudy() {
         <Container>
           <h2>Reflection</h2>
           <p className="ctar-p">
-            Participants gave the AI Assistant&apos;s purpose a median clarity rating of 4 out of 5, while 5 of 9 took it for a
+            Participants gave the AI Assistant’s purpose a median clarity rating of 4 out of 5, while 5 of 9 took it for a
             navigation or search tool. They were clear about it, and they were wrong. Our question measured confidence when we
             needed to measure understanding.
           </p>

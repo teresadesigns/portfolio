@@ -4,13 +4,13 @@ import { CaseStudyHeader } from "@/components/case-study-header";
 import { CaseStudyJsonLd, pageMetadata } from "@/lib/seo";
 
 const path = "/work/ctar-training";
-const title = "The Adoption Gap: Why Older Adults Don't Keep Training";
+const title = "The Adoption Gap: Why Older Adults Don’t Keep Training";
 const description =
   "UX research case study on preventive swallowing exercise (CTAR): a biofeedback game, 30 adults aged 50+, a questionnaire model and interviews on what would make people keep training.";
 
 export const metadata = pageMetadata({ path, title, description, ownImage: true, type: "article" });
 
-// Every fact below comes from Teresa's thesis write-ups (the June 2026 draft,
+// Every fact below comes from Teresa’s thesis write-ups (the June 2026 draft,
 // the earlier project-4 page and her résumé). Numbers not in those sources are
 // deliberately left out: see the verification list in the handoff notes.
 
@@ -40,21 +40,21 @@ const predictors = [
 
 const findings = [
   {
-    title: "Enjoying a session wasn't the same as wanting to continue",
-    quote: "I can see myself using it, but I'll only use it when I really need it.",
+    title: "Enjoying a session wasn’t the same as wanting to continue",
+    quote: "I can see myself using it, but I’ll only use it when I really need it.",
     evidence: "Participants found the game engaging, yet tied future use to a time when they would need it.",
-    meaning: "Without a felt need, a good session didn't become a reason to train.",
-    implication: "Give people a reason to start that doesn't depend on having symptoms.",
+    meaning: "Without a felt need, a good session didn’t become a reason to train.",
+    implication: "Give people a reason to start that doesn’t depend on having symptoms.",
   },
   {
     title: "People who already looked after their health were the most interested",
-    quote: "I've been massaging my chin muscles before eating nowadays. Where can I get this system?",
+    quote: "I’ve been massaging my chin muscles before eating nowadays. Where can I get this system?",
     evidence: "Interest was highest among participants who already had health-maintenance habits.",
     meaning: "Their interest seemed to come from an existing habit of preventive care more than from the game.",
     implication: "Reach people through health routines they already have.",
   },
   {
-    title: "A clinician's recommendation was what would make them start",
+    title: "A clinician’s recommendation was what would make them start",
     evidence:
       "A common answer to whether they would use the system was that they would if a doctor or therapist recommended it.",
     meaning: "For these participants, starting looked like a health decision, so clinical advice belongs inside the design.",
@@ -108,7 +108,7 @@ const recommendations = [
   },
   {
     title: "Start with a clinician",
-    evidence: "Willingness to start depended on a clinician's recommendation",
+    evidence: "Willingness to start depended on a clinician’s recommendation",
     rec: "Explore clinician-supported onboarding, for example lending the device through hospitals and therapy clinics, where staff can help with setup.",
   },
   {
@@ -146,11 +146,11 @@ export default function CTARCaseStudy() {
       <section>
         <Container>
           <CaseStudyHeader
-            title="The Adoption Gap: Why Older Adults Don't Keep Training"
-            lede="My master's thesis. I designed a biofeedback game around a swallowing exercise, had it built with engineers and a game studio, and used it to study what would make 30 adults aged 50 and over keep training before they have any symptoms."
+            title="The Adoption Gap: Why Older Adults Don’t Keep Training"
+            lede="My master’s thesis. I designed a biofeedback game around a swallowing exercise, had it built with engineers and a game studio, and used it to study what would make 30 adults aged 50 and over keep training before they have any symptoms."
             tags={["Mixed methods", "Healthy aging", "Behavior change", "Medical devices", "PLS-SEM"]}
             role="Lead researcher. I also defined the interaction design."
-            timeline="Sep 2022 – Jun 2024 · Master's thesis, Tatung University"
+            timeline="Sep 2022 – Jun 2024 · Master’s thesis, Tatung University"
             team="A mechanical engineering professor and two student engineers (device and sensor), a game design studio (game build), speech therapists (clinical input)"
             facts={[
               ["Participants", "30 adults aged 50+ with no diagnosed swallowing difficulty"],
@@ -180,7 +180,7 @@ export default function CTARCaseStudy() {
               <h3>What I found</h3>
               <p>
                 Intrinsic motivation had by far the strongest link to flow, the feeling of being absorbed. But enjoying the game
-                didn&apos;t mean wanting to continue. Setup, existing habits and a clinician&apos;s advice mattered too.
+                didn’t mean wanting to continue. Setup, existing habits and a clinician’s advice mattered too.
               </p>
             </div>
             <div>
@@ -214,7 +214,7 @@ export default function CTARCaseStudy() {
           </p>
           <p className="ctar-p">
             The exercise itself is simple. Doing it regularly when nothing feels wrong yet is the hard part. That gave me my
-            research question: what would make an older adult want to keep doing a preventive exercise that doesn&apos;t
+            research question: what would make an older adult want to keep doing a preventive exercise that doesn’t
             yet feel necessary?
           </p>
         </Container>
@@ -235,7 +235,7 @@ export default function CTARCaseStudy() {
           </p>
           <p className="ctar-p">
             The <strong>Person-Artifact-Task (PAT) model</strong> looks at how the person, the device and the task interact.
-            It pushed me to measure the person&apos;s side, their motivation and confidence, next to the device and the task.
+            It pushed me to measure the person’s side, their motivation and confidence, next to the device and the task.
           </p>
           <h3 className="ctar-h3">My assumptions</h3>
           <ol className="cs-numlist">
@@ -275,7 +275,7 @@ export default function CTARCaseStudy() {
               <dt>Me</dt>
               <dd>
                 The research question and framework; performance thresholds from the literature and therapist interviews;
-                the game&apos;s feedback logic, challenge progression and session structure; the questionnaire, recruitment,
+                the game’s feedback logic, challenge progression and session structure; the questionnaire, recruitment,
                 sessions, interviews and analysis.
               </dd>
             </div>
@@ -322,7 +322,7 @@ export default function CTARCaseStudy() {
             I recruited participants myself through neighborhood community centers. The questionnaire measured how the
             session felt and how much they intended to keep using the system; the interviews asked why. I analyzed the
             questionnaire with PLS-SEM, which tests several relationships at once, then read the interviews against the
-            model to see where the numbers and the explanations agreed and where they didn&apos;t.
+            model to see where the numbers and the explanations agreed and where they didn’t.
           </p>
           <details className="ctar-details">
             <summary>Why PLS-SEM, and how far 30 participants goes</summary>
@@ -333,14 +333,14 @@ export default function CTARCaseStudy() {
             </p>
             <p>
               So I treat the coefficients as exploratory. They show which relationships were strongest in this sample, not
-              effect sizes I&apos;d expect to repeat in a larger one.
+              effect sizes I’d expect to repeat in a larger one.
             </p>
           </details>
           <details className="ctar-details">
             <summary>Who could take part</summary>
             <p>
               Adults aged 50 and over with no diagnosed swallowing difficulty and no history of head or neck injury or
-              surgery, following the speech therapists&apos; guidance. I screened everyone with the EAT-10, a standard
+              surgery, following the speech therapists’ guidance. I screened everyone with the EAT-10, a standard
               10-item questionnaire for swallowing-difficulty risk, and excluded scores of 3 or above.
             </p>
             <p>The questionnaire used 5-point Likert items and was given right after each person used the system.</p>
@@ -376,14 +376,14 @@ export default function CTARCaseStudy() {
           <p className="ctar-p">
             Of the six experiences I expected to create flow, intrinsic motivation, enjoying the training for its own sake,
             was by far the strongest (path coefficient 0.788). Clear goals had a negative relationship with flow. My reading,
-            which this data can&apos;t confirm, is that explicit training targets made the session feel more like a clinical
+            which this data can’t confirm, is that explicit training targets made the session feel more like a clinical
             task. Further along the model, flow predicted attitude toward the system, and attitude predicted intention to
             keep using it.
           </p>
           <p className="ctar-p">
-            Two things the model doesn&apos;t show. Intention was what people said right after one session, so it isn&apos;t
+            Two things the model doesn’t show. Intention was what people said right after one session, so it isn’t
             evidence that anyone kept training. And with healthy participants and no follow-up, it says nothing about whether
-            training improved anyone&apos;s swallowing.
+            training improved anyone’s swallowing.
           </p>
         </Container>
       </section>
@@ -438,7 +438,7 @@ export default function CTARCaseStudy() {
             ))}
           </ul>
           <h3 className="ctar-h3">From evidence to design direction</h3>
-          <p className="ctar-note">These are recommendations from the study. I haven&apos;t built or tested them.</p>
+          <p className="ctar-note">These are recommendations from the study. I haven’t built or tested them.</p>
           <dl className="cs-rows cs-rows-ruled">
             {recommendations.map((r) => (
               <div key={r.title}>
@@ -476,7 +476,7 @@ export default function CTARCaseStudy() {
             </div>
           </div>
           <p className="ctar-note ctar-glance-note">
-            These are research outcomes. The study didn&apos;t measure adherence over time, clinical effect or product
+            These are research outcomes. The study didn’t measure adherence over time, clinical effect or product
             adoption.
           </p>
         </Container>
@@ -496,7 +496,7 @@ export default function CTARCaseStudy() {
               <dt>Who took part</dt>
               <dd>
                 30 participants is below what a model this size calls for, so the coefficients are exploratory. Everyone
-                screened negative for swallowing difficulty, so the findings don&apos;t extend to people with dysphagia.
+                screened negative for swallowing difficulty, so the findings don’t extend to people with dysphagia.
                 Recruiting through community centers may also have drawn people who were already active and social.
               </dd>
             </div>
@@ -527,7 +527,7 @@ export default function CTARCaseStudy() {
           <h2>Reflection</h2>
           <p className="ctar-p">
             The most useful moment in this project came when the interviews raised something the model had never
-            measured. The model said motivation mattered most. The interviews showed that motivation wasn&apos;t enough if
+            measured. The model said motivation mattered most. The interviews showed that motivation wasn’t enough if
             training meant setting up a computer, a sensor and a game first. I had built a careful, theory-based system, and it still
             reflected what I thought people needed.
           </p>

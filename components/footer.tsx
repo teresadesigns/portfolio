@@ -6,9 +6,9 @@ export function Footer() {
     <footer style={{
       borderTop: "1px solid var(--border)",
       marginTop: "50px",
-      padding: "var(--spacing-block) var(--page-padding-x)",
+      padding: "var(--spacing-block) 0",
     }}>
-      <Container size="wide">
+      <Container size="wide" padded>
         <div style={{
           display: "flex",
           justifyContent: "space-between",
@@ -25,7 +25,7 @@ export function Footer() {
               [t]
             </Link>
             <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "0px" }}>
-              <p style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", fontWeight: 600 }}>Let&apos;s connect!</p>
+              <p style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", fontWeight: 600 }}>Let’s connect!</p>
               <a
                 href="mailto:teresa.yeh1999@gmail.com"
                 style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}

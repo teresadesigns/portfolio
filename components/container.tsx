@@ -14,7 +14,7 @@ export function Container({ children, size = "default", className = "", padded =
   return (
     <div
       style={{
-        maxWidth,
+        maxWidth: padded ? `calc(${maxWidth} + 2 * var(--page-padding-x))` : maxWidth,
         marginLeft: "auto",
         marginRight: "auto",
         width: "100%",

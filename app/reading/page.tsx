@@ -85,7 +85,7 @@ export default async function ReadingPage() {
         title="Reading"
         lede={
           <>
-            What I&apos;ve been reading, and the passages I highlighted. Mostly research on rehabilitation,
+            What I’ve been reading, and the passages I highlighted. Mostly research on rehabilitation,
             technology adoption and mental workload, plus product design. Saved on{" "}
             <a href={CURIUS_URL} target="_blank" rel="noopener noreferrer">
               Curius
@@ -97,7 +97,7 @@ export default async function ReadingPage() {
       {items === null || items.length === 0 ? (
         <Section>
           <p className="sec-text">
-            The reading list can&apos;t be loaded right now. It&apos;s also on{" "}
+            The reading list can’t be loaded right now. It’s also on{" "}
             <a href={CURIUS_URL} target="_blank" rel="noopener noreferrer">
               Curius
             </a>

@@ -7,7 +7,7 @@ export default function NotFound() {
     <Container size="wide" padded>
       <PageHeader
         title="Page not found"
-        lede="This page doesn't exist or has moved."
+        lede="This page doesn’t exist or has moved."
       />
       <p style={{ marginTop: "28px" }}>
         <Link href="/work" className="sec-link" style={{ borderBottom: "none" }}>

@@ -6,9 +6,9 @@ export function Nav() {
   return (
     <nav style={{
       borderBottom: "1px solid var(--border)",
-      padding: "var(--spacing-element) var(--page-padding-x)"
+      padding: "var(--spacing-element) 0"
     }}>
-      <Container size="wide">
+      <Container size="wide" padded>
         <div style={{
           display: "flex",
           justifyContent: "space-between",

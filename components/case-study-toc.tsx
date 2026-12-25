@@ -27,7 +27,7 @@ const SHORT: Record<string, string> = {
   "When ratings and behavior disagreed": "Ratings vs. behavior",
   "Outcome and next steps": "Outcome",
   "Build-ready handoff": "Handoff",
-  "How we'd measure success": "Success metrics",
+  "How we’d measure success": "Success metrics",
   "Values & mindset": "Values",
   "Skills & expertise": "Skills",
 };
@@ -61,7 +61,7 @@ export function CaseStudyToc() {
 
   useEffect(() => {
     // Sections that name themselves with data-toc (home, about, reading…),
-    // otherwise the case study's h2 headings.
+    // otherwise the case study’s h2 headings.
     const tagged = Array.from(document.querySelectorAll<HTMLElement>("main [data-toc]"));
     const headings = tagged.length ? tagged : Array.from(document.querySelectorAll<HTMLElement>("article h2"));
     const found = headings.map((h) => {

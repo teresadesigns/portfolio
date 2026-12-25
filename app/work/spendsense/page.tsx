@@ -132,8 +132,8 @@ export default function SpendSenseCaseStudy() {
           </p>
           <dl className="cs-rows">
             <div><dt>Guilt</dt><dd>Going over budget feels like failure, and hard to recover from.</dd></div>
-            <div><dt>Rigid structure</dt><dd>Real life doesn&apos;t follow a fixed system.</dd></div>
-            <div><dt>Manual work</dt><dd>Logging and recalculating take time and energy people don&apos;t have.</dd></div>
+            <div><dt>Rigid structure</dt><dd>Real life doesn’t follow a fixed system.</dd></div>
+            <div><dt>Manual work</dt><dd>Logging and recalculating take time and energy people don’t have.</dd></div>
             <div><dt>Cost</dt><dd>The more developed products charge money.</dd></div>
           </dl>
         </Container>
@@ -225,11 +225,11 @@ export default function SpendSenseCaseStudy() {
                   rebalances.
                 </Labeled>
                 <Labeled label="Why:">
-                  people lacked awareness of their own spending. Moving money fixes this month&apos;s number, and
+                  people lacked awareness of their own spending. Moving money fixes this month’s number, and
                   reflection is how someone notices the pattern behind it.
                 </Labeled>
                 <Labeled label="Tone:">
-                  I wrote it to say &ldquo;it&apos;s okay, life happens.&rdquo; Our anchor user felt guilty after
+                  I wrote it to say &ldquo;it’s okay, life happens.&rdquo; Our anchor user felt guilty after
                   overspending, so recovery had to feel safe.
                 </Labeled>
                 <Labeled label="Tradeoff:">
@@ -328,7 +328,7 @@ export default function SpendSenseCaseStudy() {
                 <Figure src="/work/spendsense/lofi.jpg" alt="Low-fidelity balance and budget screens" caption="Lo-fi" />
                 <Figure src="/work/spendsense/hifi-rebalance.jpg" alt="High-fidelity Budget Rebalanced screen" caption="Hi-fi" />
               </div>
-              <p style={note}>Visuals by the team&apos;s designers.</p>
+              <p style={note}>Visuals by the team’s designers.</p>
             </div>
           </div>
         </Container>
@@ -387,9 +387,9 @@ export default function SpendSenseCaseStudy() {
       {/* Measuring success */}
       <section>
         <Container>
-          <h2>How we&apos;d measure success</h2>
+          <h2>How we’d measure success</h2>
           <div style={stack}>
-            <p style={muted}>SpendSense wasn&apos;t launched, so these are proposed metrics, not results.</p>
+            <p style={muted}>SpendSense wasn’t launched, so these are proposed metrics, not results.</p>
             <div>
               <h3>Main metric: tracking after overspending</h3>
               <p style={{ marginTop: "var(--spacing-inline)" }}>
@@ -426,7 +426,7 @@ export default function SpendSenseCaseStudy() {
               </p>
             </div>
             <div>
-              <h3>What I&apos;d do next</h3>
+              <h3>What I’d do next</h3>
               <p style={{ marginTop: "var(--spacing-inline)" }}>
                 Talk to financial advisors, and test whether reflection actually changes behavior over time.
               </p>

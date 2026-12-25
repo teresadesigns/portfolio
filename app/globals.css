@@ -337,19 +337,22 @@ nav ul {
   }
 }
 
+/* Same height, nothing cropped: each piece takes width in proportion to its shape */
 .playground-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
   gap: 16px;
   margin-top: 24px;
 }
 
+.playground-strip .sec-img {
+  flex: var(--ratio) 1 0;
+  aspect-ratio: var(--ratio);
+  margin-top: 0;
+}
+
 @media (max-width: 768px) {
   .playground-strip {
-    grid-template-columns: 1fr 1fr;
-  }
-  .playground-strip > :nth-child(3) {
-    display: none;
+    gap: 8px;
   }
 }
 
@@ -1346,102 +1349,5 @@ nav ul {
     top: auto;
     bottom: -24px;
     transform: translateX(-50%);
-  }
-}
-
-/* Homepage work: three case studies side by side; rows line up across cards */
-.home-work {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 24px;
-}
-
-.home-page #hero + #work {
-  margin-top: 48px;
-}
-
-.home-work li,
-.home-work .work-card {
-  display: grid;
-  grid-row: span 5;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-  margin: 0;
-}
-
-.home-work .sec-img {
-  margin-top: 0;
-  aspect-ratio: 16 / 9;
-}
-
-.home-work .sec-title {
-  margin-top: 16px;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.home-work .tags {
-  align-content: start;
-}
-
-.home-work-brief {
-  margin-top: 14px;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--foreground-muted);
-}
-
-.home-skills {
-  margin-top: 0;
-}
-
-/* Homepage reading: latest saves as ruled rows, one short passage each */
-.home-reading {
-  list-style: none;
-  padding: 0;
-  margin: 24px 0 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.home-reading li {
-  margin: 0;
-  padding: 16px 0;
-  border-top: 1px solid var(--border);
-}
-
-.home-reading h3 {
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--foreground);
-}
-
-.home-reading .sec-meta {
-  margin-top: 4px;
-}
-
-.home-reading-quote {
-  margin-top: 8px;
-  max-width: 680px;
-  font-family: var(--font-quote), Georgia, serif;
-  font-style: italic;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--foreground-muted);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-
-@media (max-width: 768px) {
-  .home-work {
-    grid-template-columns: 1fr;
   }
 }
