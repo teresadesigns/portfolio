@@ -14,6 +14,13 @@ export const metadata: Metadata = {
 // the earlier project-4 page and her résumé). Numbers not in those sources are
 // deliberately left out: see the verification list in the handoff notes.
 
+const flow = [
+  { title: "Chin tuck", body: "The person presses their chin down against the device" },
+  { title: "Sensor", body: "Measures how far the chin moves against the resistance" },
+  { title: "Arduino", body: "Turns raw readings into a few levels the game can use" },
+  { title: "Game", body: "The character moves at once, giving instant feedback" },
+];
+
 const steps = [
   { n: "1", title: "Theory and literature", body: "Flow Theory and the PAT model, plus research on games in rehabilitation" },
   { n: "2", title: "Therapist interviews", body: "Four speech therapists on the exercise, safe thresholds and who could take part" },
@@ -162,7 +169,7 @@ export default function CTARCaseStudy() {
               </p>
             </div>
           </div>
-          <p className="ctar-note">
+          <p className="ctar-note ctar-glance-note">
             Co-authored paper presented at IEEE-ICASI 2025 in Tokyo. Also presented at the Journal of Design 2024
             conference, Taiwan.
           </p>
@@ -208,15 +215,13 @@ export default function CTARCaseStudy() {
             The <strong>Person-Artifact-Task (PAT) model</strong> looks at how the person, the device and the task interact.
             It pushed me to measure the person&apos;s side, their motivation and confidence, next to the device and the task.
           </p>
-          <div className="ctar-box">
-            <h3>My assumptions</h3>
-            <ol>
-              <li>A more absorbing session would lead to a stronger intention to keep training.</li>
-              <li>Confidence in using the device (self-efficacy) would be one of the stronger drivers.</li>
-              <li>Engagement was the goal.</li>
-            </ol>
-            <p>The research challenged all three.</p>
-          </div>
+          <h3 className="ctar-h3">My assumptions</h3>
+          <ol className="cs-numlist">
+            <li><span aria-hidden="true">1</span><div>A more absorbing session would lead to a stronger intention to keep training.</div></li>
+            <li><span aria-hidden="true">2</span><div>Confidence in using the device (self-efficacy) would be one of the stronger drivers.</div></li>
+            <li><span aria-hidden="true">3</span><div>Engagement was the goal.</div></li>
+          </ol>
+          <p className="ctar-p">The research challenged all three.</p>
         </Container>
       </section>
 
@@ -229,63 +234,42 @@ export default function CTARCaseStudy() {
             Slimmer, a low-cost chin-resistance product speech therapists already use for CTAR. Each chin tuck moves the
             game character, so the exercise and the gameplay are the same action.
           </p>
-          <figure className="ctar-figure">
-            <ol className="ctar-flow" aria-label="How the system works">
-              <li>
-                <strong>Chin tuck</strong>
-                <span>The person presses their chin down against the device</span>
+          <h3 className="ctar-h3">How it works</h3>
+          <ol className="cs-flow" aria-label="How one chin tuck becomes gameplay">
+            {flow.map((f, i) => (
+              <li key={f.title}>
+                <span aria-hidden="true">{i + 1}</span>
+                <strong>{f.title}</strong>
+                {f.body}
               </li>
-              <li>
-                <strong>Sensor</strong>
-                <span>Measures how far the chin moves against the resistance</span>
-              </li>
-              <li>
-                <strong>Arduino</strong>
-                <span>Turns raw readings into a few levels the game can use</span>
-              </li>
-              <li>
-                <strong>Game</strong>
-                <span>The character moves at once, giving instant feedback</span>
-              </li>
-            </ol>
-            <figcaption>How one chin tuck becomes gameplay. Calibrating the readings into levels was joint work with the engineers.</figcaption>
-          </figure>
-          <div className="ctar-table-wrap">
-            <table className="ctar-table">
-              <caption className="sr-only">Who contributed what</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Who</th>
-                  <th scope="col">Contribution</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Me</th>
-                  <td>
-                    Research question and framework. Performance thresholds, from the literature and therapist interviews.
-                    The game&apos;s feedback logic, challenge progression and session structure. The questionnaire,
-                    recruitment, sessions, interviews and analysis.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Engineers</th>
-                  <td>
-                    A mechanical engineering professor and two student engineers set the sensor specifications and built the
-                    physical prototype to my system requirements.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Game studio</th>
-                  <td>Built the game to my specifications, and we iterated on it together.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Speech therapists</th>
-                  <td>Clinical input on the exercise, thresholds and who could safely take part.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            ))}
+          </ol>
+          <h3 className="ctar-h3">Who built what</h3>
+          <dl className="cs-rows">
+            <div>
+              <dt>Me</dt>
+              <dd>
+                The research question and framework; performance thresholds from the literature and therapist interviews;
+                the game&apos;s feedback logic, challenge progression and session structure; the questionnaire, recruitment,
+                sessions, interviews and analysis.
+              </dd>
+            </div>
+            <div>
+              <dt>Engineers</dt>
+              <dd>
+                A mechanical engineering professor and two student engineers set the sensor specifications and built the
+                physical prototype to my system requirements. We calibrated the sensor readings together.
+              </dd>
+            </div>
+            <div>
+              <dt>Game studio</dt>
+              <dd>Built the game to my specifications, and we iterated on it together.</dd>
+            </div>
+            <div>
+              <dt>Speech therapists</dt>
+              <dd>Clinical input on the exercise, thresholds and who could safely take part.</dd>
+            </div>
+          </dl>
         </Container>
       </section>
 
@@ -293,29 +277,27 @@ export default function CTARCaseStudy() {
       <section>
         <Container>
           <h2>How I studied it</h2>
-          <ol className="ctar-steps" aria-label="Research process">
-            {steps.map((s) => (
-              <li key={s.n}>
-                <span className="ctar-step-n" aria-hidden="true">{s.n}</span>
-                <strong>{s.title}</strong>
-                <span>{s.body}</span>
-              </li>
-            ))}
-          </ol>
           <dl className="ctar-stats">
             <div><dt>Participants</dt><dd>30</dd></div>
             <div><dt>Age</dt><dd>50+</dd></div>
             <div><dt>Questionnaire</dt><dd>27 items</dd></div>
             <div><dt>Therapists interviewed</dt><dd>4</dd></div>
           </dl>
+          <h3 className="ctar-h3">Process</h3>
+          <ol className="cs-flow cs-flow-steps" aria-label="Research process">
+            {steps.map((st) => (
+              <li key={st.n}>
+                <span aria-hidden="true">{st.n}</span>
+                <strong>{st.title}</strong>
+                {st.body}
+              </li>
+            ))}
+          </ol>
           <p className="ctar-p">
-            I recruited participants myself through neighborhood community centers. Each one used the system, then filled in
-            a questionnaire built from my model and took part in an interview. The questionnaire measured how the session
-            felt and how much they intended to keep using the system. The interviews asked why.
-          </p>
-          <p className="ctar-p">
-            I analyzed the questionnaire with PLS-SEM, which tests several relationships at once, then read the interviews
-            against the model to see where the numbers and the explanations agreed and where they didn&apos;t.
+            I recruited participants myself through neighborhood community centers. The questionnaire measured how the
+            session felt and how much they intended to keep using the system; the interviews asked why. I analyzed the
+            questionnaire with PLS-SEM, which tests several relationships at once, then read the interviews against the
+            model to see where the numbers and the explanations agreed and where they didn&apos;t.
           </p>
           <details className="ctar-details">
             <summary>Why PLS-SEM, and how far 30 participants goes</summary>
@@ -397,13 +379,19 @@ export default function CTARCaseStudy() {
                   {f.title}
                 </h3>
                 {f.quote && <Quote>{f.quote}</Quote>}
-                <dl>
-                  <dt>Evidence</dt>
-                  <dd>{f.evidence}</dd>
-                  <dt>What I think it means</dt>
-                  <dd>{f.meaning}</dd>
-                  <dt>Design implication</dt>
-                  <dd>{f.implication}</dd>
+                <dl className="ctar-finding-cols">
+                  <div>
+                    <dt>Evidence</dt>
+                    <dd>{f.evidence}</dd>
+                  </div>
+                  <div>
+                    <dt>What I think it means</dt>
+                    <dd>{f.meaning}</dd>
+                  </div>
+                  <div>
+                    <dt>Design implication</dt>
+                    <dd>{f.implication}</dd>
+                  </div>
                 </dl>
               </div>
             ))}
@@ -415,35 +403,31 @@ export default function CTARCaseStudy() {
       <section>
         <Container>
           <h2>How the research changed my thinking</h2>
-          <div className="ctar-shift" role="list" aria-label="How my assumptions changed">
-            {shifts.map((s) => (
-              <div key={s.before} role="listitem">
-                <p className="ctar-shift-before"><span>I assumed</span>{s.before}</p>
-                <p className="ctar-shift-after"><span>Now I think</span>{s.after}</p>
-              </div>
+          <p className="ctar-p">Each of the three assumptions I started with changed.</p>
+          <ol className="cs-numlist cs-shifts">
+            {shifts.map((sh, i) => (
+              <li key={sh.before}>
+                <span aria-hidden="true">{i + 1}</span>
+                <div>
+                  <small>I assumed: {sh.before}</small>
+                  {sh.after}
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
           <h3 className="ctar-h3">From evidence to design direction</h3>
-          <p className="ctar-note" style={{ marginTop: "6px" }}>These are recommendations from the study. I haven&apos;t built or tested them.</p>
-          <div className="ctar-table-wrap">
-            <table className="ctar-table">
-              <caption className="sr-only">Evidence and the design recommendation it leads to</caption>
-              <thead>
-                <tr>
-                  <th scope="col">What I saw</th>
-                  <th scope="col">Recommendation</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recommendations.map((r) => (
-                  <tr key={r.evidence}>
-                    <th scope="row">{r.evidence}</th>
-                    <td>{r.rec}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <p className="ctar-note">These are recommendations from the study. I haven&apos;t built or tested them.</p>
+          <ol className="cs-numlist">
+            {recommendations.map((r, i) => (
+              <li key={r.evidence}>
+                <span aria-hidden="true">{i + 1}</span>
+                <div>
+                  <strong>{r.evidence}</strong>
+                  {r.rec}
+                </div>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 
@@ -451,13 +435,25 @@ export default function CTARCaseStudy() {
       <section>
         <Container>
           <h2>Outcomes and recognition</h2>
-          <ul className="ctar-list">
-            <li>Co-authored conference paper, presented at IEEE-ICASI 2025 in Tokyo, April 2025.</li>
-            <li>Presented at the Journal of Design 2024 conference, Taiwan.</li>
-            <li>The broader lab project received an &ldquo;Excellent&rdquo; rating in a government-funded research evaluation.</li>
-            <li>Deliverables: the working prototype, the measurement model and questionnaire, and design guidelines for future preventive training systems.</li>
-          </ul>
-          <p className="ctar-note">
+          <div className="ctar-glance">
+            <div>
+              <h3>Paper</h3>
+              <p>Co-authored conference paper, presented at IEEE-ICASI 2025 in Tokyo, April 2025.</p>
+            </div>
+            <div>
+              <h3>Conference</h3>
+              <p>Presented at the Journal of Design 2024 conference, Taiwan.</p>
+            </div>
+            <div>
+              <h3>Lab project</h3>
+              <p>The broader lab project received an &ldquo;Excellent&rdquo; rating in a government-funded research evaluation.</p>
+            </div>
+            <div>
+              <h3>Deliverables</h3>
+              <p>The working prototype, the measurement model and questionnaire, and design guidelines for future preventive training systems.</p>
+            </div>
+          </div>
+          <p className="ctar-note ctar-glance-note">
             These are research outcomes. The study didn&apos;t measure adherence over time, clinical effect or product
             adoption.
           </p>
@@ -468,13 +464,29 @@ export default function CTARCaseStudy() {
       <section>
         <Container>
           <h2>Limitations and next steps</h2>
-          <ul className="ctar-list">
-            <li><strong>Small sample.</strong> 30 participants is below what a model this size calls for, so the coefficients are exploratory.</li>
-            <li><strong>Healthy participants.</strong> Everyone screened negative for swallowing difficulty, so the findings don&apos;t extend to people with dysphagia.</li>
-            <li><strong>One session, self-reported.</strong> I measured intention, not behavior.</li>
-            <li><strong>Recruitment.</strong> Community centers may have drawn people who were already active and social.</li>
-            <li><strong>Who shaped the design.</strong> Therapists informed it, but no one with swallowing difficulty did.</li>
-          </ul>
+          <dl className="cs-grid">
+            <div>
+              <dt>Small sample</dt>
+              <dd>30 participants is below what a model this size calls for, so the coefficients are exploratory.</dd>
+            </div>
+            <div>
+              <dt>Healthy participants</dt>
+              <dd>Everyone screened negative for swallowing difficulty, so the findings don&apos;t extend to people with dysphagia.</dd>
+            </div>
+            <div>
+              <dt>One session, self-reported</dt>
+              <dd>I measured intention, not behavior.</dd>
+            </div>
+            <div>
+              <dt>Recruitment</dt>
+              <dd>Community centers may have drawn people who were already active and social.</dd>
+            </div>
+            <div>
+              <dt>Who shaped the design</dt>
+              <dd>Therapists informed it, but no one with swallowing difficulty did.</dd>
+            </div>
+          </dl>
+          <h3 className="ctar-h3">Next steps</h3>
           <p className="ctar-p">
             A stronger follow-up would let people use the system at home for several weeks and compare the usage logs it
             already records with what they said they intended. I would include people with early swallowing difficulty,

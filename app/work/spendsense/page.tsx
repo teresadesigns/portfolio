@@ -395,14 +395,8 @@ export default function SpendSenseCaseStudy() {
                 Try the Figma prototype ↗
               </a>
             </p>
-            <blockquote
-              style={{
-                margin: 0,
-                paddingLeft: "var(--spacing-element)",
-                borderLeft: "2px solid var(--border)",
-              }}
-            >
-              <p style={{ fontSize: "1.125rem" }}>
+            <blockquote className="ctar-quote" style={{ margin: 0 }}>
+              <p>
                 &ldquo;I like how these features are informing me what I can do better... I believe with
                 these features, I will improve over time.&rdquo;
               </p>
@@ -491,7 +485,6 @@ export default function SpendSenseCaseStudy() {
             style={{
               marginTop: "var(--spacing-block)",
               paddingTop: "var(--spacing-block)",
-              borderTop: "1px solid var(--border)",
               display: "flex",
               justifyContent: "space-between",
               gap: "var(--spacing-block)",

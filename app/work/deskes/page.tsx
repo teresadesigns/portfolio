@@ -596,7 +596,6 @@ export default function DeskesCaseStudy() {
             style={{
               marginTop: "var(--spacing-block)",
               paddingTop: "var(--spacing-block)",
-              borderTop: "1px solid var(--border)",
               display: "flex",
               justifyContent: "space-between",
               gap: "var(--spacing-block)",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter, Instrument_Serif, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -7,6 +7,14 @@ import { CaseStudyToc } from "@/components/case-study-toc";
 
 const serif = Instrument_Serif({
   variable: "--font-serif",
+  weight: "400",
+  style: "italic",
+  subsets: ["latin"],
+});
+
+// Readable text serif for participant quotes (the logo serif is display-only).
+const quoteSerif = Newsreader({
+  variable: "--font-quote",
   weight: "400",
   style: "italic",
   subsets: ["latin"],
@@ -81,7 +89,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${serif.variable} antialiased`}
+        className={`${inter.variable} ${serif.variable} ${quoteSerif.variable} antialiased`}
       >
         <script
           type="application/ld+json"

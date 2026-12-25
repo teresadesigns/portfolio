@@ -13,6 +13,32 @@ function slugify(text: string) {
     .replace(/^-|-$/g, "");
 }
 
+// Short names for the outline, so long section titles fit when it opens.
+const SHORT: Record<string, string> = {
+  "What I assumed going in": "My assumptions",
+  "What I built, and who built what": "What I built",
+  "How I studied it": "Method",
+  "What the model showed": "The model",
+  "What participants told me": "What participants said",
+  "How the research changed my thinking": "What changed",
+  "Outcomes and recognition": "Outcomes",
+  "Limitations and next steps": "Limitations",
+  "A note on cross-cultural data interpretation": "Cross-cultural note",
+  "Reflections & next steps": "Reflections",
+  "Build-ready handoff": "Handoff",
+  "How we'd measure success": "Success metrics",
+  "Values & mindset": "Values",
+  "Skills & expertise": "Skills",
+};
+
+function shorten(text: string) {
+  const t = text.trim();
+  if (SHORT[t]) return SHORT[t];
+  // Otherwise keep the part before a colon, and cap the length.
+  const head = t.split(":")[0].trim();
+  return head.length > 28 ? head.slice(0, 26).trimEnd() + "…" : head;
+}
+
 // Outline on the left edge of a page: a column of short lines, one per
 // section. Hover (or keyboard focus) opens the list of section titles; click
 // jumps to that section. The section being read is shown in blue.
@@ -41,7 +67,7 @@ export function CaseStudyToc() {
       const text = h.dataset.toc || h.textContent || "";
       if (!h.id) h.id = slugify(text);
       h.style.scrollMarginTop = "96px";
-      return { id: h.id, text };
+      return { id: h.id, text: shorten(text) };
     });
 
     const onScroll = () => {
