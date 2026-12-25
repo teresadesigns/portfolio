@@ -3,6 +3,7 @@ import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { CaseStudyToc } from "@/components/case-study-toc";
 
 const serif = Instrument_Serif({
   variable: "--font-serif",
@@ -87,6 +88,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <Nav />
+        <CaseStudyToc />
         <main>{children}</main>
         <Footer />
       </body>

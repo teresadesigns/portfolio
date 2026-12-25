@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 type Item = { id: string; text: string };
 
@@ -12,7 +13,7 @@ function slugify(text: string) {
     .replace(/^-|-$/g, "");
 }
 
-// Outline on the left edge of a case study: a column of short lines, one per
+// Outline on the left edge of a page: a column of short lines, one per
 // section. Hover (or keyboard focus) opens the list of section titles; click
 // jumps to that section. The section being read is shown in blue.
 // Jump straight to the section, then correct once lazy images above it have
@@ -27,16 +28,20 @@ function jumpTo(e: React.MouseEvent, id: string) {
 }
 
 export function CaseStudyToc() {
+  const pathname = usePathname();
   const [items, setItems] = useState<Item[]>([]);
   const [active, setActive] = useState<string>("");
 
   useEffect(() => {
-    // Read the page's headings once it has rendered.
-    const headings = Array.from(document.querySelectorAll<HTMLHeadingElement>("article h2"));
+    // Sections that name themselves with data-toc (home, about, reading…),
+    // otherwise the case study's h2 headings.
+    const tagged = Array.from(document.querySelectorAll<HTMLElement>("main [data-toc]"));
+    const headings = tagged.length ? tagged : Array.from(document.querySelectorAll<HTMLElement>("article h2"));
     const found = headings.map((h) => {
-      if (!h.id) h.id = slugify(h.textContent ?? "");
+      const text = h.dataset.toc || h.textContent || "";
+      if (!h.id) h.id = slugify(text);
       h.style.scrollMarginTop = "96px";
-      return { id: h.id, text: h.textContent ?? "" };
+      return { id: h.id, text };
     });
 
     const onScroll = () => {
@@ -55,7 +60,7 @@ export function CaseStudyToc() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   if (items.length < 2) return null;
 

@@ -5,7 +5,7 @@ import type { Project } from "@/lib/projects";
 
 export function ProjectSection({ project: p, num }: { project: Project; num: string }) {
   return (
-    <Section num={num}>
+    <Section num={num} toc={p.title}>
       <Link href={p.href} className="work-card" style={{ display: "block", borderBottom: "none", color: "inherit" }}>
         <h2 className="sec-title">{p.title}</h2>
         <p className="sec-meta">{p.meta}</p>

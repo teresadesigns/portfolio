@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
-import { CaseStudyToc } from "@/components/case-study-toc";
 import { NextProject } from "@/components/next-project";
 import { CaseStudyHeader } from "@/components/case-study-header";
 
@@ -26,12 +25,12 @@ function Figure({ src, alt, caption }: { src: string; alt: string; caption: stri
 export default function DeskesCaseStudy() {
   return (
     <article className="case-study">
-      <CaseStudyToc />
       {/* Header */}
       <section>
         <Container>
           <CaseStudyHeader
             title="Də'skəs Usability Study"
+            lede="End-to-end usability evaluation of a mental wellness social platform for young people in Kenya."
             role="UX Researcher | UW HCDE sponsored project"
             timeline="Jan 2026 – Mar 2026"
             tags={["UX Research", "Usability Testing", "Mixed Methods", "Health Tech"]}

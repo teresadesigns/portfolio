@@ -6,15 +6,19 @@ export function Section({
   label,
   num,
   id,
+  toc,
   children,
 }: {
   label?: string;
   num?: string;
   id?: string;
+  /** Name in the page outline; defaults to the label. */
+  toc?: string;
   children: ReactNode;
 }) {
+  const tocName = toc ?? label;
   return (
-    <section id={id} className="sec">
+    <section id={id} className="sec" data-toc={tocName || undefined}>
       <div className="sec-lab">
         {label && <div className="q">{label}</div>}
         {num && <div className="num">{num}</div>}

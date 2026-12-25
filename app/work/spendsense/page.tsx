@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Container } from "@/components/container";
-import { CaseStudyToc } from "@/components/case-study-toc";
 import { NextProject } from "@/components/next-project";
 import { CaseStudyHeader } from "@/components/case-study-header";
 
@@ -64,7 +63,6 @@ function Labeled({ label, children }: { label: string; children: ReactNode }) {
 export default function SpendSenseCaseStudy() {
   return (
     <article className="case-study">
-      <CaseStudyToc />
       {/* Header */}
       <section>
         <Container>
@@ -74,11 +72,8 @@ export default function SpendSenseCaseStudy() {
             timeline="10 weeks, UW HCDE · Figma, Qualtrics, Google Slides"
             team="Team: Ashlesha Hadkar (PM and UX Designer), Michelle Tran (UX Researcher), Sifan Xue (Product and Visual Designer), and me"
             tags={["UX Research", "Fintech", "Behavior Change", "Mobile"]}
+            lede="Most budgeting tools make you feel guilty when you slip. SpendSense helps you rebalance and keep going."
           />
-          <p style={{ marginTop: "var(--spacing-block)", fontSize: "1.125rem" }}>
-            Most budgeting tools make you feel guilty when you slip. SpendSense helps you rebalance and
-            keep going.
-          </p>
           <div style={{ marginTop: "var(--spacing-block)" }}>
             <Figure src="/work/spendsense/hero.jpg" alt="Four SpendSense app screens: goal setting, visual tracking, budget rebalance and the Sense-i assistant" />
           </div>

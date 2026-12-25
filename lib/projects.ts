@@ -16,14 +16,14 @@ export const projects: Project[] = [
   {
     href: "/work/ctar-training",
     title: "The Adoption Gap: Why Older Adults Don't Keep Training",
-    meta: "Lead UX Researcher · Sep 2022 – Jun 2024",
+    meta: "Lead researcher, master's thesis · Sep 2022 – Jun 2024",
     description:
-      "Investigating how flow-informed interaction design influences engagement and continuous intention to use in preventive swallowing training.",
-    tags: ["Research design", "Moderated user testing", "SEM analysis", "Contextual observation", "Interdisciplinary collaboration"],
+      "I built a biofeedback game around a chin-resistance swallowing exercise and studied, with 30 adults aged 50+, what would make them keep training before any symptoms.",
+    tags: ["Research design", "Clinician interviews", "Survey design", "PLS-SEM", "Interdisciplinary collaboration"],
     image: "/work/ctar/cover.jpg",
     alt: "An older woman eating a spoonful of food with a focused expression",
     imagePosition: "center 30%",
-    result: "Intrinsic motivation, not self-efficacy, predicted intention for long-term use. Presented at IEEE-ICASI 2025.",
+    result: "Intrinsic motivation drove flow most strongly, but interviews showed setup effort and a clinician's advice shaped whether people would continue. Presented at IEEE-ICASI 2025.",
   },
   {
     href: "/work/deskes",

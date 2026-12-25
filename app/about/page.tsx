@@ -56,9 +56,9 @@ export default function AboutPage() {
           </p>
           <p className="about-p">
             My master&apos;s thesis put that question to the test: I designed a biofeedback
-            swallowing-rehabilitation device for older adults, grounded in Flow Theory and
-            speech-therapist interviews. It worked — but user testing revealed the
-            motivational logic was mine, not theirs. Older adults brought their own rhythms,
+            swallowing-training prototype for older adults, grounded in Flow Theory and
+            speech-therapist interviews. The prototype worked as a research tool, but user
+            testing revealed the motivational logic was mine, not theirs. Older adults brought their own rhythms,
             their own reasons, their own definitions of what mattered. That became a core
             principle, and the realization that better design decisions required stronger
             research foundations than industrial design alone could give me — which is what
