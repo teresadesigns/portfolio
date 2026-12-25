@@ -37,14 +37,14 @@ export function Nav() {
             <li>
               <Link href="/about" style={{ borderBottom: "none" }}>About</Link>
             </li>
-            <li>
-              <Link href="/playground" style={{ borderBottom: "none" }}>Playground</Link>
-            </li>
             <li className="nav-hide-sm">
               <Link href="/reading" style={{ borderBottom: "none" }}>Reading</Link>
             </li>
             <li>
-              <a href="/resume.pdf" target="_blank" rel="noopener" style={{ borderBottom: "none" }}>Résumé</a>
+              <Link href="/playground" style={{ borderBottom: "none" }}>Playground</Link>
+            </li>
+            <li>
+              <a href="/resume.pdf" target="_blank" rel="noopener" style={{ borderBottom: "none", color: "var(--accent)" }}>Résumé</a>
             </li>
             <li>
               <ThemeToggle />

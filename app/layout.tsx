@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif, Newsreader } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/seo";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { CaseStudyToc } from "@/components/case-study-toc";
@@ -25,7 +26,6 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://www.teresayeh.xyz";
 const siteDescription =
   "Teresa Yeh is a UX researcher and MS HCDE student at the University of Washington, studying what stands between people and the support they need: healthcare, behavior change and long-term adoption.";
 
@@ -33,6 +33,7 @@ const siteDescription =
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${siteUrl}/#person`,
   name: "Teresa Yeh",
   url: siteUrl,
   image: `${siteUrl}/about/teresa.jpg`,

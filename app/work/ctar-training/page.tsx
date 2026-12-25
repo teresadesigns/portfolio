@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { NextProject } from "@/components/next-project";
 import { CaseStudyHeader } from "@/components/case-study-header";
+import { CaseStudyJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "The Adoption Gap: Why Older Adults Don't Keep Training",
-  alternates: { canonical: "/work/ctar-training" },
-  description:
-    "Master's thesis: a biofeedback game built around a chin-resistance swallowing exercise, used to study with 30 adults aged 50+ what makes preventive training worth continuing.",
-};
+const path = "/work/ctar-training";
+const title = "The Adoption Gap: Why Older Adults Don't Keep Training";
+const description =
+  "UX research case study on preventive swallowing exercise (CTAR): a biofeedback game, 30 adults aged 50+, a questionnaire model and interviews on what would make people keep training.";
+
+export const metadata = pageMetadata({ path, title, description, ownImage: true, type: "article" });
 
 // Every fact below comes from Teresa's thesis write-ups (the June 2026 draft,
 // the earlier project-4 page and her résumé). Numbers not in those sources are
@@ -50,14 +50,14 @@ const findings = [
     title: "People who already looked after their health were the most interested",
     quote: "I've been massaging my chin muscles before eating nowadays. Where can I get this system?",
     evidence: "Interest was highest among participants who already had health-maintenance habits.",
-    meaning: "Intrinsic motivation looked less like enthusiasm for the game and more like an existing habit of preventive care.",
+    meaning: "Their interest seemed to come from an existing habit of preventive care more than from the game.",
     implication: "Reach people through health routines they already have.",
   },
   {
     title: "A clinician's recommendation was what would make them start",
     evidence:
       "A common answer to whether they would use the system was that they would if a doctor or therapist recommended it.",
-    meaning: "This is how this group makes health decisions, so clinical advice belongs inside the design.",
+    meaning: "For these participants, starting looked like a health decision, so clinical advice belongs inside the design.",
     implication: "Explore onboarding that starts with a clinician.",
   },
   {
@@ -65,44 +65,59 @@ const findings = [
     quote: "I might need a tech person or my kids to help me.",
     evidence:
       "Even participants who enjoyed the session named setup as a barrier. One said a simple mechanical device used while watching TV would fit daily life better. Another wanted content matched to their interests, like classical music.",
-    meaning: "The computer, device and game added a task of their own before training began. These participants weren't asking for a better game; they wanted training that fit their evening.",
+    meaning: "The computer, device and game added a task of their own before training began. They wanted training that fit their evening more than they wanted a better game.",
     implication: "Cut setup steps, and fit training into what people already do.",
   },
 ];
 
+const nextSteps = [
+  "Let people use the system at home for several weeks, and compare the usage logs it already records with what they said they intended.",
+  "Include people with early swallowing difficulty.",
+  "Test a clinician-led onboarding path.",
+  "Measure adherence over time before claiming any clinical benefit.",
+];
+
 const shifts = [
   {
-    before: "A more absorbing game keeps people training.",
+    title: "Enjoyment wasn’t enough",
     after: "The game helps during a session. Coming back depends on a reason to start, the effort of setup and fitting into the day.",
+    before: "A more absorbing game keeps people training.",
   },
   {
+    title: "Motivation outweighed confidence",
+    after: "Enjoying the training for its own sake had a much stronger link to flow.",
     before: "Confidence with the device would be one of the stronger drivers.",
-    after: "Motivation people already brought with them mattered far more.",
   },
   {
-    before: "The product is the device and the game.",
-    after: "The product also includes who recommends it, who sets it up and when it gets used.",
+    title: "Setup and referral are part of the product",
+    after: "Who recommends it, who sets it up and when it gets used shape whether anyone starts.",
+    before: "If I got engagement right, continued use would follow.",
   },
 ];
 
 const recommendations = [
   {
+    title: "Cut the setup",
     evidence: "Setup needed help from family or a “tech person”",
     rec: "Reduce setup to as few steps as possible, so someone can start a session on their own.",
   },
   {
+    title: "Fit into routines",
     evidence: "Preference for training during routines, like watching TV",
     rec: "Explore a simpler device that works alongside everyday activities instead of at a computer.",
   },
   {
+    title: "Start with a clinician",
     evidence: "Willingness to start depended on a clinician's recommendation",
     rec: "Explore clinician-supported onboarding, for example lending the device through hospitals and therapy clinics, where staff can help with setup.",
   },
   {
+    title: "Soften the targets",
     evidence: "Clear goals had a negative relationship with flow",
     rec: "Test gentler ways of presenting training targets.",
   },
   {
+    title: "Offer more choice",
     evidence: "Wish for content matched to personal interests",
     rec: "Let people choose what they see and hear while they train.",
   },
@@ -119,13 +134,20 @@ function Quote({ children }: { children: string }) {
 export default function CTARCaseStudy() {
   return (
     <article className="case-study">
+      <CaseStudyJsonLd
+        path={path}
+        title={title}
+        description={description}
+        image="/work/ctar/cover.jpg"
+        about={["Dysphagia", "Chin Tuck Against Resistance", "Healthy aging", "Biofeedback games", "Technology adoption"]}
+      />
 
       {/* Hero */}
       <section>
         <Container>
           <CaseStudyHeader
             title="The Adoption Gap: Why Older Adults Don't Keep Training"
-            lede="My master's thesis. I built a biofeedback game around a swallowing exercise and used it to study, with 30 adults aged 50 and over, what would make them keep training before they have any symptoms."
+            lede="My master's thesis. I designed a biofeedback game around a swallowing exercise, had it built with engineers and a game studio, and used it to study what would make 30 adults aged 50 and over keep training before they have any symptoms."
             tags={["Mixed methods", "Healthy aging", "Behavior change", "Medical devices", "PLS-SEM"]}
             role="Lead researcher. I also defined the interaction design."
             timeline="Sep 2022 – Jun 2024 · Master's thesis, Tatung University"
@@ -150,15 +172,15 @@ export default function CTARCaseStudy() {
             <div>
               <h3>What I did</h3>
               <p>
-                Built a game you control with a chin exercise, used it as a research instrument with 30 adults, and read a
-                questionnaire model against interviews.
+                Designed a game you control with a chin exercise, tested it with 30 adults, and compared a questionnaire model
+                with interviews.
               </p>
             </div>
             <div>
               <h3>What I found</h3>
               <p>
-                In the model, intrinsic motivation was by far the strongest driver of flow. In interviews, enjoying the game
-                didn&apos;t mean wanting to continue: setup, existing habits and a clinician&apos;s advice weighed more.
+                Intrinsic motivation had by far the strongest link to flow, the feeling of being absorbed. But enjoying the game
+                didn&apos;t mean wanting to continue. Setup, existing habits and a clinician&apos;s advice mattered too.
               </p>
             </div>
             <div>
@@ -219,9 +241,12 @@ export default function CTARCaseStudy() {
           <ol className="cs-numlist">
             <li><span aria-hidden="true">1</span><div>A more absorbing session would lead to a stronger intention to keep training.</div></li>
             <li><span aria-hidden="true">2</span><div>Confidence in using the device (self-efficacy) would be one of the stronger drivers.</div></li>
-            <li><span aria-hidden="true">3</span><div>Engagement was the goal.</div></li>
+            <li><span aria-hidden="true">3</span><div>If I got engagement right, continued use would follow.</div></li>
           </ol>
-          <p className="ctar-p">The research challenged all three.</p>
+          <p className="ctar-p">
+            The model was consistent with the first, for what people intended right after a session. The interviews
+            complicated it, and the study challenged the other two.
+          </p>
         </Container>
       </section>
 
@@ -245,7 +270,7 @@ export default function CTARCaseStudy() {
             ))}
           </ol>
           <h3 className="ctar-h3">Who built what</h3>
-          <dl className="cs-rows">
+          <dl className="cs-rows cs-rows-ruled">
             <div>
               <dt>Me</dt>
               <dd>
@@ -403,31 +428,28 @@ export default function CTARCaseStudy() {
       <section>
         <Container>
           <h2>How the research changed my thinking</h2>
-          <p className="ctar-p">Each of the three assumptions I started with changed.</p>
-          <ol className="cs-numlist cs-shifts">
-            {shifts.map((sh, i) => (
-              <li key={sh.before}>
-                <span aria-hidden="true">{i + 1}</span>
-                <div>
-                  <small>I assumed: {sh.before}</small>
-                  {sh.after}
-                </div>
+          <ul className="cs-cards">
+            {shifts.map((sh) => (
+              <li key={sh.title}>
+                <h3>{sh.title}</h3>
+                <p>{sh.after}</p>
+                <p className="cs-cards-foot"><span>I assumed</span>{sh.before}</p>
               </li>
             ))}
-          </ol>
+          </ul>
           <h3 className="ctar-h3">From evidence to design direction</h3>
           <p className="ctar-note">These are recommendations from the study. I haven&apos;t built or tested them.</p>
-          <ol className="cs-numlist">
-            {recommendations.map((r, i) => (
-              <li key={r.evidence}>
-                <span aria-hidden="true">{i + 1}</span>
-                <div>
-                  <strong>{r.evidence}</strong>
+          <dl className="cs-rows cs-rows-ruled">
+            {recommendations.map((r) => (
+              <div key={r.title}>
+                <dt>{r.title}</dt>
+                <dd>
                   {r.rec}
-                </div>
-              </li>
+                  <small>What I saw: {r.evidence}</small>
+                </dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </Container>
       </section>
 
@@ -464,34 +486,38 @@ export default function CTARCaseStudy() {
       <section>
         <Container>
           <h2>Limitations and next steps</h2>
-          <dl className="cs-grid">
+          <p className="cs-lead">
+            Read these results as early signals from a small, healthy group, not as proof that the game keeps people
+            training.
+          </p>
+          <h3 className="ctar-h3">Limitations</h3>
+          <dl className="cs-rows cs-rows-ruled">
             <div>
-              <dt>Small sample</dt>
-              <dd>30 participants is below what a model this size calls for, so the coefficients are exploratory.</dd>
+              <dt>Who took part</dt>
+              <dd>
+                30 participants is below what a model this size calls for, so the coefficients are exploratory. Everyone
+                screened negative for swallowing difficulty, so the findings don&apos;t extend to people with dysphagia.
+                Recruiting through community centers may also have drawn people who were already active and social.
+              </dd>
             </div>
             <div>
-              <dt>Healthy participants</dt>
-              <dd>Everyone screened negative for swallowing difficulty, so the findings don&apos;t extend to people with dysphagia.</dd>
-            </div>
-            <div>
-              <dt>One session, self-reported</dt>
-              <dd>I measured intention, not behavior.</dd>
-            </div>
-            <div>
-              <dt>Recruitment</dt>
-              <dd>Community centers may have drawn people who were already active and social.</dd>
+              <dt>What I measured</dt>
+              <dd>Self-reported intention after one session, not behavior.</dd>
             </div>
             <div>
               <dt>Who shaped the design</dt>
               <dd>Therapists informed it, but no one with swallowing difficulty did.</dd>
             </div>
           </dl>
-          <h3 className="ctar-h3">Next steps</h3>
-          <p className="ctar-p">
-            A stronger follow-up would let people use the system at home for several weeks and compare the usage logs it
-            already records with what they said they intended. I would include people with early swallowing difficulty,
-            test a clinician-led onboarding path, and measure adherence over time before claiming any clinical benefit.
-          </p>
+          <h3 className="ctar-h3 ctar-h3-apart">Next steps</h3>
+          <ol className="cs-numlist">
+            {nextSteps.map((n, i) => (
+              <li key={n}>
+                <span aria-hidden="true">{i + 1}</span>
+                <div>{n}</div>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 
@@ -500,9 +526,9 @@ export default function CTARCaseStudy() {
         <Container>
           <h2>Reflection</h2>
           <p className="ctar-p">
-            The most useful moment in this project came when the model and the interviews pointed in different directions.
-            The model said motivation mattered most. The interviews showed that motivation wasn&apos;t enough if training
-            meant setting up a computer, a sensor and a game first. I had built a careful, theory-based system, and it still
+            The most useful moment in this project came when the interviews raised something the model had never
+            measured. The model said motivation mattered most. The interviews showed that motivation wasn&apos;t enough if
+            training meant setting up a computer, a sensor and a game first. I had built a careful, theory-based system, and it still
             reflected what I thought people needed.
           </p>
           <p className="ctar-p">
@@ -515,7 +541,7 @@ export default function CTARCaseStudy() {
 
       <section>
         <Container>
-          <nav className="ctar-endnav">
+          <nav className="ctar-endnav" aria-label="More case studies">
             <NextProject current="/work/ctar-training" />
           </nav>
         </Container>

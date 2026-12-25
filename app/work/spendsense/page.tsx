@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Container } from "@/components/container";
 import { NextProject } from "@/components/next-project";
 import { CaseStudyHeader } from "@/components/case-study-header";
+import { CaseStudyJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "SpendSense",
-  alternates: { canonical: "/work/spendsense" },
-  description:
-    "SpendSense: a budget you can recover from. A mobile budgeting app that helps early-career professionals rebalance after overspending, without guilt.",
-};
+const path = "/work/spendsense";
+const title = "SpendSense: a budget you can recover from";
+const description =
+  "UX research and design case study: 37 surveys, 9 interviews and a budgeting app prototype that helps people early in their careers recover after overspending.";
+
+export const metadata = pageMetadata({ path, title, description, ownImage: true, type: "article" });
 
 const stack: React.CSSProperties = {
   marginTop: "var(--spacing-block)",
@@ -25,7 +25,7 @@ const muted: React.CSSProperties = {
 const note: React.CSSProperties = {
   marginTop: "var(--spacing-element)",
   color: "var(--foreground-muted)",
-  fontSize: "0.875rem",
+  fontSize: "13px",
 };
 
 function Figure({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
@@ -33,7 +33,7 @@ function Figure({ src, alt, caption }: { src: string; alt: string; caption?: str
     <figure style={{ margin: 0 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={alt} loading="lazy" style={{ width: "100%", height: "auto", display: "block", borderRadius: "4px" }} />
-      {caption && <figcaption style={{ marginTop: "0.5rem", color: "var(--foreground-muted)", fontSize: "0.875rem" }}>{caption}</figcaption>}
+      {caption && <figcaption style={{ marginTop: "8px", color: "var(--foreground-muted)", fontSize: "13px" }}>{caption}</figcaption>}
     </figure>
   );
 }
@@ -42,7 +42,7 @@ function Figure({ src, alt, caption }: { src: string; alt: string; caption?: str
 function Toggle({ summary, children }: { summary: string; children: ReactNode }) {
   return (
     <details style={{ borderTop: "1px solid var(--border)", paddingTop: "var(--spacing-inline)" }}>
-      <summary style={{ cursor: "pointer", fontSize: "0.875rem", color: "var(--foreground-muted)" }}>
+      <summary style={{ cursor: "pointer", fontSize: "13px", color: "var(--foreground-muted)" }}>
         {summary}
       </summary>
       <div style={{ marginTop: "var(--spacing-element)", display: "flex", flexDirection: "column", gap: "var(--spacing-element)" }}>
@@ -63,6 +63,13 @@ function Labeled({ label, children }: { label: string; children: ReactNode }) {
 export default function SpendSenseCaseStudy() {
   return (
     <article className="case-study">
+      <CaseStudyJsonLd
+        path={path}
+        title={title}
+        description={description}
+        image="/work/spendsense/hero.jpg"
+        about={["Personal finance", "Behavior change", "User interviews", "Survey research", "Mobile app design"]}
+      />
       {/* Header */}
       <section>
         <Container>
@@ -80,99 +87,55 @@ export default function SpendSenseCaseStudy() {
         </Container>
       </section>
 
-      {/* TL;DR */}
       <section>
         <Container>
-          <h2>TL;DR</h2>
-          <div style={stack}>
+          <h2>At a glance</h2>
+          <div className="ctar-glance">
             <div>
-              <h3>Problem</h3>
-              <p style={{ marginTop: "var(--spacing-inline)" }}>
-                Early-career professionals are managing their own money for the first time. Existing tools
-                either make them feel guilty when they overspend, lock them into a fixed structure, need
-                heavy manual work, or cost money. So people stop tracking.
+              <h3>The problem</h3>
+              <p>
+                People early in their careers set a budget, go over it, feel guilty, and lose track. We designed for the moment
+                after they overspend.
               </p>
             </div>
             <div>
-              <h3>Insight</h3>
-              <p style={{ marginTop: "var(--spacing-inline)" }}>
-                Overspending is normal. Family visits, you eat out more, you treat them. That isn&apos;t
-                failure, but most tools treat it like it is, and that&apos;s when people quit.
-              </p>
+              <h3>What we did</h3>
+              <p>Surveyed 37 people, interviewed 9, and tested the design with 3.</p>
             </div>
             <div>
-              <h3>What we built</h3>
-              <p style={{ marginTop: "var(--spacing-inline)" }}>
-                A mobile app with two core parts. First, intentional goal setting: you split your income
-                between savings and day-to-day spending, over whatever period works for you. Second, a
-                Rebalance flow: when a category goes over, SpendSense suggests where to move money from,
-                so you stay in budget without doing the math and without guilt.
-              </p>
-            </div>
-            <div>
-              <h3>Why it matters</h3>
-              <p style={{ marginTop: "var(--spacing-inline)" }}>
-                Each rebalance shows you which categories you tend to overspend in. Recovery becomes how
-                people build awareness, instead of the moment they give up.
+              <h3>What we made</h3>
+              <p>
+                A mobile app prototype. When a category goes over, it suggests where to move money from, so the budget still
+                works.
               </p>
             </div>
             <div>
               <h3>What I owned</h3>
-              <p style={{ marginTop: "var(--spacing-inline)" }}>
-                The survey and interview script, one interview plus notes on two more, the synthesis,
-                design critique, one usability session, and the Rebalance Budget flow end to end.
+              <p>
+                The survey and interview script, one interview, the synthesis, one usability session, and the Rebalance Budget
+                flow end to end.
               </p>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* The problem */}
       <section>
         <Container>
           <h2>The problem</h2>
-          <div style={stack}>
-            <div>
-              <p>
-                Early-career professionals (0 to 3 years of work) are handling money on their own for the
-                first time. There are plenty of budgeting tools, from spreadsheets to apps. They tend to
-                fail in one of four ways:
-              </p>
-              <ul style={{ marginTop: "var(--spacing-inline)" }}>
-                <li style={{ marginTop: "var(--spacing-inline)" }}>
-                  <strong>Guilt.</strong> Going over budget feels like failure, so it feels unrecoverable.
-                </li>
-                <li style={{ marginTop: "var(--spacing-inline)" }}>
-                  <strong>Rigid structure.</strong> A fixed system to follow, which real life doesn&apos;t fit.
-                </li>
-                <li style={{ marginTop: "var(--spacing-inline)" }}>
-                  <strong>Heavy manual work.</strong> Logging and recalculating take time and energy people
-                  don&apos;t have.
-                </li>
-                <li style={{ marginTop: "var(--spacing-inline)" }}>
-                  <strong>Cost.</strong> The more developed products charge money.
-                </li>
-              </ul>
-              <p style={{ marginTop: "var(--spacing-element)" }}>
-                The result: tracking is hard to keep up. One slip, like a family visit that means eating
-                out all week, and people stop tracking altogether.
-              </p>
-              <p style={{ marginTop: "var(--spacing-element)", fontSize: "1.125rem", fontWeight: 600 }}>
-                The real problem isn&apos;t overspending. It&apos;s that no tool helps you recover from it.
-              </p>
-            </div>
-            <div>
-              <h3>Evidence</h3>
-              <p style={{ marginTop: "var(--spacing-inline)" }}>
-                Synthesis surfaced a recurring pattern, captured in the Planner Who Falls Off archetype:
-                people set budgets, forget to check them, and feel guilty after overspending.
-              </p>
-              <p style={{ marginTop: "var(--spacing-element)" }}>
-                In the survey (Q27, n=20), 45% named inconsistent habits as a challenge, and 35% named
-                boring or complicated tools.
-              </p>
-            </div>
-          </div>
+          <p className="cs-lead">
+            Overspending is normal. Family visits, you eat out more, you treat them. Many tools treat that as failure.
+          </p>
+          <p className="ctar-p">
+            We focused on people with 0 to 3 years of work experience, who are managing their own money for the first time.
+            Budgeting tools fell short for them in four ways:
+          </p>
+          <dl className="cs-rows">
+            <div><dt>Guilt</dt><dd>Going over budget feels like failure, and hard to recover from.</dd></div>
+            <div><dt>Rigid structure</dt><dd>Real life doesn&apos;t follow a fixed system.</dd></div>
+            <div><dt>Manual work</dt><dd>Logging and recalculating take time and energy people don&apos;t have.</dd></div>
+            <div><dt>Cost</dt><dd>The more developed products charge money.</dd></div>
+          </dl>
         </Container>
       </section>
 
@@ -185,25 +148,26 @@ export default function SpendSenseCaseStudy() {
               <h3>What I did</h3>
               <p style={{ marginTop: "var(--spacing-inline)" }}>
                 I designed the survey and interview script, ran one of the 9 interviews, took notes on two
-                more, and synthesized all 37 surveys and 9 interviews into themes.
+                more, and synthesized all 37 surveys and 9 interviews into themes. The two survey questions
+                below were answered by 20 people.
               </p>
             </div>
             <div>
               <h3>What we heard</h3>
               <ul style={{ marginTop: "var(--spacing-inline)" }}>
                 <li style={{ marginTop: "var(--spacing-inline)" }}>
-                  <strong>Areas to improve</strong> (Qualtrics Q26, n=20): 60% major purchases, 45%
+                  <strong>Areas to improve</strong> (Q26, n=20): 60% major purchases, 45%
                   budgeting, 40% saving. Investing ranked highest (75%), but we left it out of scope to
                   focus on day-to-day spending.
                 </li>
                 <li style={{ marginTop: "var(--spacing-inline)" }}>
-                  <strong>Pain points</strong> (Qualtrics Q27, n=20, pick all that apply): impulse buying
+                  <strong>Challenges with long-term financial goals</strong> (Q27, n=20, pick all that apply): impulse buying
                   50%, inconsistent habits 45%, not knowing where to start 40%, lack of time or mental
                   energy 40%, boring or complicated tools 35%.
                 </li>
                 <li style={{ marginTop: "var(--spacing-inline)" }}>
-                  <strong>Key finding from affinity mapping:</strong> users lack awareness of their own
-                  spending, and the market doesn&apos;t address it.
+                  <strong>Key finding from affinity mapping:</strong> people lacked awareness of their own
+                  spending.
                 </li>
               </ul>
             </div>
@@ -220,7 +184,7 @@ export default function SpendSenseCaseStudy() {
             </div>
             <Toggle summary="Affinity map and full survey chart">
               <Figure src="/work/spendsense/affinity.jpg" alt="Affinity map of survey and interview findings" caption="Affinity map" />
-              <Figure src="/work/spendsense/survey.jpg" alt="Survey results for Q27: challenges people face working toward financial goals" caption="Survey, Q27: challenges with financial goals" />
+              <Figure src="/work/spendsense/survey.jpg" alt="Survey results for Q27: challenges people face working toward financial goals" caption="Survey, Q27: challenges with long-term financial planning and goals (n=20)" />
             </Toggle>
           </div>
         </Container>
@@ -231,7 +195,7 @@ export default function SpendSenseCaseStudy() {
         <Container>
           <h2>The reframe</h2>
           <div style={stack}>
-            <p style={{ fontSize: "1.125rem" }}>
+            <p className="cs-lead">
               How might we help early-career professionals build awareness of their spending and support
               them in saving toward their goals?
             </p>
@@ -252,8 +216,8 @@ export default function SpendSenseCaseStudy() {
           <h2>Key decisions</h2>
           <div style={stack}>
             <div>
-              <p style={{ ...muted, fontSize: "0.875rem" }}>Decision 1 · My flow</p>
-              <h3 style={{ marginTop: "0.25rem" }}>Reflect before rebalancing</h3>
+              <p style={{ ...muted, fontSize: "13px" }}>Decision 1 · My flow</p>
+              <h3 style={{ marginTop: "4px" }}>Reflect before rebalancing</h3>
               <div style={{ marginTop: "var(--spacing-inline)", display: "flex", flexDirection: "column", gap: "var(--spacing-inline)" }}>
                 <Labeled label="What:">
                   When a category goes over budget, the user starts with an emotion check-in (&ldquo;How do
@@ -261,12 +225,12 @@ export default function SpendSenseCaseStudy() {
                   rebalances.
                 </Labeled>
                 <Labeled label="Why:">
-                  Research showed awareness was the missing piece. Rebalancing without reflection fixes the
-                  number but not the habit.
+                  people lacked awareness of their own spending. Moving money fixes this month&apos;s number, and
+                  reflection is how someone notices the pattern behind it.
                 </Labeled>
                 <Labeled label="Tone:">
-                  I wrote it to say &ldquo;it&apos;s okay, life happens.&rdquo; Guilt makes people quit, so
-                  recovery has to feel safe.
+                  I wrote it to say &ldquo;it&apos;s okay, life happens.&rdquo; Our anchor user felt guilty after
+                  overspending, so recovery had to feel safe.
                 </Labeled>
                 <Labeled label="Tradeoff:">
                   an extra step before the fix. Reflection can be skipped, so it never blocks anyone.
@@ -278,8 +242,8 @@ export default function SpendSenseCaseStudy() {
             </div>
 
             <div>
-              <p style={{ ...muted, fontSize: "0.875rem" }}>Decision 2</p>
-              <h3 style={{ marginTop: "0.25rem" }}>Set intentions, not math</h3>
+              <p style={{ ...muted, fontSize: "13px" }}>Decision 2</p>
+              <h3 style={{ marginTop: "4px" }}>Set intentions, not math</h3>
               <div style={{ marginTop: "var(--spacing-inline)", display: "flex", flexDirection: "column", gap: "var(--spacing-inline)" }}>
                 <p>
                   Users choose up to three categories to be mindful of, choose an approach (Flexible,
@@ -287,22 +251,22 @@ export default function SpendSenseCaseStudy() {
                   track it.
                 </p>
                 <Labeled label="Why:">
-                  lack of time and not knowing where to start were top pain points.
+                  lack of time and not knowing where to start were each named by 40% in the survey (n=20).
                 </Labeled>
               </div>
             </div>
 
             <div>
-              <p style={{ ...muted, fontSize: "0.875rem" }}>Decision 3</p>
-              <h3 style={{ marginTop: "0.25rem" }}>Sense-i by default, human buddy optional</h3>
+              <p style={{ ...muted, fontSize: "13px" }}>Decision 3</p>
+              <h3 style={{ marginTop: "4px" }}>Sense-i by default, human buddy optional</h3>
               <div style={{ marginTop: "var(--spacing-inline)", display: "flex", flexDirection: "column", gap: "var(--spacing-inline)" }}>
                 <p>
                   Sense-i is the private, always-on support. People can also invite someone they trust as a
                   money mentor.
                 </p>
                 <Labeled label="Why:">
-                  some people want privacy. Others, like a teammate who talks money with her brother, want
-                  a trusted mentor.
+                  money is private for some people. The mentor idea came from a teammate who talks money
+                  with her brother, so we made it optional and tested it.
                 </Labeled>
                 <Labeled label="Tradeoff:">
                   privacy vs. accountability, so the human buddy is opt-in and chosen by the user.
@@ -311,8 +275,8 @@ export default function SpendSenseCaseStudy() {
             </div>
 
             <div>
-              <p style={{ ...muted, fontSize: "0.875rem" }}>Decision 4</p>
-              <h3 style={{ marginTop: "0.25rem" }}>Mobile first (iOS, Apple HIG)</h3>
+              <p style={{ ...muted, fontSize: "13px" }}>Decision 4</p>
+              <h3 style={{ marginTop: "4px" }}>Mobile first (iOS, Apple HIG)</h3>
               <p style={{ marginTop: "var(--spacing-inline)" }}>Spending decisions happen on the go.</p>
             </div>
           </div>
@@ -430,7 +394,7 @@ export default function SpendSenseCaseStudy() {
               <h3>Main metric: tracking after overspending</h3>
               <p style={{ marginTop: "var(--spacing-inline)" }}>
                 Of users who go over budget in a category, how many are still tracking the following week?
-                This tests the core idea: if recovery feels safe, people don&apos;t quit.
+                This tests the core idea, that people keep tracking when recovery feels safe.
               </p>
             </div>
             <div>
@@ -470,8 +434,8 @@ export default function SpendSenseCaseStudy() {
             <div>
               <h3>What carries over</h3>
               <p style={{ marginTop: "var(--spacing-inline)" }}>
-                Designing for relapse and recovery applies directly to health behavior change, like rehab
-                and mobile health.
+                Lapses are part of rehab, medication and exercise too. I would bring the same question to health: what
+                happens on the day after someone stops?
               </p>
             </div>
           </div>
@@ -481,16 +445,7 @@ export default function SpendSenseCaseStudy() {
       {/* Navigation */}
       <section>
         <Container>
-          <nav
-            style={{
-              marginTop: "var(--spacing-block)",
-              paddingTop: "var(--spacing-block)",
-              display: "flex",
-              justifyContent: "space-between",
-              gap: "var(--spacing-block)",
-              flexWrap: "wrap",
-            }}
-          >
+          <nav className="ctar-endnav" aria-label="More case studies">
             <NextProject current="/work/spendsense" />
           </nav>
         </Container>

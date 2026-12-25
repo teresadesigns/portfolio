@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { Gallery, type GalleryPiece } from "@/components/gallery";
 import { PageHeader, Section } from "@/components/section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/playground",
   title: "Playground",
-  alternates: { canonical: "/playground" },
   description:
     "Visual design work by Teresa Yeh: illustration, packaging, key visuals, color planning, and interface design.",
-};
+});
 
 const pieces: GalleryPiece[] = [
   {

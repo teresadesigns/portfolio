@@ -20,7 +20,7 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 40, color: "#8A8A8A" }}>[teresa yeh]</div>
+        <div style={{ fontSize: 40, color: "#8A8A8A" }}>Teresa Yeh</div>
         <div style={{ fontSize: 64, fontWeight: 600, marginTop: 30, lineHeight: 1.15, letterSpacing: -1.5 }}>
           studies what stands between people and the support they need.
         </div>

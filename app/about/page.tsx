@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { PageHeader, Section } from "@/components/section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/about",
   title: "About",
-  alternates: { canonical: "/about" },
   description:
     "Teresa Yeh is a UX researcher and MS HCDE student at the University of Washington, focused on healthcare, behavior change, and long-term adoption.",
-};
+});
 
 export default function AboutPage() {
   return (
@@ -22,13 +22,12 @@ export default function AboutPage() {
           <img src="/about/teresa.jpg" alt="Portrait of Teresa Yeh" />
           <div>
             <p className="about-lead">
-            Hi, I&apos;m Teresa. I&apos;m a UX researcher and product designer focused on
-            healthcare and behavior change — on what makes solutions actually reach
-            the people they&apos;re built for, and sustain a place in their lives.
+            Hi, I&apos;m Teresa. I&apos;m a UX researcher focused on healthcare and behavior
+            change. I study why people do or don&apos;t keep using things meant to help them.
           </p>
           <p className="about-p">
-            I study what stands between a person and the support they need. Sometimes
-            it&apos;s awareness and access. Sometimes, I&apos;ve learned, it&apos;s the design itself.
+            Sometimes the barrier is awareness or access. Sometimes, I&apos;ve learned, it&apos;s the
+            design itself.
           </p>
           </div>
         </div>
@@ -38,47 +37,35 @@ export default function AboutPage() {
         <h2 className="sec-title">Why well-designed solutions go unused</h2>
           <p className="about-p">
             I trained in industrial design in Taiwan (B.Des &amp; M.Des, Tatung University),
-            where one question kept unsettling me: why are so many well-designed solutions
-            never actually used? Working across assistive technology, healthcare, and a
-            humanitarian toolkit for communities in Kenya, I kept seeing the same pattern —
-            the most sophisticated designs failed to get adopted, while simpler ones that
-            accounted for real constraints (budget, supply chains, existing workflows)
-            were the ones that actually reached people.
+            where one question kept bothering me: why do so many well-designed solutions go
+            unused? Working across assistive technology, healthcare, and a
+            humanitarian toolkit for communities in Kenya, I kept seeing simpler
+            designs reach people because they accounted for budgets, supply chains and existing
+            workflows.
           </p>
           <p className="about-p">
-            That question became personal watching my grandmother — a farmer&apos;s wife who
-            learned to read as an adult and took painting classes in her later years —
-            slowly withdraw after my grandfather passed, until Parkinson&apos;s and dementia
+            That question became personal with my grandmother, a farmer&apos;s wife who
+            learned to read as an adult and took painting classes in her later years. After my
+            grandfather passed, I watched her slowly withdraw, until Parkinson&apos;s and dementia
             took hold. By the time she could no longer remember my name, the window for
-            early intervention had long passed. The gap wasn&apos;t in whether treatment
-            existed. It was in everything surrounding the moment a person or family
-            needed to act.
+            early intervention had long passed. Treatment existed. Knowing when and how to act was the hard part.
           </p>
           <p className="about-p">
             My master&apos;s thesis put that question to the test: I designed a biofeedback
             swallowing-training prototype for older adults, grounded in Flow Theory and
             speech-therapist interviews. The prototype worked as a research tool, but user
             testing revealed the motivational logic was mine, not theirs. Older adults brought their own rhythms,
-            their own reasons, their own definitions of what mattered. That became a core
-            principle, and the realization that better design decisions required stronger
-            research foundations than industrial design alone could give me — which is what
-            brought me to the M.S. in Human Centered Design &amp; Engineering at the
+            their own reasons, their own definitions of what mattered. I realized I needed
+            stronger research skills than industrial design had given me, which brought me to the M.S. in Human Centered Design &amp; Engineering at the
             University of Washington.
           </p>
       </Section>
 
       <Section label="Values & mindset" num="03">
           <p className="about-p">
-            I&apos;m drawn to problems with long-term consequences: health behavior, daily
-            habits, well-being — places where getting it right means earning a quiet,
-            lasting place in someone&apos;s life.
+            I&apos;m drawn to problems with long-term consequences: health behavior, daily habits
+            and well-being. I look for the root cause before the solution, and for long-term use over novelty.
           </p>
-          <ul style={{ marginTop: "var(--spacing-element)", lineHeight: 1.9, paddingLeft: "1.25rem", listStyle: "disc" }}>
-            <li>Understanding root causes over jumping to solutions</li>
-            <li>Designing for long-term use and adherence over delight and novelty</li>
-            <li>Bridging research and making — evidence that shapes decisions</li>
-            <li>Empathy with rigor: caring about impact, not just output</li>
-          </ul>
       </Section>
 
       <Section label="Skills & expertise" num="04">

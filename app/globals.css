@@ -9,7 +9,7 @@
   --border: #DDDDDD;
   --surface: #F4F5F7;
   --rule-soft: #D3D6DB;
-  --shadow: var(--shadow);
+  --shadow: rgba(0, 0, 0, 0.08);
   --accent: #0431E3;
   color-scheme: light;
 
@@ -782,13 +782,17 @@ nav ul {
 .case-study > section > div > h2 + .ctar-p,
 .case-study > section > div > h2 + .ctar-glance,
 .case-study > section > div > h2 + .ctar-figure,
-.case-study > section > div > h2 + .cs-list,
-.case-study > section > div > h2 + .cs-grid {
+.case-study > section > div > h2 + .cs-cards,
+.case-study > section > div > h2 + .cs-lead {
   margin-top: var(--spacing-block);
 }
 
 .ctar-h3 {
   margin-top: var(--spacing-block);
+}
+
+.case-study .ctar-h3-apart {
+  margin-top: 56px;
 }
 
 .ctar-h3 + .ctar-note {
@@ -874,13 +878,13 @@ nav ul {
 .cs-rows {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   margin: var(--spacing-element) 0 0;
 }
 
 .cs-rows > div {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 180px minmax(0, 1fr);
   gap: 24px;
 }
 
@@ -896,6 +900,24 @@ nav ul {
   font-size: 15px;
   color: var(--foreground-muted);
   line-height: 1.6;
+}
+
+/* Ruled: hairlines between rows, for tables with longer text */
+.cs-rows-ruled {
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-rows-ruled > div {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.cs-rows small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--foreground-subtle);
 }
 
 .ctar-stats {
@@ -1093,6 +1115,35 @@ nav ul {
   font-weight: 300;
 }
 
+.ctar-finding h3 b {
+  font-weight: 500;
+}
+
+.ctar-finding h3 small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--foreground-subtle);
+}
+
+.cs-figure {
+  margin: var(--spacing-block) 0 0;
+}
+
+.cs-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.cs-figure figcaption {
+  margin-top: var(--spacing-inline);
+  font-size: 13px;
+  color: var(--foreground-subtle);
+}
+
 .ctar-finding .ctar-quote {
   margin: 20px 0;
 }
@@ -1121,31 +1172,57 @@ nav ul {
   color: var(--foreground);
 }
 
-.cs-shifts small {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 13px;
-  color: var(--foreground-subtle);
-}
-
-/* Grid: short titled items scanned side by side (limitations) */
-.cs-grid {
+/* Cards: a few takeaways side by side, conclusion first.
+   Subgrid keeps title, text and foot on shared rows, so the foot rules line up. */
+.cs-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 32px;
-  margin: var(--spacing-element) 0 0;
+  gap: 12px;
 }
 
-.cs-grid dt {
-  font-weight: 500;
-  color: var(--foreground);
+.case-study .cs-cards li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
 }
 
-.cs-grid dd {
-  margin: 4px 0 0;
+.case-study .cs-cards h3 {
+  line-height: 1.35;
+}
+
+.case-study .cs-cards p {
+  margin-top: 8px;
   font-size: 15px;
   line-height: 1.6;
   color: var(--foreground-muted);
+}
+
+.case-study .cs-cards .cs-cards-foot {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cs-cards-foot span {
+  display: block;
+  color: var(--foreground-subtle);
+}
+
+/* Lead: the one sentence to take from a section */
+.case-study .cs-lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--foreground);
 }
 
 /* Flow: a left-to-right sequence of steps in outlined boxes */
@@ -1209,20 +1286,6 @@ nav ul {
   line-height: 1.35;
 }
 
-/* Plain divided list: items without labels or numbers (outcomes) */
-.cs-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.case-study .cs-list li {
-  margin: 0;
-  padding: 14px 0;
-  border-top: 1px solid var(--border);
-}
-
 .ctar-endnav {
   margin-top: var(--spacing-block);
   padding-top: var(--spacing-block);
@@ -1237,9 +1300,8 @@ nav ul {
     grid-template-columns: 1fr;
     gap: 4px;
   }
-  .cs-grid {
+  .cs-cards {
     grid-template-columns: 1fr;
-    gap: 18px;
   }
   .cs-flow {
     grid-auto-flow: row;
@@ -1284,5 +1346,102 @@ nav ul {
     top: auto;
     bottom: -24px;
     transform: translateX(-50%);
+  }
+}
+
+/* Homepage work: three case studies side by side; rows line up across cards */
+.home-work {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.home-page #hero + #work {
+  margin-top: 48px;
+}
+
+.home-work li,
+.home-work .work-card {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin: 0;
+}
+
+.home-work .sec-img {
+  margin-top: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.home-work .sec-title {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.home-work .tags {
+  align-content: start;
+}
+
+.home-work-brief {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--foreground-muted);
+}
+
+.home-skills {
+  margin-top: 0;
+}
+
+/* Homepage reading: latest saves as ruled rows, one short passage each */
+.home-reading {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-reading li {
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.home-reading h3 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--foreground);
+}
+
+.home-reading .sec-meta {
+  margin-top: 4px;
+}
+
+.home-reading-quote {
+  margin-top: 8px;
+  max-width: 680px;
+  font-family: var(--font-quote), Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--foreground-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .home-work {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { ProjectSection } from "@/components/project-section";
 import { projects } from "@/lib/projects";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/work",
   title: "Work",
   description: "UX research case studies by Teresa Yeh: healthcare, behavior change and long-term adoption.",
-  alternates: { canonical: "/work" },
-};
+});
 
 export default function WorkPage() {
   return (

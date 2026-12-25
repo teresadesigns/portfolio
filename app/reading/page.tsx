@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { PageHeader, Section } from "@/components/section";
 import { getReading, type ReadingItem } from "@/lib/curius";
@@ -6,12 +6,12 @@ import { getReading, type ReadingItem } from "@/lib/curius";
 // Rebuilt from Curius at most every 6 hours.
 export const revalidate = 21600;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/reading",
   title: "Reading",
-  alternates: { canonical: "/reading" },
   description:
     "What Teresa Yeh is reading, with the passages she highlighted: research on dysphagia rehabilitation, technology adoption, mental workload and product design.",
-};
+});
 
 const CURIUS_URL = "https://curius.app/teresayeh";
 const SHOWN_HIGHLIGHTS = 3;
