@@ -36,7 +36,7 @@ ${work}
 ## More
 
 - [About](${siteUrl}/about.md): background, and why Teresa works on healthcare
-- [Résumé (PDF)](${siteUrl}/resume.pdf)
+- [Resume (PDF)](${siteUrl}/resume.pdf)
 - [Playground](${siteUrl}/playground.md): visual and interaction design projects
 - [Reading](${siteUrl}/reading): papers and articles Teresa saves, with highlights
 

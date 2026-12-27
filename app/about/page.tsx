@@ -6,14 +6,14 @@ export const metadata = pageMetadata({
   markdown: true,
   title: "About Teresa Yeh, UX researcher",
   description:
-    "Teresa Yeh is a UX researcher who wants to know why people keep using, or stop using, things that are made to help them. Résumé and contact.",
+    "Teresa Yeh is a UX researcher who wants to know why people keep using, or stop using, things that are made to help them. Resume and contact.",
 });
 
 const skills = [
   { title: "Research methods", body: "Mixed-methods research design, usability testing and moderation, user interviews, survey design, thematic analysis, accessibility audits, and statistical analysis with Spearman’s correlation, the Mann‑Whitney U test and PLS‑SEM" },
   { title: "Tools", body: "Atlas.ti, SmartPLS, Python and Excel for analysis and charts, Tableau, Figma" },
   { title: "Domains", body: "Healthcare, human factors, behavior change, accessibility, aging and rehabilitation, assistive technology" },
-  { title: "More projects", body: "A survey study on cultural values and disability identity with 37 people, a home training system for people with COPD with a team of 7, and an internship at CRE8 Design in Taipei. They are on my résumé." },
+  { title: "More projects", body: "A survey study on cultural values and disability identity with 37 people, a home training system for people with COPD with a team of 7, and an internship at CRE8 Design in Taipei. They are on my resume." },
 ];
 
 export default function AboutPage() {
@@ -51,7 +51,7 @@ export default function AboutPage() {
               <dd>
                 <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
                 <p><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></p>
-                <p><a href="/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></p>
+                <p><a href="/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></p>
               </dd>
             </div>
           </dl>

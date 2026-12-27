@@ -16,7 +16,7 @@
 .foot { margin-top: var(--part); border-top: 1px solid var(--border); padding: 48px 0; color: var(--muted); font-size: var(--text-s); }
 .foot .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
 .foot svg { margin-bottom: 24px; color: var(--foreground); }
-.foot a { border-color: var(--rule); }
+.foot a { border: none; }
 .foot p + p { margin-top: 4px; }
 .foot ul { display: grid; grid-template-columns: auto auto; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 4px 48px; }
 /* The next project already closes the page with a color. */
@@ -86,12 +86,25 @@ main:has(> .case-study .end) + .foot { margin-top: 48px; }
 @media (max-width: 600px) {
   .nav .wrap { min-height: 64px; }
   .nav ul { gap: 20px; }
-  .foot .wrap { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .foot { padding-block: 32px; }
+  .foot .wrap { gap: 16px; }
   /* Room for a thumb */
-  .foot ul { row-gap: 16px; }
+  .foot ul { gap: 16px 32px; }
   .foot p + p { margin-top: 16px; }
   .foot :is(li, p) a { position: relative; }
   .foot :is(li, p) a::after { content: ""; position: absolute; inset: -8px; }
+}
+
+@media (max-width: 480px) {
+  .foot .wrap { align-items: center; }
+  .foot ul { grid-template-columns: auto; grid-template-rows: none; grid-auto-flow: row; text-align: right; }
+  .foot .wrap > div { min-width: 0; overflow-wrap: anywhere; }
+  .foot svg { height: auto; }
+}
+
+@media (max-width: 360px) {
+  .foot .wrap { flex-direction: column; align-items: stretch; gap: 32px; }
+  .foot ul { grid-template-columns: auto auto; grid-template-rows: repeat(3, auto); grid-auto-flow: column; justify-content: space-between; text-align: left; }
 }
 
 /* Windows contrast themes */

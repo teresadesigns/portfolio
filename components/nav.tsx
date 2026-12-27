@@ -19,7 +19,7 @@ export function Nav() {
         <Link href="/" className="wordmark" aria-label="Teresa Yeh, home">[t]</Link>
         <ul>
           {pages.map((p) => <li key={p.href}><Link href={p.href} aria-current={current(p.href)}>{p.name}</Link></li>)}
-          <li><a href="/resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+          <li><a href="/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
           <li><ThemeToggle /></li>
         </ul>
       </div>

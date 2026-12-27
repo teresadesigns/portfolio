@@ -31,15 +31,15 @@ Hanken Grotesk everywhere. Weight 400 for text, 500 for titles, 600 for small la
 | Token | Size | Used for |
 | --- | --- | --- |
 | `--title-xxl` | 40 to 73 | The title of a list page |
-| `--title-xl` | 36 to 58 | The title of a case study |
-| `--title-l` | 30 to 46 | Homepage headings and next project titles |
+| `--title-xl` | 36 to 58 | Case study titles and homepage section headings |
+| `--title-l` | 30 to 46 | Homepage feature quotes and next project titles |
 | `--title-m` | 25 to 35 | The title of a numbered part |
 | `--title-s` | 22 to 26 | Lead sentences, project titles, findings |
 | `--title-xs` | 20 | Small titles inside a part |
 | `--text` | 18 | Text |
 | `--text-s` | 16 | Captions, labels, facts. Small previews and mobile walls use smaller labels |
 
-Big type is tight (-0.035em) and text is normal. Keep body paragraphs and captions within 42em. The homepage opening uses 5.87cqw on desktop and 34 to 60px through 860px. Featured quotes use 30 to 60px.
+Big type is tight (-0.035em) and text is normal. Keep body paragraphs and captions within 42em. The homepage opening uses 5.87cqw on desktop and 8.6cqw up to 52px through 860px, with larger type for “people” and “support”. Featured quotes use 30 to 60px.
 
 ## Space
 

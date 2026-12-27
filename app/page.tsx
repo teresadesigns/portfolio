@@ -57,7 +57,7 @@ export default async function Home() {
     <div className="wrap">
       <section className="gap">
         <h1 className="sr-only">Teresa Yeh studies what stands between people and the support they need.</h1>
-        <p className="gap-say" aria-hidden="true">Teresa Yeh studies what stands between <span>people</span></p>
+        <p className="gap-say" aria-hidden="true">Teresa Yeh studies what stands between</p>
         <div className="gap-field">
           <p className="gap-end" aria-hidden="true">people</p>
           {walls.map((w) => (
@@ -66,7 +66,7 @@ export default async function Home() {
               <small>{w.name}<i>{w.more}</i></small>
             </Link>
           ))}
-          <p className="gap-end" aria-hidden="true">and the support they need.</p>
+          <p className="gap-end" aria-hidden="true">and the <strong>support</strong> they need.</p>
         </div>
         <div className="gap-foot">
           <p>UX researcher in healthcare and behavior change</p>
@@ -115,7 +115,7 @@ export default async function Home() {
         </Link>
       </section>
 
-      <p className="hello">Still curious? <a href={`mailto:${EMAIL}`}>Let’s connect!</a></p>
+      <p className="hello">Still curious? <a href={`mailto:${EMAIL}`}>Let’s connect <span aria-hidden="true">↗</span></a></p>
     </div>
   );
 }
