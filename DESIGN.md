@@ -1,0 +1,92 @@
+# Design
+
+How teresayeh.xyz looks and why. Read this before you change anything people can see. The values live in `app/styles/tokens.css`.
+
+## The idea
+
+Teresa studies what stands between people and the support they need. The site shows that sentence as a drawing. Three colored walls stand on one line, between "people" and "the support they need". Each wall is a real project, and its color follows people into that project.
+
+About shares the thesis blue. Reading uses yellow for years and highlights.
+
+## Color
+
+| Project | Name | Panel | Text on it |
+| --- | --- | --- | --- |
+| The Adoption Gap (thesis) | `blue` | `#1f49b8` | white |
+| Mental wellness platform in Kenya | `yellow` | `#f6dc45` | ink |
+| SpendSense | `peach` | `#f0b8a0` | ink |
+| Pebble | `sky` | `#dbe6fd` | ink |
+| Notion study | `lilac` | `#dacff2` | ink |
+
+- Put `data-tone="yellow"` on an element, and everything inside can use `--tone`, `--on`, `--fill` and `--band`. The mix uses `--tint`.
+- Carry each color through the homepage, Work list, case study, next project and share image. Use pale bands for section titles and full color for selected quotes, charts and phone panels.
+- Everything else is paper, ink, one muted gray, one line color, and blue pen (`--accent`) for links and drawings.
+- Dark mode changes paper and ink. The project colors stay the same, because people have to recognize them.
+- Aim for a contrast of at least 4.5 to 1.
+
+## Type
+
+Hanken Grotesk everywhere. Weight 400 for text, 500 for titles, 600 for small labels.
+
+| Token | Size | Used for |
+| --- | --- | --- |
+| `--title-xxl` | 40 to 73 | The title of a list page |
+| `--title-xl` | 36 to 58 | The title of a case study |
+| `--title-l` | 30 to 46 | Homepage headings and next project titles |
+| `--title-m` | 25 to 35 | The title of a numbered part |
+| `--title-s` | 22 to 26 | Lead sentences, project titles, findings |
+| `--title-xs` | 20 | Small titles inside a part |
+| `--text` | 18 | Text |
+| `--text-s` | 16 | Captions, labels, facts. Small previews and mobile walls use smaller labels |
+
+Big type is tight (-0.035em) and text is normal. Keep body paragraphs and captions within 42em. The homepage opening uses 5.87cqw on desktop and 34 to 60px through 860px. Featured quotes use 30 to 60px.
+
+## Space
+
+Use 4, 8, 12, 16, 20, 24, 32, 48 and 64, and `--part` (72 to 104) between the parts of a page. Things that belong together sit closer than things that don't.
+
+| Between | Space |
+| --- | --- |
+| Two parts of a page | `--part` |
+| A part title and what follows | 32 |
+| The lead sentence and the text | 24 |
+| Two paragraphs | 16 |
+| A small title and the title before it | 48 |
+| A small title and its text | 12, or 8 in “In short” |
+| A picture and its caption | 12 |
+
+Content tops out at 1240px with a minimum of 24px on either side.
+
+## A case study
+
+`CaseStudy` in `components/case-study.tsx` makes the frame. `components/parts.tsx` has the parts.
+
+1. The top, in the project's color, with the title, two or three sentences and one project image. If a project can be tried, the demo goes here.
+2. Up to four numbers, then the role, the team and the time.
+3. "In short", the whole project in three or four answers.
+4. Numbered parts. The number sits right next to the title, and the content aligns with the title. At 600px and below it uses the full width. The title says the finding in plain words. The first sentence is bigger and says the main point.
+5. Use a full-color panel to emphasize a quote or demo. SpendSense also uses panels to group screens.
+6. The next project, waiting in its own color.
+
+The outline on the left uses the `short` name of each part. Aim for two or three words. About uses short first-person phrases.
+
+## Pictures and charts
+
+- Use real screens, sketches, notes and photos. The thesis cover is a labeled stock photo. Nothing is cropped if people need to read it.
+- Charts look like blue pen, filled with the project's color. The numbers are written out, so nothing depends on color.
+- People in a chart are small drawn people, one for each participant.
+
+## Motion
+
+- A hover changes a color in 150ms. Pictures never move on hover. The walls on the homepage are the one exception, they come down when the mouse is on them.
+- A press gives a little (`scale(0.985)` for pictures, `0.97` for buttons) in 160ms.
+- The walls and the transition from a tile into its page take 300ms. Keep other interface transitions shorter.
+- Hovers are only for a real mouse, and reduced motion turns the movement off.
+
+## Words
+
+Teresa's own voice. Simple English, short sentences, first person, commas and periods. No dashes in sentences, no big claims, and every number and quote comes from the study. When something is not known, the page says so.
+
+## What we don't do
+
+Decorative shadows, rounded cards, gray boxes, gradients, pill tags, decorative icons, brackets outside the `[t]` logo, "Read more" buttons, text hidden behind a click, pictures that jump, a second typeface.

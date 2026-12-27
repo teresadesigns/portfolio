@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { playSound, unlockSound } from "./sound";
 
 /** One vibration as a graph. Click it to hear it. */
@@ -33,7 +33,7 @@ export function Pattern({ name, sound, seconds, path }: { name: string; sound: s
     <button type="button" className="pattern" onClick={on ? stop : play} aria-label={`${on ? "Stop" : "Play"} the vibration for ${name}, ${seconds} seconds`}>
       <svg viewBox="0 0 320 73" preserveAspectRatio="none" aria-hidden="true">
         <path d={path} className={on ? "off" : undefined} />
-        {on && <path d={path} style={{ clipPath: `inset(0 ${(1 - progress) * 100}% 0 0)` }} />}
+        {on && <path d={path} className="progress" style={{ "--remaining": `${(1 - progress) * 100}%` } as CSSProperties} />}
       </svg>
       <span aria-hidden="true">
         <svg viewBox="0 0 14 14" width="14" height="14">{on ? <path d="M2 2h10v10H2z" /> : <path d="M3 1l10 6-10 6z" />}</svg>

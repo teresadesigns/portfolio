@@ -1,31 +1,52 @@
 // A simple version of the SmartPLS model. Only the strongest path has its number here, 0.788.
-const inputs = ["Enjoying the training", "Confidence", "Clear goals", "Clear feedback", "Easy to use", "The right level of challenge"];
+// `from` is where the line starts on the wide drawing, a little after its label.
+const inputs = [
+  { name: "Enjoying the training", from: 161 },
+  { name: "Confidence", from: 95 },
+  { name: "Clear goals", from: 95 },
+  { name: "Clear feedback", from: 124 },
+  { name: "Easy to use", from: 96 },
+  { name: "The right level of challenge", from: 206 },
+];
+// The strongest line is drawn last, so no other line crosses it.
+const order = [1, 2, 3, 4, 5, 0];
+const line = (i: number) => ({ className: i === 0 ? "on" : undefined });
+const label = (i: number) => (i === 0 ? "hot" : undefined);
 
+/** From left to right on a big screen, from top to bottom on a phone. */
 export function FlowModel() {
   return (
     <figure className="model">
-      <svg viewBox="0 0 820 300" aria-hidden="true">
-        {inputs.map((name, i) => {
-          const y = 24 + i * 48;
-          return (
-            <g key={name}>
-              <path className={i === 0 ? "on" : undefined} strokeDasharray={name === "Clear goals" ? "4 6" : undefined} d={`M250 ${y} C340 ${y} 330 144 420 144`} />
-              <text x="0" y={y + 6} className={i === 0 ? "hot" : undefined}>{name}</text>
-            </g>
-          );
+      <p className="sr-only">
+        Enjoying the training had the strongest link to focus, which is also called flow, 0.788. The links from confidence, clear goals, clear feedback, ease of use and the right level of challenge were weaker. Focus was linked to liking the system, and that was linked to wanting to continue.
+      </p>
+      <svg className="model-wide" viewBox="0 0 740 288" aria-hidden="true">
+        {order.map((i) => {
+          const y = 20 + i * 48;
+          return <path key={i} {...line(i)} d={`M${inputs[i].from} ${y} H208 C290 ${y} 290 140 372 140`} />;
         })}
-        <text x="318" y="44" className="hot">0.788</text>
-        <text x="432" y="150">Focus (flow)</text>
-        <path d="M552 144 H584" />
-        <text x="596" y="150">Liking it</text>
-        <path d="M680 144 H708" />
-        <text x="720" y="141">Wanting</text>
-        <text x="720" y="163">to continue</text>
+        {inputs.map((x, i) => <text key={x.name} x="0" y={25 + i * 48} className={label(i)}>{x.name}</text>)}
+        <text x="286" y="44" className="hot">0.788</text>
+        <text x="384" y="145">Focus (flow)</text>
+        <path d="M480 140 H520" />
+        <text x="532" y="145">Liking it</text>
+        <path d="M598 140 H638" />
+        <text x="650" y="134">Wanting</text>
+        <text x="650" y="156">to continue</text>
       </svg>
-      <p className="words">Enjoying the training had the strongest link to flow, 0.788. Confidence, clear feedback, ease of use and the right level of challenge were weaker, and clear goals had a negative link. Flow was linked to a better attitude, and that was linked to wanting to continue.</p>
-      <figcaption>
-        A simple version of my SmartPLS model. The thick line is the strongest link, and the dashed line is negative. The other five links were weaker.
-      </figcaption>
+      <svg className="model-tall" viewBox="0 0 342 372" aria-hidden="true">
+        {order.map((i) => {
+          const y = 16 + i * 36;
+          return <path key={i} {...line(i)} d={`M52 ${y} C20 ${y} 10 ${y + (236 - y) * 0.45} 10 236`} />;
+        })}
+        {inputs.map((x, i) => <text key={x.name} x="64" y={21 + i * 36} className={label(i)}>{x.name}{i === 0 && ", 0.788"}</text>)}
+        <text x="0" y="262">Focus (flow)</text>
+        <path d="M10 274 V298" />
+        <text x="0" y="318">Liking it</text>
+        <path d="M10 330 V354" />
+        <text x="0" y="372">Wanting to continue</text>
+      </svg>
+      <figcaption>Each line is a link I tested, and the thick line is the strongest. This is a simple version of my SmartPLS model.</figcaption>
     </figure>
   );
 }

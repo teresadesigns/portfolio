@@ -17,5 +17,9 @@ const features = [
 ];
 
 export function FeatureChart() {
-  return <Bars title="Features people have used" max={16} bars={features}>How many of the 16 people have used each feature.</Bars>;
+  return (
+    <Bars title="How many of the 16 people have used each feature" max={16} bars={features} short>
+      Relations and rollups connect one table to another. Only 2 of the 16 people have used them.
+    </Bars>
+  );
 }

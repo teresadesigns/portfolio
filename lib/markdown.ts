@@ -1,4 +1,5 @@
 import { Children, isValidElement, type ReactNode } from "react";
+import type { GalleryPiece } from "@/components/gallery";
 import { siteUrl } from "@/lib/seo";
 
 // Turns a page component into Markdown for AI tools, by walking the same React elements the site renders.
@@ -33,6 +34,9 @@ function render(node: ReactNode): string {
   }
   if (typeof type !== "string") return kids(props.children);
 
+  // The page also hides these from screen readers.
+  if (props["aria-hidden"]) return "";
+
   const inner = () => kids(props.children);
   switch (type) {
     case "script":
@@ -58,12 +62,13 @@ function render(node: ReactNode): string {
     case "a":
       return typeof props.href === "string" ? link(props.href, inner()) : inner();
     case "li":
-      return `\n- ${inner().replace(/\s+/g, " ").trim()}`;
+      // One line per item. A title inside it becomes bold, and a picture without a description is left out.
+      return `\n- ${inner().replace(/!\[\]\([^)]*\)/g, "").replace(/\n#+ (.+)\n/g, "\n**$1.** ").replace(/\s+/g, " ").trim()}`;
     case "ul":
     case "ol":
       return block(inner());
     case "dt":
-      return `\n- **${inner().replace(/\s+/g, " ").trim()}:** `;
+      return `\n- **${inner().replace(/\s+/g, " ").trim().replace(/([^.?!])$/, "$1:")}** `;
     case "dd":
       return inner().replace(/\s+/g, " ").trim();
     case "dl":
@@ -75,7 +80,7 @@ function render(node: ReactNode): string {
     case "summary":
       return block(`**${inner().trim()}**`);
     case "span":
-      return props["aria-hidden"] ? "" : ` ${inner()} `;
+      return ` ${inner()} `;
     case "p":
     case "div":
     case "section":
@@ -91,15 +96,15 @@ function render(node: ReactNode): string {
 }
 
 function link(href: string, text: string) {
+  // A link inside the page goes nowhere in a text copy.
+  if (href.startsWith("#")) return text;
   return `[${text.replace(/\s+/g, " ").trim()}](${absolute(href)})`;
 }
 
-type Piece = { title: string; caption: string; src: string; alt: string; details?: string[]; link?: { href: string; label: string } };
-
-function pieces(list: Piece[]) {
+function pieces(list: GalleryPiece[]) {
   return list
     .map((p) =>
-      [`### ${p.title}`, p.caption, `![${p.alt}](${absolute(p.src)})`, ...(p.details ?? []), p.link && link(p.link.href, p.link.label)]
+      [`### ${p.title}`, p.caption, `![${p.alt}](${absolute(p.src)})`, ...(p.details ?? []), p.caseStudy && link(p.caseStudy, "Read the case study"), p.link && link(p.link.href, p.link.label)]
         .filter(Boolean)
         .join("\n\n"),
     )

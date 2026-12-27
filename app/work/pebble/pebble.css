@@ -1,0 +1,97 @@
+/* The live Pebble. The title, the hand, the message and the tracks share one panel. Changing the tab never moves it. */
+.top-in[data-live] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr auto; }
+.top-in[data-live] .top-say { grid-area: 1 / 1; justify-content: flex-start; gap: 16px; padding-bottom: 0; }
+.demo-stage { grid-area: 1 / 2 / 3 / 3; container-type: size; position: relative; margin-bottom: 8px; overflow: hidden; background: #2a303a; user-select: none; -webkit-user-select: none; }
+/* The photo covers its space, and everything drawn on the hand stays in place. */
+.demo-hand { position: absolute; top: 50%; left: 50%; width: max(100cqw, 133.4cqh); aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
+.demo-hand > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.demo-hint { position: absolute; right: 24px; bottom: 24px; font-weight: 600; color: #fff; pointer-events: none; }
+.demo-hand > i { -webkit-mask: url(/work/pebble/hand-mask.png) center / 100% 100%; mask: url(/work/pebble/hand-mask.png) center / 100% 100%; }
+.demo-warm { background: radial-gradient(circle at 53% 61%, #ff8a2a, #e0561a 60%); mix-blend-mode: soft-light; opacity: 0; }
+.demo-cool { background: radial-gradient(circle at 53% 61%, #59b4ff, #1766c9 60%); mix-blend-mode: soft-light; opacity: 0; }
+.demo-dim { background: #000; opacity: 0; transition: opacity 200ms var(--ease-out); }
+.demo-stage[data-pressed] .demo-dim { opacity: 0.16; }
+
+.demo-stage { --glow: #ffe08c; }
+.demo-stage[data-tint="green"] { --glow: #46dc78; }
+.demo-stage[data-tint="orange"] { --glow: #ff9628; }
+.demo-stage path { fill: none; stroke-linecap: round; }
+.demo-stage .ring { opacity: 0; stroke: #fff; stroke-width: 4; vector-effect: non-scaling-stroke; }
+.ring.r1 { transform: scale(1.22); }
+.ring.r2 { transform: scale(1.36); }
+.ring.r3 { transform: scale(1.5); }
+.demo-stage .hold-path { stroke: rgb(255 255 255 / 0.38); stroke-width: 6; transform: scale(1.09); }
+.demo-stage .hold-now { stroke: #fff; stroke-width: 10; stroke-dasharray: 0 2; opacity: 0; }
+.demo-stage .slit { stroke: var(--glow); stroke-width: 13; opacity: 0; }
+.demo-stage .slit-glow { stroke-width: 44; filter: blur(16px); }
+.demo-stage .demo-pebble { inset: 36.5% auto auto 36.6%; width: 33.6%; height: 49%; border-radius: 50%; touch-action: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+/* White and ink, so the ring shows on the skin and on the dark background. */
+.demo-stage .demo-pebble:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px var(--ink); }
+
+.demo-side { grid-area: 2 / 1; align-self: end; display: flex; flex-direction: column; gap: 16px; padding: 32px 48px 24px 0; color: var(--ink); }
+.demo-tabs { display: flex; gap: 4px; }
+.demo-tabs button { padding: 8px 16px; border: 1.8px solid var(--pen); font-weight: 600; color: var(--pen); transition: transform 160ms var(--ease-out); }
+.demo-tabs button:active, .pattern:active span { transform: scale(0.97); }
+.demo-tabs button[aria-pressed="true"] { background: var(--pen); color: #fff; }
+.demo-tabs button:focus-visible, .demo-set input:focus-visible { outline-color: var(--pen); }
+.demo-say { min-height: 92px; }
+.demo-say p:first-child { font-size: var(--title-s); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+.demo-say p + p { margin-top: 8px; line-height: 1.42; }
+.demo-set { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.demo-set label { display: flex; align-items: center; gap: 12px; line-height: 1.3; cursor: pointer; }
+.demo-set input { appearance: none; flex: none; position: relative; width: 42px; height: 24px; border: 1.8px solid var(--pen); border-radius: 12px; cursor: pointer; transition: background-color 160ms ease; }
+.demo-set input::before { content: ""; position: absolute; top: 3.2px; left: 3.2px; width: 14px; height: 14px; border-radius: 50%; background: var(--pen); transition: transform 200ms var(--ease-out), background-color 160ms ease; }
+.demo-set input:checked { background: var(--pen); }
+.demo-set input:checked::before { background: #fff; transform: translateX(18px); }
+
+/* The canvas reads its colors from here, so they stay the same in dark mode. */
+.demo-tracks { --accent: var(--pen); --foreground: var(--ink); --lane: 120px; grid-area: 3 / 1 / 4 / 3; position: relative; margin-bottom: 16px; color: var(--ink); }
+.demo-tracks li { display: grid; grid-template-columns: var(--lane) minmax(0, 1fr); align-items: center; border-bottom: 1px solid rgb(28 29 32 / 0.16); line-height: 1.2; }
+.demo-tracks li:last-child { border-bottom: 0; }
+.demo-tracks span { color: rgb(28 29 32 / 0.72); }
+.demo-tracks[data-used] span { visibility: hidden; }
+.demo-tracks canvas { position: absolute; top: 0; left: var(--lane); width: calc(100% - var(--lane)); height: 100%; pointer-events: none; }
+.demo-tracks:not([data-used]) canvas { visibility: hidden; }
+
+/* One vibration you can play */
+.pattern { display: block; width: 100%; text-align: left; color: var(--accent); }
+.pattern > svg { width: 100%; height: 76px; border-bottom: 1.8px solid var(--accent); }
+.pattern path { fill: currentColor; }
+.pattern .off { opacity: 0.28; }
+.pattern .progress { clip-path: inset(0 var(--remaining) 0 0); }
+.pattern span { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-weight: 600; transform-origin: left; transition: transform 160ms var(--ease-out); }
+h3 + .pattern { margin-top: 12px; }
+
+@media (min-width: 861px) {
+  /* Holds the row open, so the photo always knows its height. */
+  .top-in[data-live]::before { content: ""; grid-area: 1 / 2 / 3 / 3; height: 548px; }
+}
+@media (max-width: 1260px) { .demo-set { min-height: 60px; align-content: flex-start; } }
+
+@media (max-width: 860px) {
+  .top-in[data-live] { display: flow-root; }
+  .top-in[data-live] .top-say { padding-bottom: 24px; }
+  .demo-stage { margin-bottom: 0; aspect-ratio: 4 / 3; margin-inline: calc(-1 * var(--side)); }
+  .demo-hint { bottom: 16px; font-size: var(--text-s); }
+  .demo-side { padding: 24px 0; }
+  .demo-set { min-height: 24px; }
+  .demo-tracks { --lane: 88px; }
+  .demo-tracks li { font-size: var(--text-s); }
+}
+@media (max-width: 560px) {
+  .demo-set { gap: 0 24px; min-height: 88px; }
+  .demo-set label { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-tabs button:active, .pattern:active span { transform: none; }
+  .demo-stage .ring, .pattern .off { display: none; }
+  .pattern .progress { clip-path: none; }
+}
+
+/* Windows contrast themes take the colors away, so what is on gets the system color. */
+@media (forced-colors: active) {
+  .demo-tabs button[aria-pressed="true"], .demo-set input:checked { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .demo-set input::before { forced-color-adjust: none; background: CanvasText; }
+  .demo-set input:checked::before { background: HighlightText; }
+}

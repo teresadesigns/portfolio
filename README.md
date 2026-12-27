@@ -1,58 +1,52 @@
 # teresayeh.xyz
 
-Portfolio site of Teresa Yeh, UX Researcher (MS HCDE, University of Washington). Live at **[www.teresayeh.xyz](https://www.teresayeh.xyz)**.
+The portfolio of Teresa Yeh, UX researcher in healthcare and behavior change. Live at **[www.teresayeh.xyz](https://www.teresayeh.xyz)**.
 
-Built with Next.js 16 (App Router), React 19 and Tailwind CSS v4. Hosted on Vercel, which deploys every push to `main`.
+Built with Next.js 16 (App Router), React 19, TypeScript and plain CSS. No UI or style libraries. Vercel deploys every push to `main`.
 
-## Run locally
+## Run it
 
 ```bash
 pnpm install
 pnpm dev        # http://localhost:3000
 ```
 
-Before pushing, check that it builds and lints cleanly:
+Before a push:
 
 ```bash
-pnpm build
-pnpm lint
+pnpm check      # types, lint and build
 ```
 
-## Where things live
+## Where things are
 
 | Path | What it is |
 | --- | --- |
-| `app/page.tsx` | Homepage: intro, numbered case study sections, Playground teaser, contact |
-| `lib/projects.ts` | Case study titles, descriptions, results and tags, shared by the homepage and Work page |
-| `app/work/page.tsx` | Work index |
-| `app/work/ctar-training/` | CTAR case study (master's thesis) |
-| `app/work/deskes/` | Də'skəs usability study |
-| `app/work/spendsense/` | SpendSense case study |
-| `app/about/`, `app/playground/` | About, visual work gallery with a detail viewer |
-| `app/thinking/` | Writing. Hidden from the nav and search until the first post; re-add the link in `components/nav.tsx`, `components/footer.tsx` and the homepage, and remove its `robots` noindex |
-| `app/layout.tsx` | Fonts, site title, description, link-preview metadata and Person structured data for search |
-| `app/sitemap.ts`, `app/robots.ts` | Sitemap and robots rules for search engines; add new pages to the sitemap |
-| `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` | The blue `[t]` favicon |
-| `app/not-found.tsx` | 404 page |
-| `app/opengraph-image.tsx` | Generated link-preview image |
-| `app/globals.css` | Colors, spacing variables, mobile rules |
-| `components/` | Nav, footer, container, numbered `Section`, case-study header and left-edge outline, tags, gallery |
-| `public/work/<project>/` | Case study images |
-| `public/playground/` | Playground gallery images |
+| `DESIGN.md` | How the site looks and why. Read it before you change something people can see |
+| `lib/projects.ts` | Every project, in the order the site shows them. The homepage, the Work page, the tops of the case studies, search data and the copies for AI tools all read from here |
+| `app/page.tsx` | Homepage |
+| `app/work/<project>/` | One folder for each case study, with its text and its own charts |
+| `app/work/pebble/` | Also has the live demo. `engine.ts` decides what Pebble does, `hand.ts` draws the closing hand, `tracks.ts` draws the lines under it and `sound.ts` plays the vibrations |
+| `app/about/`, `app/playground/`, `app/reading/` | The other pages. Reading comes from Teresa's public list on Curius, and it updates every 6 hours |
+| `components/case-study.tsx` | The frame of a case study |
+| `components/parts.tsx` | The parts of a case study: `Section`, `InShort`, `Rows`, `Steps`, `Figure`, `Quote` |
+| `components/figures.tsx` | Small charts and findings |
+| `components/pictures.tsx` | The one picture of each project, shared by every page |
+| `app/styles/` | The styles, one file for each part of the site. Colors, sizes and speeds are in `tokens.css` |
+| `lib/seo.tsx` | Page titles, share data and structured data |
+| `lib/markdown.ts`, `lib/llms.ts` | Text copies of the site for AI tools, made from the same pages. `/llms.txt`, `/llms-full.txt`, and `.md` after a case study, About or Playground address |
+| `lib/og.tsx` | The pictures people see when they share a link |
+| `lib/curius.ts` | Gets the reading list, and decides what stays off the site |
 
-Unknown `/work/<slug>` and `/thinking/<slug>` URLs return a 404 page.
+## Add a case study
 
-## Adding or updating content
+1. Add the project to `lib/projects.ts`. For a new color, update `Tone`, the light and both dark palettes in `app/styles/tokens.css`, and the share palette in `lib/og.tsx`.
+2. Put its pictures in `public/work/<name>/`, and its one main picture in `components/pictures.tsx`.
+3. Copy `app/work/notion/` to a new folder and write the page with the shared parts. Update the project path in both `page.tsx` and `opengraph-image.tsx`.
+4. Add it to `lib/markdown-pages.tsx`.
+5. Update the count and summary in the metadata and introduction in `app/work/page.tsx`. Check the homepage, Work list, sitemap and text copies.
 
-- **New case study:** copy `app/work/spendsense/page.tsx` into a new folder under `app/work/`, put its images in `public/work/<name>/`, then add an entry to `lib/projects.ts` (it appears on the homepage and Work page) and to `app/sitemap.ts`.
-- **Images:** use JPGs around 1600–2400px wide and under about 400 KB.
-- **Resume:** `public/resume.pdf` is the public version, with phone number and address removed. Replace it with a file that has the same details removed.
-- **Page titles:** each page exports `metadata.title`; the layout adds " · Teresa Yeh".
+## Pictures and files
 
-## Style
-
-Inter for text and Instrument Serif italic for the blue `[t]` wordmark. The accent blue is `#0431E3` (`--accent`). Text colors are `#2B2B2B`, `#525252` and `#6E6E6E`; anything lighter is too faint to read as text. Layout follows the Pebble prototype: a small meta row, a light title, and sections that open with a blue rule, a blue label and a number (`components/section.tsx`).
-
-## Search
-
-The site sends a sitemap, robots rules, canonical URLs and Person structured data. To get indexed faster, add the site in Google Search Console and submit `https://www.teresayeh.xyz/sitemap.xml`.
+- Use WebP, not wider than twice its largest display width.
+- `public/resume.pdf` is the public résumé, with no phone number or address. Replace it only with a file that has none either.
+- An unknown `/work/<name>` address shows the 404 page.

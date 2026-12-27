@@ -1,0 +1,101 @@
+/* ---------- Top bar ---------- */
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 80px; }
+.nav ul { display: flex; align-items: center; gap: 32px; }
+.nav a { padding: 12px 0; border: none; }
+.nav .wordmark { margin-inline: -16px; padding-inline: 16px; font-weight: 600; }
+.nav [aria-current] { color: var(--accent); }
+
+.theme-toggle { position: relative; display: grid; place-items: center; width: 32px; height: 32px; margin-inline: -9px; transition: color 150ms ease, transform 160ms var(--ease-out); }
+.theme-toggle::before { content: ""; position: absolute; inset: -6px; }
+@media (prefers-reduced-motion: no-preference) { .theme-toggle:active { transform: scale(0.97); } }
+.theme-toggle .sun { display: var(--sun); }
+.theme-toggle .moon { display: var(--moon); }
+@media (hover: hover) and (pointer: fine) { .theme-toggle:hover { color: var(--accent); } }
+
+/* ---------- Footer ---------- */
+.foot { margin-top: var(--part); border-top: 1px solid var(--border); padding: 48px 0; color: var(--muted); font-size: var(--text-s); }
+.foot .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+.foot svg { margin-bottom: 24px; color: var(--foreground); }
+.foot a { border-color: var(--rule); }
+.foot p + p { margin-top: 4px; }
+.foot ul { display: grid; grid-template-columns: auto auto; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 4px 48px; }
+/* The next project already closes the page with a color. */
+main:has(> .case-study .end) + .foot { margin-top: 48px; }
+
+/* ---------- Outline on the left edge ----------
+   The rows never change size, so nothing moves under the mouse. */
+.toc { position: fixed; left: 20px; top: 50%; z-index: 20; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 150ms ease, visibility 150ms; }
+.toc[data-shown] { opacity: 1; visibility: visible; }
+.toc ul { position: relative; width: max-content; padding: 8px 0; pointer-events: none; }
+.toc ul::before { content: ""; position: absolute; inset: 0 -20px 0 0; background: var(--background); box-shadow: 0 0 0 1px var(--border); opacity: 0; transition: opacity 150ms ease; }
+.toc li { position: relative; line-height: 1; }
+.toc a { display: flex; align-items: center; height: 28px; border: none; font-size: var(--text-s); pointer-events: none; }
+.toc i { display: flex; align-items: center; width: 44px; height: 28px; padding-left: 12px; pointer-events: auto; }
+.toc i::before { content: ""; width: 20px; height: 2px; background: color-mix(in srgb, var(--foreground) 50%, var(--background)); transform: scaleX(0.7); transform-origin: left; transition: transform 200ms var(--ease-out), background-color 150ms ease; }
+.toc [aria-current] { color: var(--accent); }
+.toc [aria-current] i::before { transform: none; background: var(--accent); }
+.toc span { opacity: 0; visibility: hidden; white-space: nowrap; transition: opacity 150ms ease, visibility 150ms; }
+.toc:hover :is(a, ul), .toc:has(:focus-visible) :is(a, ul) { pointer-events: auto; }
+.toc:hover ul::before, .toc:has(:focus-visible) ul::before { opacity: 1; }
+.toc:hover span, .toc:has(:focus-visible) span { opacity: 1; visibility: visible; }
+/* Only where there is room beside the content. */
+@media (max-width: 1407px) { .toc { display: none; } }
+[data-toc] { scroll-margin-top: 24px; }
+
+/* ---------- Top of a page that is a list ---------- */
+.page-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--gap); align-items: last baseline; }
+.page-top h1 { font-size: var(--title-xxl); }
+.page-top p { max-width: 34em; text-wrap: balance; }
+.page-top a, .page-note a { color: var(--accent); }
+.page-note { margin-top: 48px; font-size: var(--title-xs); }
+
+/* A pale band in the project’s color, with the number and the title of a part. */
+.band, .case-study section > h2 { padding: 16px; background: var(--band); font-size: var(--title-m); }
+
+/* ---------- The pictures of the projects ---------- */
+.pic { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; }
+.pic-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+/* Extra space belongs above the phones, even when the text makes the band taller. */
+.pic:has(> :is(.pic-pair, .pic-phones)) { display: flex; flex-direction: column; }
+.pic-pair, .pic-phones { flex: none; margin-top: auto; }
+.pic-pair { display: flex; justify-content: center; gap: 7cqw; padding-top: 5cqw; }
+.pic-pair figure { display: flex; flex-direction: column; justify-content: flex-end; width: 34cqw; }
+.pic-pair figcaption { margin-bottom: 2.4cqw; font-size: max(14px, 2.9cqw); font-weight: 500; line-height: 1.2; color: var(--ink); }
+.pic-phones { display: flex; justify-content: center; align-items: flex-start; gap: 3.4cqw; padding-top: 11cqw; }
+.pic-phones img { width: 27cqw; margin-top: 13cqw; }
+.pic-phones img:nth-child(2) { width: 31cqw; margin-top: 0; }
+/* The drawing stands on the bottom edge. */
+.pic-sketch { position: absolute; bottom: 0; left: -3%; width: 106%; max-width: none; mix-blend-mode: multiply; }
+.pic-notes { position: absolute; inset: 5cqw; width: 90cqw; height: calc(100% - 10cqw); background: #fff; object-fit: contain; }
+
+/* A project’s color opens into its page, so people see it is the same thing. */
+::view-transition-group(.open) { animation-duration: 300ms; animation-timing-function: var(--ease-drawer); }
+::view-transition-image-pair(.open) { overflow: clip; }
+::view-transition-old(.open), ::view-transition-new(.open) { width: 100%; height: 100%; object-fit: cover; object-position: left top; overflow: clip; }
+::view-transition-old(.open) { animation-duration: 160ms; }
+::view-transition-new(.open) { animation-duration: 240ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+@media (max-width: 860px) {
+  main { padding-top: 32px; }
+  .page-top { grid-template-columns: minmax(0, 1fr); }
+  .band { margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); }
+}
+
+@media (max-width: 600px) {
+  .nav .wrap { min-height: 64px; }
+  .nav ul { gap: 20px; }
+  .foot .wrap { flex-direction: column; align-items: flex-start; gap: 32px; }
+  /* Room for a thumb */
+  .foot ul { row-gap: 16px; }
+  .foot p + p { margin-top: 16px; }
+  .foot :is(li, p) a { position: relative; }
+  .foot :is(li, p) a::after { content: ""; position: absolute; inset: -8px; }
+}
+
+/* Windows contrast themes */
+@media (forced-colors: active) {
+  .toc i::before { forced-color-adjust: none; background: CanvasText; }
+  .toc [aria-current] i::before { background: Highlight; }
+}

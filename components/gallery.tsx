@@ -22,8 +22,19 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
   const piece = pieces[at];
 
   useEffect(() => {
-    sheet.current?.scrollTo(0, 0);
+    const el = sheet.current;
+    if (!el?.open) return;
+    el.scrollTo(0, 0);
+    // The link that had the focus may be gone in the next piece, and then the arrow keys would stop.
+    if (!el.contains(document.activeElement)) el.focus();
   }, [at]);
+
+  const open = (i: number) => {
+    setAt(i);
+    sheet.current?.showModal();
+    sheet.current?.focus();
+    sheet.current?.scrollTo(0, 0);
+  };
 
   const step = (d: number) => setAt((i) => (i + d + pieces.length) % pieces.length);
   const close = () => sheet.current?.close();
@@ -33,11 +44,10 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
       <div className="plays">
         {pieces.map((p, i) => (
           <figure key={p.src} className="play" style={{ "--ratio": p.size[0] / p.size[1] } as CSSProperties}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={p.src} width={p.size[0]} height={p.size[1]} alt={p.alt} loading={i < 2 ? "eager" : "lazy"} />
             <figcaption>
               <h2>
-                <button type="button" aria-haspopup="dialog" onClick={() => { setAt(i); sheet.current?.showModal(); }}>{p.title}</button>
+                <button type="button" aria-haspopup="dialog" onClick={() => open(i)}>{p.title}</button>
               </h2>
               <p>{p.caption}</p>
             </figcaption>
@@ -48,23 +58,23 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
       <dialog
         ref={sheet}
         className="sheet"
+        tabIndex={-1}
         aria-label={piece.title}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") step(1);
           if (e.key === "ArrowLeft") step(-1);
         }}
       >
-        <div className="sheet-wrap">
+        <div className="wrap">
           <div className="sheet-bar">
-            <p>{at + 1} of {pieces.length}</p>
+            <p aria-live="polite">{at + 1} of {pieces.length}<span className="sr-only">, {piece.title}</span></p>
             <div>
               <button type="button" onClick={() => step(-1)}>Previous</button>
               <button type="button" onClick={() => step(1)}>Next</button>
-              <button type="button" onClick={close} autoFocus>Close</button>
+              <button type="button" onClick={close}>Close</button>
             </div>
           </div>
           <div className="sheet-in">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img key={piece.src} src={piece.src} width={piece.size[0]} height={piece.size[1]} alt={piece.alt} loading="lazy" />
             <div>
               <h2>{piece.title}</h2>

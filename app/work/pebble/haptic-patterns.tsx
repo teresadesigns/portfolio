@@ -44,10 +44,8 @@ export function HapticPatterns() {
       <div className="glance">
         {patterns.map((p) => (
           <div key={p.title}>
+            <h3>{p.title}, {p.seconds} seconds</h3>
             <Pattern name={p.title} sound={p.sound} seconds={p.seconds} path={areaPath(p.levels)} />
-            <h3>
-              {p.title}, {p.seconds} seconds
-            </h3>
             <p>{p.text}</p>
           </div>
         ))}

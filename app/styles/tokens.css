@@ -1,0 +1,90 @@
+/* Every color, size and speed on the site. DESIGN.md explains when to use which. */
+
+:root {
+  /* Paper and ink */
+  --background: #fff;
+  --foreground: #1c1d20;
+  --muted: #525252;
+  --border: #ddd;
+  --rule: #d3d6db;
+  --accent: #1f49b8;
+  color-scheme: light;
+
+  /* These stay the same in dark mode, because they sit on a project’s color. */
+  --ink: #1c1d20;
+  --pen: #1f49b8;
+  --mark: #f6dc45;
+  --mark-tint: 46%;
+
+  /* Which icon the button in the top bar shows */
+  --sun: none;
+  --moon: block;
+
+  /* Type. One family, one scale. */
+  --text-s: 16px;
+  --text: 18px;
+  --title-xs: 20px;
+  --title-s: clamp(22px, 2vw, 26px);
+  --title-m: clamp(25px, 2.7vw, 35px);
+  --title-l: clamp(30px, 3.4vw, 46px);
+  --title-xl: clamp(36px, 4.3vw, 58px);
+  --title-xxl: clamp(40px, 5.3vw, 73px);
+
+  /* Space. Everything else uses 4, 8, 12, 16, 24, 32, 48 or 64. */
+  --width: 1240px;
+  --side: 24px;
+  --gap: 24px;
+  --part: clamp(72px, 8vw, 104px);
+
+  /* Motion, after Emil Kowalski. A hover changes a color, a press gives a little, and only a few things move. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Each project has one color. --on is the text on it. --band is the pale version behind the section titles. */
+[data-tone] { --tone: var(--pen); --on: var(--ink); --fill: var(--tone); --band: color-mix(in srgb, var(--tone) var(--tint), var(--background)); }
+[data-tone="blue"] { --tone: #1f49b8; --on: #fff; --fill: var(--accent); --tint: 10%; }
+[data-tone="yellow"] { --tone: #f6dc45; --tint: 34%; }
+[data-tone="peach"] { --tone: #f0b8a0; --tint: 34%; }
+[data-tone="sky"] { --tone: #dbe6fd; --tint: 62%; }
+[data-tone="lilac"] { --tone: #dacff2; --tint: 44%; }
+
+/* Dark follows the system, unless the visitor picked a side with the button in the top bar. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #101114;
+    --foreground: #ececec;
+    --muted: #b3b3b3;
+    --border: #2c2f35;
+    --rule: #3a3e45;
+    --accent: #8fa4ff;
+    --mark-tint: 26%;
+    --sun: block;
+    --moon: none;
+    --dim: brightness(0.86);
+    color-scheme: dark;
+  }
+  :root:not([data-theme="light"]) [data-tone="blue"] { --band: #17244f; }
+  :root:not([data-theme="light"]) [data-tone="yellow"] { --band: #332f1a; }
+  :root:not([data-theme="light"]) [data-tone="peach"] { --band: #432b22; }
+  :root:not([data-theme="light"]) [data-tone="sky"] { --band: #1f3350; }
+  :root:not([data-theme="light"]) [data-tone="lilac"] { --band: #33294b; }
+}
+:root[data-theme="dark"] {
+  --background: #101114;
+  --foreground: #ececec;
+  --muted: #b3b3b3;
+  --border: #2c2f35;
+  --rule: #3a3e45;
+  --accent: #8fa4ff;
+  --mark-tint: 26%;
+  --sun: block;
+  --moon: none;
+  --dim: brightness(0.86);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] [data-tone="blue"] { --band: #17244f; }
+:root[data-theme="dark"] [data-tone="yellow"] { --band: #332f1a; }
+:root[data-theme="dark"] [data-tone="peach"] { --band: #432b22; }
+:root[data-theme="dark"] [data-tone="sky"] { --band: #1f3350; }
+:root[data-theme="dark"] [data-tone="lilac"] { --band: #33294b; }

@@ -1,15 +1,12 @@
 import Link from "next/link";
-import { Container } from "@/components/container";
-import { PageHeader } from "@/components/section";
+import { PageHeader } from "@/components/page-header";
+
+export const metadata = { title: "Page not found", description: "This page doesn’t exist, or it has moved." };
 
 export default function NotFound() {
   return (
-    <Container size="wide" padded>
-      <PageHeader
-        title="Page not found"
-        lede="This page doesn’t exist or has moved."
-      />
-      <p className="page-note"><Link href="/work">See my work</Link></p>
-    </Container>
+    <div className="wrap">
+      <PageHeader title="Page not found" lede={<>This page doesn’t exist, or it has moved. You can <Link href="/work">see my work</Link>.</>} />
+    </div>
   );
 }

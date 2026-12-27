@@ -1,53 +1,26 @@
 import Link from "next/link";
-import { Container } from "./container";
+import { EMAIL, LINKEDIN } from "@/lib/seo";
 import { Signature } from "./signature";
 
 export function Footer() {
   return (
-    <footer style={{
-      borderTop: "1px solid var(--border)",
-      marginTop: "50px",
-      padding: "var(--spacing-block) 0",
-    }}>
-      <Container size="wide" padded>
-        <div style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          gap: "50px",
-        }}>
-          {/* Left: signature + contact */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-inline)" }}>
-            <Signature width={190} />
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "0px" }}>
-              <p style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", fontWeight: 600 }}>Let’s connect!</p>
-              <a
-                href="mailto:teresa.yeh1999@gmail.com"
-                style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}
-              >
-                teresa.yeh1999@gmail.com
-              </a>
-              <a
-                href="https://linkedin.com/in/teresa-yeh"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}
-              >
-                LinkedIn
-              </a>
-            </div>
-          </div>
-
-          {/* Right: nav links */}
-          <nav style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>
-            <Link href="/"          style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Home</Link>
-            <Link href="/work"      style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Work</Link>
-            <Link href="/about"     style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>About</Link>
-            <Link href="/playground" style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Playground</Link>
-            <Link href="/reading"    style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", borderBottom: "none", textDecoration: "underline", textDecorationColor: "var(--foreground-muted)", textUnderlineOffset: "3px" }}>Reading</Link>
-          </nav>
+    <footer className="foot">
+      <div className="wrap">
+        <div>
+          <Signature width={190} />
+          <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+          <p><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></p>
         </div>
-      </Container>
+        <nav aria-label="Footer">
+          <ul>
+            <li><Link href="/work">Work</Link></li>
+            <li><Link href="/about">About</Link></li>
+            <li><a href="/resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+            <li><Link href="/playground">Playground</Link></li>
+            <li><Link href="/reading">Reading</Link></li>
+          </ul>
+        </nav>
+      </div>
     </footer>
   );
 }

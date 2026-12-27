@@ -4,6 +4,17 @@ const nextConfig: NextConfig = {
   // Pin the project root so a stray lockfile in a parent folder isn't picked up.
   turbopack: { root: __dirname },
   poweredByHeader: false,
+  async headers() {
+    // Pictures and sounds rarely change, so a visitor only gets them once a day.
+    return [
+      // The résumé keeps Teresa’s name when a recruiter saves it.
+      { source: "/resume.pdf", headers: [{ key: "Content-Disposition", value: 'inline; filename="Teresa-Yeh-Resume.pdf"' }] },
+      {
+        source: "/:file(.*\\.(?:webp|png|svg|wav))",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Old copy of the CTAR case study; the current one lives at /work/ctar-training.
@@ -11,7 +22,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    // Markdown copies for AI tools: add .md to a page address. Before other routes, so /work/[slug] does not catch them.
+    // Markdown copies for AI tools: add .md to a page address.
     return {
       beforeFiles: [
         { source: "/work/:slug.md", destination: "/md/:slug" },

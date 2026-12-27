@@ -2,17 +2,18 @@ import { STEP, vibrations } from "./vibrations";
 import { playSound } from "./sound";
 
 // How Pebble answers a squeeze. The timing comes from Teresa's own prototype.
-export const CALL_MS = 5050;
-export const SOOTHE_MS = 2000;
+const CALL_MS = 5050;
+const SOOTHE_MS = 2000;
 
 export type Tab = "call" | "soothe";
 export type Call = "idle" | "early" | "sent" | "waiting" | "coming";
 /** 0 off, 1 warmth, 2 cooling, 3 breathing light */
 export type Mode = 0 | 1 | 2 | 3;
 export type Tint = "glow" | "green" | "orange";
-export type Status = { tab: Tab; call: Call; mode: Mode; exam: boolean; pressed: boolean };
+/** `ready` means the hold was long enough for soothing, so the hand can let go. */
+export type Status = { tab: Tab; call: Call; mode: Mode; exam: boolean; pressed: boolean; ready: boolean };
 export type Sample = { t: number; vibration: number; light: number; tint: Tint; warm: number; cool: number; pressed: boolean };
-export type Label = { t: number; text: string; lane: "squeeze" | "vibration" };
+export type Label = { t: number; end: number; text: string; lane: "squeeze" | "vibration" };
 
 type Clip = { name: string; start: number; end: number; stop: () => void };
 type Blink = { start: number; on: [number, number][]; tint: Tint };
@@ -20,7 +21,7 @@ type Blink = { start: number; on: [number, number][]; tint: Tint };
 const names: Record<string, string> = {
   request: "Calling",
   notyet: "Not yet",
-  coming: "Companion is coming",
+  coming: "Coming",
   on: "On",
   off: "Off",
   warmth: "Warmth",
@@ -55,11 +56,13 @@ export class Pebble {
 
   private onChange = () => {};
   private onWake = () => {};
-  private state: Status = { tab: "call", call: "idle", mode: 0, exam: false, pressed: false };
+  private state: Status = { tab: "call", call: "idle", mode: 0, exam: false, pressed: false, ready: false };
   private clips: Clip[] = [];
   private blinks: Blink[] = [];
   private timers: { at: number; run: () => void }[] = [];
   private request: Clip | null = null;
+  /** A press while a call is on its way. The hand closes, and nothing else happens. */
+  private extra = false;
   private pressedAt = 0;
   private lastShort = -Infinity;
   private swellAt = -Infinity;
@@ -111,10 +114,11 @@ export class Pebble {
     this.blinks = [];
     this.timers = [];
     this.request = null;
+    this.extra = false;
     this.lastShort = this.swellAt = -Infinity;
     this.fade = { at: -Infinity, from: 0 };
     this.warm = this.cool = 0;
-    this.set({ tab, call: "idle", mode: 0, exam: false, pressed: false });
+    this.set({ tab, call: "idle", mode: 0, exam: false, pressed: false, ready: false });
     this.onWake();
   }
 
@@ -124,6 +128,8 @@ export class Pebble {
     this.pressedAt = this.now();
     this.squeezes.push({ start: this.pressedAt, end: Infinity });
     if (this.state.tab === "soothe") return this.set({ pressed: true });
+    this.extra = this.state.call === "sent";
+    if (this.extra) return this.set({ pressed: true });
     this.request = this.play("request");
     this.set({ pressed: true, call: this.state.call === "waiting" ? "waiting" : "idle" });
   }
@@ -133,7 +139,7 @@ export class Pebble {
     const t = this.now();
     const held = t - this.pressedAt;
     this.squeezes[this.squeezes.length - 1].end = t;
-    if (held >= 500) this.labels.push({ t: this.pressedAt, text: `${(held / 1000).toFixed(1)} seconds`, lane: "squeeze" });
+    if (held >= 500) this.labels.push({ t: this.pressedAt, end: t, text: `${(held / 1000).toFixed(1)} seconds`, lane: "squeeze" });
 
     if (this.state.tab === "call") {
       const request = this.request;
@@ -146,13 +152,21 @@ export class Pebble {
       return;
     }
 
-    this.set({ pressed: false });
     if (held >= SOOTHE_MS) {
       this.lastShort = -Infinity;
-      this.later(60, () => (this.state.mode ? this.turnOff() : this.turnOn()));
-    } else if (held < 500) {
+      this.set({ pressed: false });
+      // "Now let go." stays until soothing changes, so the first message does not come back for a moment.
+      this.later(60, () => {
+        if (this.state.mode) this.turnOff();
+        else this.turnOn();
+        this.set({ ready: false });
+      });
+      return;
+    }
+    this.set({ pressed: false, ready: false });
+    if (held < 500) {
       if (t - this.lastShort < 700) {
-        this.labels.push({ t: this.lastShort - 100, text: "Two squeezes", lane: "squeeze" });
+        this.labels.push({ t: this.squeezes.at(-2)?.start ?? this.lastShort - 100, end: t, text: "Two squeezes", lane: "squeeze" });
         this.lastShort = -Infinity;
         if (this.state.mode) this.later(60, () => this.nextMode());
       } else {
@@ -167,7 +181,7 @@ export class Pebble {
     if (this.request) this.end(this.request);
     this.request = null;
     this.squeezes[this.squeezes.length - 1].end = this.now();
-    this.set({ pressed: false });
+    this.set({ pressed: false, ready: false });
   }
 
   setExam(exam: boolean) {
@@ -186,7 +200,7 @@ export class Pebble {
   }
 
   held() {
-    if (!this.state.pressed) return 0;
+    if (!this.state.pressed || this.extra) return 0;
     return Math.min(1, (this.now() - this.pressedAt) / (this.state.tab === "call" ? CALL_MS : SOOTHE_MS));
   }
 
@@ -202,6 +216,8 @@ export class Pebble {
       this.callSent();
     }
 
+    if (this.state.tab === "soothe" && this.state.pressed && !this.state.ready && t - this.pressedAt >= SOOTHE_MS) this.set({ ready: true });
+
     const { mode, pressed } = this.state;
     this.warm = toward(this.warm, mode === 1 ? 1 : 0, dt / 3000);
     this.cool = toward(this.cool, mode === 2 ? 1 : 0, dt / 3000);
@@ -211,7 +227,7 @@ export class Pebble {
     this.samples.push(sample);
     const old = t - KEEP_MS;
     while (this.samples[0].t < old) this.samples.shift();
-    this.labels = this.labels.filter((l) => l.t > old);
+    this.labels = this.labels.filter((l) => l.end > old);
     this.squeezes = this.squeezes.filter((q) => q.end > old);
     this.clips = this.clips.filter((c) => c.end > old);
     this.blinks = this.blinks.filter((b) => b.start > old);
@@ -246,7 +262,7 @@ export class Pebble {
     const start = this.now();
     const clip = { name, start, end: start + lengthOf(name), stop: playSound(name) };
     this.clips.push(clip);
-    this.labels.push({ t: start, text: names[name], lane: "vibration" });
+    this.labels.push({ t: start, end: clip.end, text: names[name], lane: "vibration" });
     if (name === "notyet") this.blinks.push({ start, on: beats(name), tint: "orange" });
     if (name === "coming") this.blinks.push({ start, on: beats(name), tint: "green" });
     // Phones that can vibrate will do it for real.
