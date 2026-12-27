@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { Pebble, type Status, type Tab } from "./engine";
-import { Hand, type Tint } from "./hand";
+import { Hand } from "./hand";
 import { drawTracks, lanes } from "./tracks";
 import { isSoundOn, loadSounds, onSoundChange, setSound, unlockSound } from "./sound";
 
@@ -16,12 +16,13 @@ const egg = (() => {
   return `M${points.join("L")}Z`;
 })();
 
-const say = ({ tab, call, mode, pressed }: Status): [string, string] => {
+const say = ({ tab, call, mode, pressed, ready }: Status): [string, string] => {
   if (tab === "soothe") {
+    if (ready) return ["Now let go.", mode ? "Soothing turns off." : "Soothing turns on, and it starts with warmth."];
     if (!mode) return pressed ? ["Keep holding.", "Let go after 2\u00a0seconds."] : ["Hold the Pebble for 2\u00a0seconds.", "It turns on soothing, and it starts with warmth."];
     return [["", "Warmth is on.", "Cooling is on.", "The breathing light is on."][mode], "Squeeze twice to change it. Hold for 2\u00a0seconds to turn it off."];
   }
-  if (call === "waiting") return ["Not yet.", "The patient is in an exam, so the call waits. End the exam to let it through."];
+  if (call === "waiting") return ["Not yet.", "You are in an exam, so the call waits. Turn off the exam to let it through."];
   if (call === "coming") return ["Your companion is coming.", "Pebble gives three pulses, and each one is stronger."];
   if (call === "sent") return ["The call is sent.", "Two quick green lights say that Pebble got it."];
   if (pressed) return ["Keep holding.", "The buzzes get stronger until the call is sent."];
@@ -55,7 +56,7 @@ export function PebbleDemo() {
     const draw = (time: number) => {
       const now = pebble.tick();
       hand.step(time);
-      hand.draw(closing, now.light, (now.tint || "warm") as Tint);
+      hand.draw(closing, now.light, now.tint);
       show(warm, now.warm);
       show(cool, now.cool);
       // The fingers cover the light, so it shines out between them.
@@ -130,8 +131,7 @@ export function PebbleDemo() {
     <>
       <div className="demo-stage" id="try" ref={stage} data-pressed={status.pressed || undefined}>
         <div className="demo-hand">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/work/pebble/hand.webp" width={1280} height={960} alt="Pebble strapped to the palm of an open hand" draggable={false} />
+          <img src="/work/pebble/hand.webp" fetchPriority="high" width={1280} height={960} alt="Pebble strapped to the palm of an open hand" draggable={false} />
           <canvas ref={palm} aria-hidden="true" />
           <i className="demo-warm" />
           <i className="demo-cool" />
@@ -182,23 +182,23 @@ export function PebbleDemo() {
           <p>{text}</p>
         </div>
         <div className="demo-set">
-          {tab === "call" && (
-            <label>
-              <input type="checkbox" role="switch" checked={status.exam} onChange={(e) => { unlockSound(); pebble.setExam(e.target.checked); }} />
-              The patient is in an exam
-            </label>
-          )}
           <label>
             <input type="checkbox" role="switch" checked={sound} onChange={(e) => { setSound(e.target.checked); if (e.target.checked) unlockSound(); }} />
             Hear the vibrations
           </label>
+          {tab === "call" && (
+            <label>
+              <input type="checkbox" role="switch" checked={status.exam} onChange={(e) => { unlockSound(); pebble.setExam(e.target.checked); }} />
+              You are in an exam
+            </label>
+          )}
         </div>
       </div>
 
       <div className="demo-tracks" data-used={used || undefined}>
         <ul>
           {lanes[tab].map((l) => (
-            <li key={l.key} data-tall={l.tall}>
+            <li key={l.key} style={{ height: l.size }}>
               <b>{l.name}</b>
               <span>{l.hint}</span>
             </li>

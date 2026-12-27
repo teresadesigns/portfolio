@@ -1,9 +1,11 @@
-import { caseStudyCard, ogSize } from "@/lib/og";
+import { cardAlt, caseStudyCard, ogSize } from "@/lib/og";
 
-export const alt = "Pebble, a quiet way to ask for support. A UX research case study by Teresa Yeh.";
+const href = "/work/pebble";
+
+export const alt = cardAlt(href);
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return caseStudyCard("/work/pebble");
+  return caseStudyCard(href);
 }

@@ -1,5 +1,5 @@
 import { projects } from "@/lib/projects";
-import { siteUrl } from "@/lib/seo";
+import { EMAIL, LINKEDIN, siteUrl } from "@/lib/seo";
 
 // A plain-text summary for AI assistants and recruiting tools, built from the same data as the site.
 export function llmsIndex() {
@@ -35,14 +35,14 @@ ${work}
 
 ## More
 
-- [About](${siteUrl}/about.md): background and why she works on healthcare
+- [About](${siteUrl}/about.md): background, and why Teresa works on healthcare
 - [Résumé (PDF)](${siteUrl}/resume.pdf)
 - [Playground](${siteUrl}/playground.md): visual and interaction design projects
-- [Reading](${siteUrl}/reading): papers and articles she saves and highlights
+- [Reading](${siteUrl}/reading): papers and articles Teresa saves, with highlights
 
 ## Contact
 
-- Email: teresa.yeh1999@gmail.com
-- LinkedIn: https://www.linkedin.com/in/teresa-yeh
+- Email: ${EMAIL}
+- LinkedIn: ${LINKEDIN}
 `;
 }

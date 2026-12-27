@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { projects, type Tone } from "@/lib/projects";
+import { project, type Tone } from "@/lib/projects";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -13,9 +13,12 @@ async function options() {
   return { ...ogSize, fonts: [{ name: "Hanken", data, weight: 500 as const, style: "normal" as const }] };
 }
 
+/** What a screen reader says for a share card. */
+export const cardAlt = (href: string) => `${project(href).title}. A UX research case study by Teresa Yeh.`;
+
 // Share card for a case study: the title on the project’s own color, like the top of its page.
 export async function caseStudyCard(href: string) {
-  const p = projects.find((x) => x.href === href)!;
+  const p = project(href);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", fontFamily: "Hanken", background: tones[p.tone], color: p.tone === "blue" ? "#fff" : INK }}>

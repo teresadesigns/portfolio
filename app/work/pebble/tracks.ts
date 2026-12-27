@@ -1,22 +1,20 @@
 import type { Pebble, Sample, Tab } from "./engine";
 
-export const lanes: Record<Tab, { key: string; name: string; hint: string; tall?: boolean }[]> = {
+/** Both tabs are 162 pixels high together, so the page does not move when people change the tab. */
+export const lanes: Record<Tab, { key: string; name: string; hint: string; size: number }[]> = {
   call: [
-    { key: "squeeze", name: "Squeeze", hint: "What the hand does" },
-    { key: "vibration", name: "Vibration", hint: "What the hand feels, from my Hapticlabs files", tall: true },
-    { key: "light", name: "Light", hint: "What the patient sees" },
+    { key: "squeeze", name: "Squeeze", hint: "What the hand does", size: 42 },
+    { key: "vibration", name: "Vibration", hint: "What the hand feels, from my Hapticlabs files", size: 78 },
+    { key: "light", name: "Light", hint: "What the patient sees", size: 42 },
   ],
   soothe: [
-    { key: "squeeze", name: "Squeeze", hint: "What the hand does" },
-    { key: "vibration", name: "Vibration", hint: "What the hand feels, from my Hapticlabs files", tall: true },
-    { key: "light", name: "Light", hint: "On when the breathing light is on" },
-    { key: "warm", name: "Warmth", hint: "Rises slowly over 3 seconds" },
-    { key: "cool", name: "Cooling", hint: "Rises slowly over 3 seconds" },
+    { key: "squeeze", name: "Squeeze", hint: "What the hand does", size: 36 },
+    { key: "vibration", name: "Vibration", hint: "What the hand feels, from my Hapticlabs files", size: 54 },
+    { key: "light", name: "Light", hint: "What the patient sees", size: 36 },
+    { key: "heat", name: "Warm, cool", hint: "Orange is warmth, blue is cooling", size: 36 },
   ],
 };
 
-const LANE = 42;
-const TALL = 78;
 const tints = { glow: "#e0a800", green: "#1f9d55", orange: "#e07b24" };
 
 /** Draws the last seconds of every track. Now is on the right. */
@@ -39,11 +37,12 @@ export function drawTracks(canvas: HTMLCanvasElement, pebble: Pebble) {
   const text = css.getPropertyValue("--foreground").trim();
   const now = pebble.now();
   const edge = width - 20;
+  const limit = edge - 8;
   const perMs = Math.max(edge / 12000, 0.045);
   const x = (t: number) => edge - (now - t) * perMs;
   const from = now - edge / perMs;
   const seen = pebble.samples.filter((s) => s.t >= from - 50);
-  ctx.font = `500 15px ${css.fontFamily}`;
+  ctx.font = `500 16px ${css.fontFamily}`;
   ctx.textBaseline = "alphabetic";
 
   const area = (value: (s: Sample) => number, top: number, size: number) => {
@@ -63,7 +62,7 @@ export function drawTracks(canvas: HTMLCanvasElement, pebble: Pebble) {
 
   let top = 0;
   for (const lane of lanes[pebble.status().tab]) {
-    const size = lane.tall ? TALL : LANE;
+    const { size } = lane;
     if (lane.key === "squeeze") {
       ctx.fillStyle = pen;
       for (const q of pebble.squeezes) {
@@ -77,7 +76,8 @@ export function drawTracks(canvas: HTMLCanvasElement, pebble: Pebble) {
       const step = 3;
       for (let px = edge - (edge % step); px > 0; px -= step) {
         const snap = Math.floor((now - (edge - px) / perMs) / (step / perMs)) * (step / perMs);
-        const v = pebble.strength(snap);
+        let v = 0;
+        for (let t = snap; t < snap + step / perMs; t += 10) v = Math.max(v, pebble.strength(t));
         const bar = Math.max(v * (size - 32), v > 0 ? 2 : 0);
         if (bar) ctx.fillRect(x(snap), middle - bar / 2, 2, bar);
       }
@@ -90,17 +90,21 @@ export function drawTracks(canvas: HTMLCanvasElement, pebble: Pebble) {
         ctx.fillRect(x(seen[i - 1].t), top + size - 8 - bar, x(s.t) - x(seen[i - 1].t) + 0.6, bar);
       }
     } else {
-      ctx.fillStyle = lane.key === "warm" ? "#e07b24" : "#4a90d9";
-      area((s) => (lane.key === "warm" ? s.warm : s.cool), top + 8, size - 16);
+      ctx.fillStyle = "#e07b24";
+      area((s) => s.warm, top + 8, size - 16);
+      ctx.fillStyle = "#4a90d9";
+      area((s) => s.cool, top + 8, size - 16);
     }
 
     ctx.fillStyle = text;
     let free = -Infinity;
     for (const l of pebble.labels) {
-      if (l.lane !== lane.key || l.t < from - 4000) continue;
+      if (l.lane !== lane.key) continue;
+      // A label stays whole. It leaves when most of its own mark is gone, and it stops before the line for now.
       const wide = ctx.measureText(l.text).width;
-      const at = Math.max(Math.min(x(l.t), width - wide), free);
-      if (at + wide > width + 1) continue;
+      if (x(l.end) < wide / 2) continue;
+      const at = Math.max(0, free, Math.min(x(l.t), limit - wide));
+      if (at + wide > limit + 1) continue;
       ctx.fillText(l.text, at, top + 17);
       free = at + wide + 12;
     }

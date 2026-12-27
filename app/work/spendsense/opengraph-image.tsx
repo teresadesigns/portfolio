@@ -1,9 +1,11 @@
-import { caseStudyCard, ogSize } from "@/lib/og";
+import { cardAlt, caseStudyCard, ogSize } from "@/lib/og";
 
-export const alt = "SpendSense, a budget you can recover from. A UX research case study by Teresa Yeh.";
+const href = "/work/spendsense";
+
+export const alt = cardAlt(href);
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return caseStudyCard("/work/spendsense");
+  return caseStudyCard(href);
 }

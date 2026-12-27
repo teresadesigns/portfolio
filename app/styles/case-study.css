@@ -1,0 +1,267 @@
+/* ---------- Top: the project’s color, its picture, then the numbers and facts ---------- */
+.top-band { background: var(--tone); color: var(--on); }
+.top-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); min-height: clamp(420px, 60vh, 560px); }
+.top-say { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 48px 48px 48px 0; }
+.top-say h1 { font-size: var(--title-xl); }
+.top-say p { max-width: 34em; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.42; text-wrap: balance; }
+.top-say p + p { margin-top: 16px; }
+.top-pic { position: relative; }
+.top .pic-pair figure { width: 38cqw; }
+.top .pic-phones { gap: 2.4cqw; padding-top: 5cqw; }
+.top .pic-phones img { width: 31cqw; }
+.top .pic-phones img:nth-child(2) { width: 34cqw; }
+.top-credit { position: absolute; right: 0; bottom: 0; padding: 4px 12px; background: var(--background); color: var(--foreground); font-size: var(--text-s); }
+.about .pic-photo { object-position: 50% 6%; }
+
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--gap); padding: 32px 0; border-bottom: 1px solid var(--border); }
+.nums[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nums li { display: flex; flex-direction: column; gap: 8px; }
+.nums strong { font-size: clamp(40px, 4.4vw, 60px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.nums span { max-width: 22ch; line-height: 1.35; text-wrap: balance; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px var(--gap); padding-top: 32px; font-size: var(--text-s); }
+.facts dt { color: var(--muted); }
+.facts a { color: var(--accent); }
+.facts dd p + p { margin-top: 4px; }
+@media (min-width: 601px) and (max-width: 1079px) { .facts:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- A numbered part ----------
+   The number sits right next to the title, and everything under it starts where the title starts. */
+.case-study { --num: 56px; --name: 220px; counter-reset: part; }
+.case-study > section { display: grid; grid-template-columns: var(--num) minmax(0, 1fr); width: 100%; max-width: calc(var(--width) + 2 * var(--side)); margin: var(--part) auto 0; padding-inline: var(--side); }
+.case-study section > h2 { counter-increment: part; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.case-study section > h2::before { content: counter(part); }
+.case-study section > * { grid-column: 2; margin-top: 32px; }
+.case-study section > h2 { margin-top: 0; }
+.case-study section > .wide { grid-column: 1 / -1; }
+.case-study section > p { max-width: 42em; }
+.case-study section > p + p { margin-top: 16px; }
+.case-study section > .cs-lead { max-width: 34em; font-size: var(--title-s); font-weight: 500; letter-spacing: -0.018em; line-height: 1.28; text-wrap: balance; }
+.case-study section > .cs-lead + p { margin-top: 24px; }
+.case-study section > h3 { margin-top: 48px; }
+.case-study section > h2 + h3 { margin-top: 32px; }
+.case-study section > h3 + * { margin-top: 12px; }
+.case-study section > h3 + .wide { margin-top: 24px; }
+.case-study section > figure:has(> h3:first-child) { margin-top: 48px; }
+.case-study h3 { font-size: var(--title-xs); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+.case-study section a { color: var(--accent); }
+.note, .case-study section figcaption, .case-study small { font-size: var(--text-s); line-height: 1.45; color: var(--muted); }
+
+.glance { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
+.glance:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.glance p { margin-top: 8px; }
+
+.cs-rows { border-top: 1px solid var(--border); }
+.cs-rows > div { display: grid; grid-template-columns: var(--name) minmax(0, 42em); gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cs-rows dt { font-weight: 600; letter-spacing: -0.01em; }
+.cs-rows small { display: block; margin-top: 4px; }
+.cs-even > div { grid-template-columns: minmax(0, 340px) minmax(0, 42em); gap: 48px; }
+
+/* Two sides of the same step. The names are at the top, and on phones they are in every row. */
+.cs-two { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; }
+.cs-two > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cs-two h3 { font-size: inherit; line-height: inherit; letter-spacing: -0.01em; }
+.cs-two .cs-two-head { padding: 0 0 8px; color: var(--muted); font-size: var(--text-s); }
+.cs-two-head p:first-child { grid-column: 2; }
+.cs-two span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Short steps that happen one after another */
+.cs-line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+.cs-line strong { display: block; }
+
+.cs-steps { border-top: 1px solid var(--border); }
+.cs-steps li { display: grid; grid-template-columns: 32px minmax(0, 42em); padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cs-steps li > span, .cs-steps strong { font-weight: 600; }
+.cs-steps strong { display: block; }
+
+.cs-figure { max-width: 860px; }
+.cs-figure.small { max-width: 640px; }
+.cs-figure img { width: 100%; filter: var(--dim, none); }
+.cs-figure figcaption { margin-top: 12px; }
+.cs-figure .glance + figcaption { margin-top: 24px; }
+
+.quote p:first-child { max-width: 34em; font-size: var(--title-s); font-weight: 500; letter-spacing: -0.018em; line-height: 1.28; }
+.quote p + p { margin-top: 8px; font-size: var(--text-s); color: var(--muted); }
+
+/* The one loud moment on a page */
+.loud { padding: clamp(32px, 5vw, 64px) var(--num); background: var(--tone); color: var(--on); }
+.loud p:first-child, .loud label, .loud input { font-size: clamp(30px, 4.4vw, 60px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.06; }
+.loud p:first-child { max-width: 21em; text-wrap: balance; }
+.loud p + p, .loud input + p { margin-top: 24px; }
+.loud input + p { min-height: 36px; }
+.loud input + p strong { font-size: var(--title-s); font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
+.loud label { display: block; }
+.loud input { width: 100%; margin-top: 8px; padding-bottom: 8px; border-bottom: 3px solid var(--on); color: var(--pen); outline: none; }
+.loud input::placeholder { color: rgb(28 29 32 / 0.62); opacity: 1; }
+.loud input:focus-visible { border-color: var(--pen); }
+
+/* ---------- One finding: the number on the left, what happened on the right ---------- */
+.finds { border-bottom: 1px solid var(--border); }
+.find { display: grid; grid-template-columns: var(--name) minmax(0, 42em); gap: 24px; padding: 32px 0; border-top: 1px solid var(--border); }
+.find:has(.find-n > h3) { grid-template-columns: minmax(0, 340px) minmax(0, 42em); gap: 24px 48px; }
+.find-big { font-size: var(--title-l); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+/* The words come first for a screen reader, and the number stands on the left for the eye. */
+.find-n { order: -1; }
+.find-n p + p, .find-n svg + p { margin-top: 8px; font-size: var(--text-s); line-height: 1.4; }
+.find-n .find-tag { color: var(--muted); }
+.find h3 { font-size: var(--title-s); font-weight: 500; letter-spacing: -0.02em; line-height: 1.18; }
+.find-n > h3 { text-wrap: pretty; }
+.find-t > * + * { margin-top: 16px; }
+.find blockquote p:first-child { font-size: var(--title-xs); line-height: 1.35; text-wrap: balance; }
+.find-who { margin-top: 4px; font-size: var(--text-s); color: var(--muted); }
+
+/* ---------- Drawings of the numbers, in blue pen and the project’s color ---------- */
+.people { height: auto; margin-top: 16px; overflow: visible; }
+.glance .people { margin: 0 0 12px; }
+.people :is(circle, path) { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; }
+.people .in :is(circle, path) { fill: var(--fill); }
+
+.bars { max-width: 860px; }
+.bars ul { margin-top: 12px; }
+.bars li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; line-height: 1.3; }
+.bars.short li { grid-template-columns: var(--name) minmax(0, 1fr); gap: 24px; }
+/* The number sits at the end of its bar. The space on the right is there for the longest one. */
+.bars-track { display: flex; align-items: center; gap: 12px; height: 24px; padding-right: 56px; border-left: 2px solid var(--foreground); }
+.bars-track i { flex: none; height: 100%; border: 1.8px solid var(--accent); border-left: none; background: var(--fill); }
+.bars .off i { background: none; }
+.bars-value { font-variant-numeric: tabular-nums; }
+.bars figcaption { margin-top: 12px; }
+
+.model svg { width: 100%; height: auto; overflow: visible; }
+.model-wide { max-width: 832px; }
+.model-tall { display: none; max-width: 342px; }
+.model text { fill: var(--foreground); font-size: 16px; }
+.model path { fill: none; stroke: color-mix(in srgb, var(--foreground) 50%, var(--background)); stroke-width: 2; }
+.model .on { stroke: var(--accent); stroke-width: 7; }
+.model .hot { fill: var(--accent); font-weight: 600; }
+.model figcaption { margin-top: 24px; }
+
+/* What people did against what they said */
+.cross, .points { max-width: 860px; }
+.cross-head { display: flex; justify-content: space-between; gap: 24px; line-height: 1.35; }
+.cross-head p + p { text-align: right; }
+.cross-head strong { display: block; font-size: var(--title-s); font-weight: 500; letter-spacing: -0.02em; }
+.cross-plot { position: relative; height: clamp(200px, 24vw, 280px); margin: 48px 160px; }
+.cross-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cross-plot path { fill: none; stroke-width: 12; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.cross-plot .s { stroke: var(--accent); }
+.cross-plot .k { stroke: var(--tone); }
+.cross-plot .edge { stroke: var(--accent); stroke-width: 15.6; }
+.cross-plot p { position: absolute; display: flex; flex-direction: column; line-height: 1.15; white-space: nowrap; transform: translateY(-50%); }
+.cross-l { right: calc(100% + 24px); text-align: right; }
+.cross-r { left: calc(100% + 24px); }
+.cross-plot b { font-size: var(--title-l); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.cross figcaption { max-width: 48em; }
+
+.points ul { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.points li { display: flex; flex-direction: column; line-height: 1.3; }
+.points b { font-weight: 500; }
+.points-place { font-weight: 600; }
+.points-col { display: flex; flex-direction: column-reverse; gap: 3px; margin: 8px 0; }
+.points-col i { height: 18px; border: 1.8px solid var(--accent); background: linear-gradient(to top, var(--block) calc(var(--f) * 100%), transparent 0); }
+.points .k { --block: var(--tone); }
+.points .s { --block: var(--accent); }
+.points figcaption { margin-top: 12px; }
+
+/* Before and after, side by side */
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); padding: 48px var(--num); background: var(--tone); color: var(--on); }
+.pairs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pairs-two p { font-weight: 600; }
+.pairs img { width: 100%; aspect-ratio: 600 / 1300; object-fit: cover; margin-top: 8px; }
+.case-study section .pairs figcaption { margin-top: 12px; color: inherit; }
+
+/* Phone screens on the project’s color, each with its name under it */
+.screens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 48px var(--num); background: var(--tone); color: var(--on); }
+.screens img { width: 100%; aspect-ratio: 720 / 1500; object-fit: contain; object-position: top; }
+.screens h3 { margin-top: 16px; }
+.screens p { margin-top: 4px; font-size: var(--text-s); line-height: 1.45; }
+.case-study section > .screens + .note { margin-top: 12px; }
+
+/* ---------- The next project waits at the end in its own color ---------- */
+.end { margin-top: var(--part); }
+.end > a { display: block; border: 0; }
+.end > a:hover { color: inherit; }
+.end-band { overflow: hidden; background: var(--tone); color: var(--on); }
+.end-in { transition: transform 160ms var(--ease-out); }
+.end > a:active .end-in { transform: scale(0.985); }
+.end-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); min-height: clamp(300px, 40vh, 380px); }
+.end-say { display: flex; flex-direction: column; justify-content: space-between; padding: 32px 48px 32px 0; }
+.end-say p + p { font-size: var(--title-l); font-weight: 500; letter-spacing: -0.032em; line-height: 1.04; text-wrap: balance; transition: color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { .end > a:hover .end-say p + p { color: color-mix(in srgb, var(--on) 72%, var(--tone)); } }
+.end-pic { position: relative; }
+.end-all { margin-top: 24px; }
+.end-all a { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .top-in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .top-say { gap: 16px; padding: 32px 0 24px; }
+  .top-say h1 { font-size: clamp(36px, 6vw, 48px); }
+  .top-pic { aspect-ratio: 4 / 3; margin-inline: calc(-1 * var(--side)); }
+  .top .pic-phones img { width: 28cqw; }
+  .top .pic-phones img:nth-child(2) { width: 31cqw; }
+  .nums { grid-template-columns: 1fr 1fr; }
+
+  .case-study { --num: 32px; }
+  /* Bands and colored panels go to the edges of the screen, and the text in them stays where it was. */
+  .case-study section > h2, .loud, .pairs, .screens { margin-inline: calc(-1 * var(--side)); }
+  .case-study section > h2 { padding-inline: var(--side); }
+  .loud, .pairs, .screens { padding-inline: calc(var(--side) + var(--num)) var(--side); }
+  .screens { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .find:has(.find-n > h3) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .cs-even > div { gap: 24px; }
+  .cs-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cs-two h3 { grid-column: 1 / -1; }
+  .cs-two-head p:first-child { grid-column: 1; }
+  .cs-line { grid-template-columns: 1fr 1fr; }
+  .end-in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .end-say { gap: 24px; padding: 24px 0; }
+  .end-pic { aspect-ratio: 16 / 10; margin-inline: calc(-1 * var(--side)); }
+}
+@media (min-width: 861px) { .top .pic-notes { inset: 48px 0 48px auto; width: auto; height: calc(100% - 96px); } }
+@media (min-width: 601px) and (max-width: 860px) {
+  .top-pic:has(.pic-photo) { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 720px) {
+  .model .model-wide { display: none; }
+  .model .model-tall { display: block; }
+}
+@media (max-width: 600px) {
+  /* Three numbers don’t fit two by two, so each one stands next to its words. */
+  .nums[data-count="3"] { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .nums[data-count="3"] li { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 0; }
+  .nums[data-count="3"] span { max-width: none; }
+  .facts a, .end-all a { position: relative; }
+  .facts a::after, .end-all a::after { content: ""; position: absolute; inset: -8px; }
+  .facts dd p + p { margin-top: 16px; }
+
+  /* One column. The number stays next to the title, and the text uses the full width. */
+  .case-study > section { grid-template-columns: minmax(0, 1fr); }
+  .case-study section > *, .case-study section > .wide { grid-column: 1; }
+  .case-study section > h2 { grid-template-columns: var(--num) minmax(0, 1fr); }
+  .loud, .pairs, .screens { padding-inline: var(--side); }
+  .pairs { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .screens { gap: 24px 16px; }
+  .glance, .glance:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .cs-rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .cs-two { grid-template-columns: minmax(0, 1fr); }
+  .cs-two h3, .cs-two p { grid-column: 1; }
+  .cs-two .cs-two-head { display: none; }
+  .cs-two span { position: static; display: block; width: auto; height: auto; margin-top: 8px; clip-path: none; color: var(--muted); font-size: var(--text-s); }
+
+  /* A finding starts with its title, then the number, then the rest. */
+  .find, .find:has(.find-n > h3) { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .find-n, .find-t { display: contents; }
+  .find-n > * { order: -1; }
+  .find-t > * { margin-top: 16px; }
+  .find-t > h3 { order: -2; margin: 0 0 16px; }
+
+  .bars li, .bars.short li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .points ul { gap: 4px; }
+  .points li { font-size: var(--text-s); }
+  .cross-head { gap: 16px; }
+  .cross-head p { font-size: var(--text-s); }
+  .cross-head strong { font-size: var(--title-xs); white-space: nowrap; }
+  .cross-plot { margin: 32px 84px; }
+  .cross-l { right: calc(100% + 16px); }
+  .cross-r { left: calc(100% + 16px); }
+}
+@media (prefers-reduced-motion: reduce) { .end > a:active .end-in { transform: none; } }

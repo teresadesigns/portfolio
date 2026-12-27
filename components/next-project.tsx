@@ -7,11 +7,11 @@ import { projects } from "@/lib/projects";
 export function NextProject({ current }: { current: string }) {
   const next = projects[(projects.findIndex((p) => p.href === current) + 1) % projects.length];
   return (
-    <nav className="end-nav" aria-label="More case studies">
-      <Link href={next.href} className="end-next" data-tone={next.tone}>
+    <nav className="end" aria-label="More case studies">
+      <Link href={next.href} data-tone={next.tone} aria-label={`Next project, ${next.title}`}>
         <Panel href={next.href}>
           <div className="end-band">
-            <div className="end-in">
+            <div className="end-in wrap">
               <div className="end-say">
                 <p>Next project</p>
                 <p>{next.title}</p>
@@ -21,7 +21,7 @@ export function NextProject({ current }: { current: string }) {
           </div>
         </Panel>
       </Link>
-      <p className="end-all"><Link href="/work">All work</Link></p>
+      <p className="end-all wrap"><Link href="/work">All work</Link></p>
     </nav>
   );
 }

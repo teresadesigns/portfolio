@@ -1,10 +1,11 @@
+import type { Tint } from "./engine";
+
 // The hand that closes around the Pebble. Fourteen pictures made in Blender, from almost open to closed.
 // The open hand is the photo itself, so nothing is drawn when the hand is open.
 
-export const FRAMES = 14;
-export type Tint = "warm" | "green" | "orange";
+const FRAMES = 14;
 
-const TINTS: Record<Tint, [number, number, number]> = { warm: [255, 214, 120], green: [60, 224, 116], orange: [255, 146, 36] };
+const TINTS: Record<Tint, [number, number, number]> = { glow: [255, 214, 120], green: [60, 224, 116], orange: [255, 146, 36] };
 const STIFF = 21; // how fast the hand follows, about a quarter of a second
 
 export class Hand {
@@ -24,7 +25,7 @@ export class Hand {
     try {
       const size = { resizeWidth: Math.min(1280, Math.max(640, Math.round(width))), resizeQuality: "high" as const };
       const get = async (name: string | number, options?: ImageBitmapOptions) => {
-        const r = await fetch(`/work/pebble/closing/${name}.webp`);
+        const r = await fetch(`/work/pebble/closing/${name}.webp`, { priority: "low" });
         if (!r.ok) throw new Error(`${name} did not load`);
         return createImageBitmap(await r.blob(), options);
       };

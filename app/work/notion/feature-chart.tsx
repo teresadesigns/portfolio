@@ -17,5 +17,5 @@ const features = [
 ];
 
 export function FeatureChart() {
-  return <Bars title="Features people have used" max={16} bars={features}>How many of the 16 people have used each feature.</Bars>;
+  return <Bars title="Features people have used, out of 16 people" max={16} bars={features} short />;
 }

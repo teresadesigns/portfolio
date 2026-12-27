@@ -1,9 +1,11 @@
-import { caseStudyCard, ogSize } from "@/lib/og";
+import { cardAlt, caseStudyCard, ogSize } from "@/lib/og";
 
-export const alt = "Why people stop exploring Notion. A UX research case study by Teresa Yeh.";
+const href = "/work/notion";
+
+export const alt = cardAlt(href);
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return caseStudyCard("/work/notion");
+  return caseStudyCard(href);
 }

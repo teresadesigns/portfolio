@@ -91,6 +91,8 @@ function render(node: ReactNode): string {
 }
 
 function link(href: string, text: string) {
+  // A link inside the page goes nowhere in a text copy.
+  if (href.startsWith("#")) return text;
   return `[${text.replace(/\s+/g, " ").trim()}](${absolute(href)})`;
 }
 

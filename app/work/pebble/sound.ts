@@ -7,20 +7,22 @@ const ready = new Map<string, AudioBuffer>();
 const playing = new Set<() => void>();
 const listeners = new Set<() => void>();
 
-const names = ["request", "notyet", "coming", "on", "off", "warmth", "cooling", "breathing", "breath"];
+const early = ["request", "notyet", "coming", "on", "off", "warmth", "cooling", "breathing"];
+// Only a graph further down plays this one, so it waits for the first tap.
+const later = ["breath"];
 
 /** Downloads the files early, so the first squeeze is not late. */
-export function loadSounds() {
+export function loadSounds(names = early) {
   for (const name of names) {
     if (files.has(name)) continue;
-    const file = fetch(`/work/pebble/sounds/${name}.wav`).then((r) => r.arrayBuffer());
+    const file = fetch(`/work/pebble/sounds/${name}.wav`, { priority: "low" }).then((r) => r.arrayBuffer());
     file.catch(() => files.delete(name));
     files.set(name, file);
   }
 }
 
 export function unlockSound() {
-  loadSounds();
+  loadSounds([...early, ...later]);
   if (!context) {
     try {
       context = new AudioContext();
