@@ -1,4 +1,5 @@
-import type { CSSProperties } from "react";
+import { Gallery } from "@/components/gallery";
+import { pieces } from "@/lib/playground";
 import Link from "next/link";
 import { Panel } from "@/components/panel";
 import { Picture } from "@/components/pictures";
@@ -16,12 +17,6 @@ const walls = [
   { href: "/work/ctar-training", says: "“I’ll only use it when I really need it.”", name: "Swallowing training", more: ", 30\u00a0adults aged 50 and over" },
   { href: "/work/deskes", says: "“There’s no way I can post here.”", name: "Mental wellness platform", more: ", Kenya" },
   { href: "/work/spendsense", says: "They feel guilty after they overspend.", name: "SpendSense", more: ", a\u00a0budgeting app" },
-];
-
-const playground = [
-  { src: "/playground/motive.webp", size: [1187, 845], alt: "motive, an exercise trainer for older adults to use at home" },
-  { src: "/playground/ruilong-illustrations.webp", size: [1320, 1493], alt: "Illustrations for a Ruilong tourist map" },
-  { src: "/playground/chinatown-hacks-poster.webp", size: [920, 1200], alt: "Chinatown Hacks 2025 poster" },
 ];
 
 function Tile({ project: p, quote }: { project: Project; quote?: { text: string; who: string } }) {
@@ -86,15 +81,9 @@ export default async function Home() {
       </section>
 
       <section className="home-part" id="playground" data-toc="Playground">
-        <Link href="/playground" className="home-more">
-          <h2>Playground</h2>
-          <div className="strip">
-            {playground.map(({ src, size: [w, h], alt }) => (
-              <img key={src} src={src} width={w} height={h} alt={alt} loading="lazy" style={{ "--ratio": w / h } as CSSProperties} />
-            ))}
-          </div>
-          <p><span className="go">Products for older adults, illustration, packaging and posters</span> from school, an internship and hackathons.</p>
-        </Link>
+        <h2><Link href="/playground">Playground</Link></h2>
+        <Gallery pieces={pieces} preview />
+        <Link className="go" href="/playground">Explore all design work <span aria-hidden="true">→</span></Link>
       </section>
 
       <section className="home-part" id="reading" data-toc="Reading">

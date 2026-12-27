@@ -81,6 +81,7 @@ The outline on the left uses the `short` name of each part. Aim for two or three
 - A hover changes a color in 150ms. Pictures never move on hover. The walls on the homepage are the one exception, they come down when the mouse is on them.
 - A press gives a little (`scale(0.985)` for pictures, `0.97` for buttons) in 160ms.
 - The walls and the transition from a tile into its page take 300ms. Keep other interface transitions shorter.
+- The Playground ticker moves at 40px per second on its page and 60px per second in the homepage preview. It pauses on hover and keyboard focus, and starts stationary for visitors who prefer reduced motion. Keep the static grid available.
 - Hovers are only for a real mouse, and reduced motion turns the movement off.
 
 ## Words

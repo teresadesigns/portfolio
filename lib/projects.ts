@@ -26,7 +26,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     href: "/work/ctar-training",
-    title: "The Adoption Gap: Why Older Adults Don’t Keep Training",
+    title: "The Adoption Gap: Why Enjoying a Training Game May Not Be Enough",
     tone: "blue",
     meta: "Lead researcher, master’s thesis · Sep 2022 – Jun 2024",
     description:

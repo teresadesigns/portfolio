@@ -64,8 +64,7 @@ main:has(> .case-study .end) + .foot { margin-top: 48px; }
 .pic-phones { display: flex; justify-content: center; align-items: flex-start; gap: 3.4cqw; padding-top: 11cqw; }
 .pic-phones img { width: 27cqw; margin-top: 13cqw; }
 .pic-phones img:nth-child(2) { width: 31cqw; margin-top: 0; }
-/* The drawing stands on the bottom edge. */
-.pic-sketch { position: absolute; bottom: 0; left: -3%; width: 106%; max-width: none; mix-blend-mode: multiply; }
+.pic-pebble { object-position: center; }
 .pic-notes { position: absolute; inset: 5cqw; width: 90cqw; height: calc(100% - 10cqw); background: #fff; object-fit: contain; }
 
 /* A project’s color opens into its page, so people see it is the same thing. */

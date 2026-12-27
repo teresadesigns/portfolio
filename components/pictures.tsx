@@ -35,7 +35,7 @@ const pictures: Record<string, (load: Load, sizes: string) => ReactNode> = {
     </div>
   ),
   "/work/pebble": (load) => (
-    <img {...load} className="pic-sketch" src="/work/pebble/storyboard.webp" width={1150} height={530} alt="Teresa’s storyboard in blue pen and yellow marker. A nurse gives Pebble to a patient and their companion, the patient squeezes it, and they face the visit together." />
+    <img {...load} className="pic-photo pic-pebble" src="/work/pebble/hand.webp" width={1280} height={960} alt="A rendering of Pebble resting in an open hand, held by a strap" />
   ),
   "/work/notion": (load) => (
     <img {...load} className="pic-notes" src="/work/notion/themes.webp" width={1480} height={1159} alt="Yellow and pink sticky notes from the interviews, grouped into themes by hand" />

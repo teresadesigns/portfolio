@@ -61,9 +61,8 @@
 .tile-big .tile-what { margin-top: 0; }
 
 /* ---------- Playground, reading and hello ---------- */
-/* The same height and nothing cropped. Each picture takes width by its own shape. */
-.strip { display: flex; gap: var(--gap); }
-.strip img { flex: var(--ratio) 1 0; min-width: 0; aspect-ratio: var(--ratio); }
+#playground h2 a, #playground > .go { border: none; }
+#playground > .go { display: inline-block; margin-top: 24px; }
 .home-more { display: block; border: none; }
 .home-more:hover { color: inherit; }
 .home-more > p { margin-top: 24px; }
@@ -99,7 +98,6 @@
   .tile-big blockquote { gap: 24px; padding: 24px; }
   .tile-big h3 { padding: 0; }
   .tile-big .tile-words > div { margin-top: 8px; padding: 0; }
-  .strip { gap: 8px; }
   .home-marks { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {

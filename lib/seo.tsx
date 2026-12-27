@@ -55,7 +55,7 @@ export function SiteJsonLd() {
         "@graph": [
           {
             ...personRef,
-            image: `${siteUrl}/about/teresa.webp`,
+            image: `${siteUrl}/about/teresa.webp?v=portrait`,
             jobTitle: "UX Researcher",
             description: siteDescription,
             affiliation: { "@type": "CollegeOrUniversity", name: "University of Washington" },

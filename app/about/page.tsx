@@ -36,7 +36,7 @@ export default function AboutPage() {
             </div>
             <div className="top-pic">
               <div className="pic">
-                <img className="pic-photo" src="/about/teresa.webp" width={960} height={960} fetchPriority="high" alt="Teresa Yeh smiling, with palm trees and water in the background" />
+                <img className="pic-photo" src="/about/teresa.webp?v=portrait" width={1254} height={1254} fetchPriority="high" alt="Teresa Yeh smiling, with palm trees and water in the background" />
               </div>
             </div>
           </div>

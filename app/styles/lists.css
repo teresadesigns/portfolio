@@ -29,8 +29,31 @@
 :is(.reads, .home-marks) blockquote { overflow-wrap: anywhere; padding-right: 0.25em; }
 :is(.reads, .home-marks) mark { margin-left: -0.2em; padding: 0.12em 0.2em; background: color-mix(in srgb, var(--mark) var(--mark-tint), var(--background)); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
-/* ---------- Playground: two to a row, nothing cropped ---------- */
-.plays { display: flex; flex-wrap: wrap; gap: 64px var(--gap); margin-top: 48px; }
+/* Playground. Both runs share the same trailing gap so the loop is seamless. */
+.gallery { margin-top: 32px; }
+.gallery-controls { display: flex; justify-content: flex-end; align-items: center; gap: 24px; margin-bottom: 12px; }
+.gallery-controls button { min-height: 44px; font-size: var(--text-s); font-weight: 500; }
+.ticker-toggle span { display: inline-block; width: 1em; font-size: 14px; font-weight: 600; }
+.ticker { display: flex; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+.ticker-run { display: flex; flex: none; gap: var(--gap); padding-right: var(--gap); }
+.ticker-run button { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; font-weight: 500; transition: color 150ms ease; }
+.ticker-run button:focus-visible { outline-offset: -2px; }
+.ticker-run img { width: auto; max-width: none; height: clamp(170px, 33vw, 400px); }
+.ticker-run button span { width: 0; min-width: 100%; line-height: 1.25; padding-bottom: 4px; text-wrap: pretty; }
+.preview { margin-top: 0; }
+.preview .ticker-run img { height: clamp(144px, 38vw, 280px); }
+@media (hover: hover) and (pointer: fine) {
+  .gallery button:hover { color: var(--accent); }
+}
+@media (max-width: 600px) {
+  .ticker { --gap: 16px; font-size: var(--text-s); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-toggle, .ticker-run[aria-hidden] { display: none; }
+}
+
+/* An optional static view with captions. */
+.plays { display: flex; flex-wrap: wrap; gap: 64px var(--gap); }
 .play { position: relative; flex: var(--ratio) 1 calc(var(--ratio) * 330px); }
 .play img { width: 100%; transition: transform 160ms var(--ease-out); }
 .play:active img { transform: scale(0.985); }
@@ -67,7 +90,7 @@ html:has(.sheet[open]) { overflow: hidden; }
   .rows-pic { grid-row: 1 / span 3; }
 }
 @media (max-width: 860px) {
-  .rows, .reads, .plays { margin-top: 32px; }
+  .rows, .reads { margin-top: 32px; }
   .reads li { grid-template-columns: 56px minmax(0, 1fr); gap: 8px 12px; padding: 16px 0; }
   .reads blockquote { grid-column: 2; }
   .plays { gap: 48px; }
