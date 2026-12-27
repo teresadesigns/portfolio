@@ -16,14 +16,15 @@ const pieces: GalleryPiece[] = [
     alt: "A small tan pebble strapped into an open palm, with haptic, light, warmth and cooling levels shown below",
     title: "Pebble",
     caption:
-      "A small object a patient squeezes at a clinic visit to quietly ask for comfort, through warmth, light or a soft pulse, without speaking up to staff. HCDE 536 Interaction Design.",
+      "A small object for patients at a clinic. They can squeeze it to feel calmer, or to call the person who came with them. HCDE 536 Interaction Design.",
     details: [
-      "Pebble was my final project for HCDE 536 Interaction Design. It is a system for patients at a hospital clinic visit to quietly ask for comfort, and for the person who came with them, by squeezing a small object in their hand.",
-      "I started with a site visit to the UW Medical Center main lobby. Many patients came with family, and clinic moments felt exposed, so I moved the concept from waiting to support: calm first, then the person you came with.",
-      "A squeeze turns on warmth, cooling, a breathing light or a soft pulse, with no screen and no sound. A longer hold calls the companion, and the nurse’s screen shows the request. I built the prototype and ran a blind test with one participant, who learned every gesture from the instruction card alone and liked the soothing modes layered together.",
-      "In critique, the soothing part worked, but the calling part needs fixes. Soothing and calling were too easy to mix up, and reviewers felt that a nurse seeing every call could hurt their trust in Pebble, so my next step is a physical switch between the two modes and letting patients pre-approve their companion.",
+      "Pebble was my final project for HCDE 536 Interaction Design. It is for patients at a hospital clinic. They can squeeze a small object in their hand to ask for comfort, or to call the person who came with them.",
+      "First I visited the main lobby of UW Medical Center. Many patients came with their family, and the clinic did not feel very private. At first my idea was about waiting. After the visit, I changed it to help patients feel calm and reach the person they came with.",
+      "When people squeeze it, it gives warmth, cooling, a breathing light or a soft pulse. There is no screen and no sound. If they hold it longer, it calls their companion. I designed the vibration patterns in Hapticlabs, built the prototype and did a blind test with one person. They learned all the gestures from the instruction card, and they liked using the soothing modes together.",
+      "In the critique, people liked the soothing part, but the calling part had problems. It was easy to mix them up. People also felt that patients may not trust Pebble if a nurse can see every call. So now patients approve their companion at check-in, and the call goes straight to them. Next, I want to add a physical switch between the two modes.",
     ],
     link: { href: "https://claude.ai/artifact/KqA52z87WeXvnzywh7uk5E", label: "Try the interactive prototype" },
+    caseStudy: "/work/pebble",
   },
   {
     src: "/playground/ruilong-illustrations.jpg",

@@ -15,7 +15,7 @@ export default function WorkPage() {
       <section style={{ padding: 0 }}>
         <h1 className="page-title">Work</h1>
         <p style={{ fontSize: "15px", color: "var(--foreground-muted)", maxWidth: "600px" }}>
-          Case studies in UX research for healthcare, behavior change, and long-term adoption.
+          Case studies in UX research and interaction design for healthcare, behavior change, and long-term adoption.
         </p>
       </section>
       {projects.map((p, i) => (

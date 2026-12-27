@@ -1,4 +1,4 @@
-// Case studies shown on the homepage and the Work page. Keep the two in sync by editing here.
+// Case studies shown on the Work page. The homepage shows the same list without the workOnly ones.
 export type Project = {
   href: string;
   title: string;
@@ -12,6 +12,8 @@ export type Project = {
   imagePosition?: string;
   /** Headline result, taken from the case study TL;DR. */
   result?: string;
+  /** Shown on the Work page but not on the homepage. */
+  workOnly?: boolean;
 };
 
 export const projects: Project[] = [
@@ -51,5 +53,18 @@ export const projects: Project[] = [
     tags: ["Survey & interviews", "Synthesis", "Usability testing", "Rebalance flow design"],
     image: "/work/spendsense/hero.jpg",
     alt: "SpendSense app screens: goal setting, visual tracking, budget rebalance, and personalized support",
+  },
+  {
+    href: "/work/pebble",
+    title: "Pebble, a quiet way to ask for support",
+    short: "Pebble",
+    meta: "Interaction designer · Class project, UW HCDE, 2026",
+    description:
+      "A small object for patients at a clinic. They can squeeze it to feel calmer, or to call the person who came with them.",
+    tags: ["Interaction design", "Sketching", "Haptic prototype", "Blind test", "Healthcare"],
+    image: "/work/pebble/cover.jpg",
+    alt: "A small tan pebble strapped into an open palm, with haptic, light, warmth and cooling levels shown below",
+    result: "I tested it with one person, and they learned all the gestures from the instruction card. The critique showed me that calling and soothing were easy to mix up.",
+    workOnly: true,
   },
 ];

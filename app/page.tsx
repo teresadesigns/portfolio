@@ -47,7 +47,7 @@ export default function Home() {
         </section>
 
         {/* Selected work */}
-        {projects.map((p, i) => (
+        {projects.filter((p) => !p.workOnly).map((p, i) => (
           <ProjectSection key={p.href} project={p} num={String(i + 1).padStart(2, "0")} />
         ))}
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 export type GalleryPiece = {
@@ -9,6 +10,8 @@ export type GalleryPiece = {
   caption: string;
   details?: string[];
   link?: { href: string; label: string };
+  /** Path of the full case study, if there is one. */
+  caseStudy?: string;
 };
 
 export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
@@ -84,6 +87,14 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
             <figcaption style={{ marginTop: "14px" }}>
               <p style={{ fontSize: "18px", fontWeight: 400, letterSpacing: "-0.01em", color: "var(--foreground)" }}>{p.title}</p>
               <p style={{ marginTop: "4px", fontSize: "14px", color: "var(--foreground-muted)", lineHeight: 1.6 }}>{p.caption}</p>
+              {p.caseStudy && (
+                <Link
+                  href={p.caseStudy}
+                  style={{ display: "inline-block", marginTop: "8px", marginRight: "16px", fontSize: "14px", color: "var(--accent)", borderBottom: "1px solid var(--accent)" }}
+                >
+                  Read case study →
+                </Link>
+              )}
               {p.link && (
                 <a
                   href={p.link.href}
@@ -143,6 +154,14 @@ export function Gallery({ pieces }: { pieces: GalleryPiece[] }) {
                 {d}
               </p>
             ))}
+            {piece.caseStudy && (
+              <Link
+                href={piece.caseStudy}
+                style={{ display: "inline-block", marginTop: "1rem", marginRight: "1.25rem", color: "#8FA4FF", borderBottom: "1px solid #8FA4FF" }}
+              >
+                Read case study →
+              </Link>
+            )}
             {piece.link && (
               <a
                 href={piece.link.href}
