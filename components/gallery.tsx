@@ -7,6 +7,9 @@ type Artwork = {
   /** Width and height of the picture, so the page does not move while it loads. */
   size: [number, number];
   alt: string;
+  /** Visible rectangle in source pixels. The original render stays intact. */
+  crop?: [left: number, top: number, width: number, height: number];
+  filter?: string;
 };
 
 export type GalleryPiece = Artwork & {
@@ -16,6 +19,21 @@ export type GalleryPiece = Artwork & {
   details?: string[];
   link?: { href: string; label: string };
 };
+
+function ratioOf({ size, crop }: Artwork) {
+  return crop ? crop[2] / crop[3] : size[0] / size[1];
+}
+
+function GalleryImage({ art, decorative }: { art: Artwork; decorative?: boolean }) {
+  const [width, height] = art.size;
+  const [x, y, w, h] = art.crop ?? [0, 0, width, height];
+  return (
+    <span className="art-frame" style={{ "--ratio": ratioOf(art) } as CSSProperties}>
+      <img src={art.src} width={width} height={height} alt={decorative ? "" : art.alt} loading="lazy"
+        style={{ width: `${100 * width / w}%`, left: `${-100 * x / w}%`, top: `${-100 * y / h}%`, filter: art.filter }} />
+    </span>
+  );
+}
 
 export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; preview?: boolean }) {
   const [grid, setGrid] = useState(false);
@@ -108,8 +126,8 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
             {pieces.map((item, i) => {
               const p = item.thumbnail ?? item;
               return (
-                <figure key={p.src} className="play" style={{ "--ratio": p.size[0] / p.size[1] } as CSSProperties}>
-                  <img src={p.src} width={p.size[0]} height={p.size[1]} alt={p.alt} loading="lazy" />
+                <figure key={p.src} className="play" style={{ "--ratio": ratioOf(p) } as CSSProperties}>
+                  <GalleryImage art={p} />
                   <figcaption>
                     <h2><button type="button" aria-haspopup="dialog" onClick={() => open(i)}>{item.title}</button></h2>
                     <p>{item.caption}</p>
@@ -129,7 +147,7 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
                   return (
                     <button key={p.src} type="button" tabIndex={copy ? -1 : 0} aria-haspopup="dialog"
                       onMouseDown={(e) => e.preventDefault()} onClick={() => open(i)}>
-                      <img src={p.src} width={p.size[0]} height={p.size[1]} alt="" loading="lazy" />
+                      <GalleryImage art={p} decorative />
                       <span>{item.title}</span>
                     </button>
                   );
@@ -160,7 +178,7 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
             </div>
           </div>
           <div className="sheet-in">
-            <img key={piece.src} src={piece.src} width={piece.size[0]} height={piece.size[1]} alt={piece.alt} loading="lazy" />
+            <GalleryImage key={piece.src} art={piece} />
             <div>
               <h2>{piece.title}</h2>
               <p>{piece.caption}</p>

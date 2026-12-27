@@ -29,6 +29,10 @@
 :is(.reads, .home-marks) blockquote { overflow-wrap: anywhere; padding-right: 0.25em; }
 :is(.reads, .home-marks) mark { margin-left: -0.2em; padding: 0.12em 0.2em; background: color-mix(in srgb, var(--mark) var(--mark-tint), var(--background)); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
+/* The ticker, grid and viewer share each artwork’s framing. */
+.art-frame { display: block; position: relative; overflow: hidden; aspect-ratio: var(--ratio); }
+.art-frame img { position: absolute; max-width: none; height: auto; }
+
 /* Playground. Both runs share the same trailing gap so the loop is seamless. */
 .gallery { margin-top: 32px; }
 .gallery-controls { display: flex; justify-content: flex-end; align-items: center; gap: 24px; margin-bottom: 12px; }
@@ -38,10 +42,10 @@
 .ticker-run { display: flex; flex: none; gap: var(--gap); padding-right: var(--gap); }
 .ticker-run button { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; font-weight: 500; transition: color 150ms ease; }
 .ticker-run button:focus-visible { outline-offset: -2px; }
-.ticker-run img { width: auto; max-width: none; height: clamp(170px, 33vw, 400px); }
-.ticker-run button span { width: 0; min-width: 100%; line-height: 1.25; padding-bottom: 4px; text-wrap: pretty; }
+.ticker-run .art-frame { height: clamp(170px, 33vw, 400px); }
+.ticker-run button span:last-child { width: 0; min-width: 100%; line-height: 1.25; padding-bottom: 4px; text-wrap: pretty; }
 .preview { margin-top: 0; }
-.preview .ticker-run img { height: clamp(144px, 38vw, 280px); }
+.preview .ticker-run .art-frame { height: clamp(144px, 38vw, 280px); }
 @media (hover: hover) and (pointer: fine) {
   .gallery button:hover { color: var(--accent); }
 }
@@ -55,8 +59,8 @@
 /* An optional static view with captions. */
 .plays { display: flex; flex-wrap: wrap; gap: 64px var(--gap); }
 .play { position: relative; flex: var(--ratio) 1 calc(var(--ratio) * 330px); }
-.play img { width: 100%; transition: transform 160ms var(--ease-out); }
-.play:active img { transform: scale(0.985); }
+.play .art-frame { width: 100%; transition: transform 160ms var(--ease-out); }
+.play:active .art-frame { transform: scale(0.985); }
 .play h2 { margin-top: 16px; font-size: var(--title-s); letter-spacing: -0.02em; }
 .play button { text-align: left; transition: color 150ms ease; }
 .play button::after { content: ""; position: absolute; inset: 0; }
@@ -77,9 +81,9 @@ html:has(.sheet[open]) { overflow: hidden; }
 .sheet-bar button { padding: 8px 0; transition: color 150ms ease, transform 160ms var(--ease-out); }
 .sheet-bar button:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) { .sheet-bar button:hover { color: var(--accent); } }
-.sheet-in { display: grid; grid-template-columns: fit-content(812px) minmax(380px, 1fr); gap: 48px; align-items: start; padding: 24px 0 64px; }
+.sheet-in { display: grid; grid-template-columns: minmax(0, max-content) minmax(380px, 1fr); gap: 48px; align-items: start; padding: 24px 0 64px; }
 /* The width follows the height, so a tall picture is never stretched. */
-.sheet-in img { width: auto; max-height: calc(100dvh - 140px); }
+.sheet-in .art-frame { min-width: 0; width: min(812px, calc((100dvh - 140px) * var(--ratio))); max-width: 100%; }
 .sheet-in h2 { font-size: var(--title-l); line-height: 1.06; letter-spacing: -0.03em; }
 .sheet-in p { margin-top: 16px; }
 .sheet-in h2 + p { font-size: var(--title-s); font-weight: 500; line-height: 1.28; letter-spacing: -0.018em; }
@@ -98,12 +102,12 @@ html:has(.sheet[open]) { overflow: hidden; }
   .sheet-bar { min-height: 64px; }
   .sheet-bar > div { gap: 20px; }
   .sheet-in { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 8px; }
-  .sheet-in img { max-height: 58dvh; }
+  .sheet-in .art-frame { width: calc(58dvh * var(--ratio)); }
 }
 @media (max-width: 600px) {
   .rows a { grid-template-columns: minmax(0, 1fr); padding: 24px 0 32px; }
   .rows-pic { grid-row: auto; aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sheet, .sheet-bar button:active, .rows a:active .rows-pic, .play:active img { transform: none; }
+  .sheet, .sheet-bar button:active, .rows a:active .rows-pic, .play:active .art-frame { transform: none; }
 }
