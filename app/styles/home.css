@@ -62,7 +62,7 @@
 
 /* ---------- Playground, reading and hello ---------- */
 #playground h2 a, #playground > .go { border: none; }
-#playground > .go { display: inline-block; margin-top: 24px; }
+#playground > .go { display: inline-block; margin-top: 8px; }
 .home-more { display: block; border: none; }
 .home-more:hover { color: inherit; }
 .home-more > p { margin-top: 24px; }

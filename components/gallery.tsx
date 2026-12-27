@@ -40,6 +40,8 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
   const [paused, setPaused] = useState(false);
   const resumeAt = useRef(0);
   const rail = useRef<HTMLDivElement>(null);
+  const slider = useRef<HTMLInputElement>(null);
+  const stops = useRef<number[]>([]);
   const [at, setAt] = useState(0);
   const sheet = useRef<HTMLDialogElement>(null);
   const piece = pieces[at];
@@ -51,6 +53,39 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
     // The link that had the focus may be gone in the next piece, and then the arrow keys would stop.
     if (!el.contains(document.activeElement)) el.focus();
   }, [at]);
+
+  // Follow native swipes and automatic scrolling without rendering on every frame.
+  useEffect(() => {
+    const el = rail.current;
+    const input = slider.current;
+    const run = el?.firstElementChild;
+    if (!el || !input || !run) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      const limit = stops.current.at(-1) || 1;
+      const x = reduced.matches ? el.scrollLeft : el.scrollLeft % (limit + 1);
+      input.value = String(100 * x / limit);
+    };
+    const measure = () => {
+      const { left, width } = run.getBoundingClientRect();
+      const limit = reduced.matches ? el.scrollWidth - el.clientWidth : Math.round(width) - 1;
+      const positions = Array.from(run.children, child => Math.round(child.getBoundingClientRect().left - left));
+      stops.current = [...positions.filter(x => x < limit), limit];
+      input.style.setProperty("--handle", `${100 * el.clientWidth / width}%`);
+      sync();
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    observer.observe(run);
+    reduced.addEventListener("change", measure);
+    el.addEventListener("scroll", sync);
+    measure();
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener("change", measure);
+      el.removeEventListener("scroll", sync);
+    };
+  }, [preview, pieces]);
 
   // Native horizontal scrolling keeps the strip usable by touch, trackpad and keyboard.
   useEffect(() => {
@@ -64,8 +99,9 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
 
     function advance(time: number) {
       if (!el) return;
-      const hovering = mouse.matches && el.matches(":hover");
-      if (last && time >= resumeAt.current && !hovering && !el.matches(":has(:focus-visible)") && !sheet.current?.open) {
+      const area = preview ? el.parentElement! : el;
+      const hovering = mouse.matches && area.matches(":hover");
+      if (last && time >= resumeAt.current && !hovering && !area.matches(":has(:focus-visible, :active)") && !sheet.current?.open) {
         fraction += Math.min(time - last, 50) * (preview ? 0.06 : 0.04);
         const pixels = Math.floor(fraction);
         fraction -= pixels;
@@ -98,6 +134,20 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
   function pauseForGesture() {
     if (preview) resumeAt.current = performance.now() + 3000;
     else setPaused(true);
+  }
+
+  function movePreview(direction: number) {
+    const el = rail.current;
+    const positions = stops.current;
+    const limit = positions.at(-1);
+    if (!el || !limit) return;
+    pauseForGesture();
+    const x = el.scrollLeft % (limit + 1);
+    const looping = el.scrollWidth - el.clientWidth > limit;
+    const cards = looping ? positions.slice(0, -1) : positions;
+    el.scrollLeft = direction > 0
+      ? cards.find(p => p > x + 1) ?? 0
+      : cards.findLast(p => p < x - 1) ?? cards.at(-1)!;
   }
 
   const open = (i: number) => {
@@ -153,6 +203,31 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
                   );
                 })}
               </div>
+            ))}
+          </div>
+        )}
+        {preview && (
+          <div className="ticker-nav">
+            <input ref={slider} type="range" aria-label="Scroll Playground projects"
+              min="0" max="100" step="0.01" defaultValue="0"
+              onInput={e => {
+                pauseForGesture();
+                if (rail.current) rail.current.scrollLeft = e.currentTarget.valueAsNumber / 100 * (stops.current.at(-1) ?? 0);
+              }}
+              onKeyDown={e => {
+                if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                  e.preventDefault();
+                  movePreview(e.key === "ArrowLeft" ? -1 : 1);
+                }
+              }}
+            />
+            {[-1, 1].map(direction => (
+              <button key={direction} type="button" aria-label={direction < 0 ? "Previous project" : "Next project"}
+                onClick={() => movePreview(direction)}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg>
+              </button>
             ))}
           </div>
         )}
