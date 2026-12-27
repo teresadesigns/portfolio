@@ -10,17 +10,19 @@ type PageSeo = {
   /** True when the route has its own opengraph-image file. */
   ownImage?: boolean;
   type?: "website" | "article";
+  /** True when lib/markdown-pages.tsx has a Markdown copy of the page. */
+  markdown?: boolean;
 };
 
 // Next merges metadata shallowly, so a page that inherits `openGraph` from the layout is shared as if it
 // were the homepage. Every page sets its own title, description and URL through this helper.
-export function pageMetadata({ path, title, description, ownImage, type = "website" }: PageSeo): Metadata {
+export function pageMetadata({ path, title, description, ownImage, type = "website", markdown = type === "article" }: PageSeo): Metadata {
   const shareTitle = `${title} · Teresa Yeh`;
   const images = ownImage ? {} : { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteTitle }] };
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(markdown && { types: { "text/markdown": `${path}.md` } }) },
     openGraph: {
       title: shareTitle,
       description,

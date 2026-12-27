@@ -10,6 +10,17 @@ const nextConfig: NextConfig = {
       { source: "/work/project-4", destination: "/work/ctar-training", permanent: true },
     ];
   },
+  async rewrites() {
+    // Markdown copies for AI tools: add .md to a page address. Before other routes, so /work/[slug] does not catch them.
+    return {
+      beforeFiles: [
+        { source: "/work/:slug.md", destination: "/md/:slug" },
+        { source: "/:slug(about|playground).md", destination: "/md/:slug" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
 };
 
 export default nextConfig;

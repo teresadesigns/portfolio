@@ -1,18 +1,27 @@
 import Link from "next/link";
+import { Panel } from "@/components/panel";
+import { Picture } from "@/components/pictures";
 import { projects } from "@/lib/projects";
 
-// End-of-case-study links: back to all work, and on to the next project (wrapping around).
+// End of a case study. The next project waits in its own color, and opens into its page.
 export function NextProject({ current }: { current: string }) {
-  const i = projects.findIndex((p) => p.href === current);
-  const next = projects[(i + 1) % projects.length];
+  const next = projects[(projects.findIndex((p) => p.href === current) + 1) % projects.length];
   return (
-    <>
-      <Link href="/work">← All work</Link>
-      {i !== -1 && next.href !== current && (
-        <Link href={next.href} style={{ textAlign: "right" }}>
-          Next: {next.title} →
-        </Link>
-      )}
-    </>
+    <nav className="end-nav" aria-label="More case studies">
+      <Link href={next.href} className="end-next" data-tone={next.tone}>
+        <Panel href={next.href}>
+          <div className="end-band">
+            <div className="end-in">
+              <div className="end-say">
+                <p>Next project</p>
+                <p>{next.title}</p>
+              </div>
+              <div className="end-pic"><Picture href={next.href} /></div>
+            </div>
+          </div>
+        </Panel>
+      </Link>
+      <p className="end-all"><Link href="/work">All work</Link></p>
+    </nav>
   );
 }

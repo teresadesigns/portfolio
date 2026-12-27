@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "./container";
+import { Signature } from "./signature";
 
 export function Footer() {
   return (
@@ -15,15 +16,9 @@ export function Footer() {
           alignItems: "flex-start",
           gap: "50px",
         }}>
-          {/* Left: logomark + contact */}
+          {/* Left: signature + contact */}
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-inline)" }}>
-            <Link
-              href="/"
-              className="wordmark"
-              style={{ fontSize: "30px", lineHeight: 1, borderBottom: "none" }}
-            >
-              [t]
-            </Link>
+            <Signature width={190} />
             <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "0px" }}>
               <p style={{ fontSize: "0.875rem", color: "var(--foreground-muted)", fontWeight: 600 }}>Let’s connect!</p>
               <a

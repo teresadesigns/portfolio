@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/work/deskes", priority: 0.8 },
     { path: "/work/spendsense", priority: 0.8 },
     { path: "/work/pebble", priority: 0.7 },
+    { path: "/work/notion", priority: 0.7 },
     { path: "/about", priority: 0.8 },
     { path: "/playground", priority: 0.6 },
     { path: "/reading", priority: 0.5 },

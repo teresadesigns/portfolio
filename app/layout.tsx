@@ -1,28 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, Newsreader } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { siteUrl } from "@/lib/seo";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { CaseStudyToc } from "@/components/case-study-toc";
 
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  weight: "400",
-  style: "italic",
-  subsets: ["latin"],
-});
-
-// Readable text serif for participant quotes (the logo serif is display-only).
-const quoteSerif = Newsreader({
-  variable: "--font-quote",
-  weight: "400",
-  style: "italic",
-  subsets: ["latin"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
+// One family for the whole site, from the logo to the captions.
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
 });
 
@@ -31,7 +17,6 @@ const siteDescription =
 
 // Structured data so search engines can connect the name "Teresa Yeh" to this site.
 const personJsonLd = {
-  "@context": "https://schema.org",
   "@type": "Person",
   "@id": `${siteUrl}/#person`,
   name: "Teresa Yeh",
@@ -43,8 +28,27 @@ const personJsonLd = {
     { "@type": "CollegeOrUniversity", name: "University of Washington" },
     { "@type": "CollegeOrUniversity", name: "Tatung University" },
   ],
-  knowsAbout: ["UX research", "Usability testing", "Healthcare", "Behavior change", "Human-centered design"],
+  knowsAbout: [
+    "UX research",
+    "Human factors",
+    "Usability testing",
+    "User interviews",
+    "Survey design",
+    "Thematic analysis",
+    "Healthcare",
+    "Behavior change",
+    "Human-centered design",
+  ],
+  knowsLanguage: ["en", "zh"],
   sameAs: ["https://www.linkedin.com/in/teresa-yeh"],
+};
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    personJsonLd,
+    { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: "Teresa Yeh", inLanguage: "en", author: { "@id": `${siteUrl}/#person` } },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -90,11 +94,11 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${serif.variable} ${quoteSerif.variable} antialiased`}
+        className={`${hanken.variable} antialiased`}
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         <Nav />
         <CaseStudyToc />

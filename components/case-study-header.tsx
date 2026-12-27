@@ -1,44 +1,47 @@
 import type { ReactNode } from "react";
-import { Tags } from "@/components/tags";
+import { Panel } from "@/components/panel";
+import { Picture } from "@/components/pictures";
+import { project } from "@/lib/projects";
 
 type CaseStudyHeaderProps = {
+  href: string;
   title: string;
-  /** Short description under the title. */
-  lede?: ReactNode;
-  role: string;
-  timeline: string;
-  team?: string;
-  /** Extra rows for the facts table, after Team. */
-  facts?: [string, ReactNode][];
-  tags: string[];
+  /** Two or three sentences under the title. */
+  lede: ReactNode;
+  /** Up to four numbers people can read in one look. */
+  numbers: { n: string; text: string }[];
+  /** Role, timeline, team and anything else a recruiter looks for. */
+  facts: [string, ReactNode][];
+  /** Something to use in place of the project’s picture. It fills the panel around the title. */
+  children?: ReactNode;
 };
 
-// Same order on every case study: title, description, tags, then the facts table.
-export function CaseStudyHeader({ title, lede, role, timeline, team, facts = [], tags }: CaseStudyHeaderProps) {
+// The same top on every case study. The project’s color and picture come along from the homepage.
+export function CaseStudyHeader({ href, title, lede, numbers, facts, children }: CaseStudyHeaderProps) {
   return (
-    <header>
-      <h1 className="page-title" style={{ maxWidth: "22ch" }}>{title}</h1>
-      {lede && <p className="cs-lede">{lede}</p>}
-      <div style={{ marginTop: "20px" }}>
-        <Tags items={tags} />
-      </div>
-      <div className="cs-facts" style={{ marginTop: "28px" }}>
-        <p className="cs-facts-lab">Role</p>
-        <p>{role}</p>
-        <p className="cs-facts-lab">Timeline</p>
-        <p>{timeline}</p>
-        {team && (
-          <>
-            <p className="cs-facts-lab">Team</p>
-            <p>{team.replace(/^Team:\s*/, "")}</p>
-          </>
-        )}
-        {facts.map(([label, value]) => (
-          <div key={label} style={{ display: "contents" }}>
-            <p className="cs-facts-lab">{label}</p>
-            <p>{value}</p>
+    <header className="top" data-tone={project(href).tone}>
+      <Panel href={href}>
+        <div className="top-band">
+          <div className="top-in" data-live={children ? true : undefined}>
+            <div className="top-say">
+              <h1>{title}</h1>
+              <p>{lede}</p>
+            </div>
+            {children ?? <div className="top-pic"><Picture href={href} /></div>}
           </div>
-        ))}
+        </div>
+      </Panel>
+      <div className="top-under">
+        <dl className="nums" data-count={numbers.length}>
+          {numbers.map((x) => (
+            <div key={x.text}><dt>{x.text}</dt><dd>{x.n}</dd></div>
+          ))}
+        </dl>
+        <dl className="facts">
+          {facts.map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
       </div>
     </header>
   );

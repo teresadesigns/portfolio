@@ -9,11 +9,7 @@ export default function NotFound() {
         title="Page not found"
         lede="This page doesn’t exist or has moved."
       />
-      <p style={{ marginTop: "28px" }}>
-        <Link href="/work" className="sec-link" style={{ borderBottom: "none" }}>
-          See my work →
-        </Link>
-      </p>
+      <p className="page-note"><Link href="/work">See my work</Link></p>
     </Container>
   );
 }

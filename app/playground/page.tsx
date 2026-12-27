@@ -1,18 +1,45 @@
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { Gallery, type GalleryPiece } from "@/components/gallery";
-import { PageHeader, Section } from "@/components/section";
+import { PageHeader } from "@/components/section";
 
 export const metadata = pageMetadata({
   path: "/playground",
+  markdown: true,
   title: "Playground",
   description:
-    "Visual design work by Teresa Yeh: illustration, packaging, key visuals, color planning, and interface design.",
+    "Visual design work by Teresa Yeh, with illustrations, packaging, posters, color planning and interface design.",
 });
 
+// Two to a row. The rows are as wide as the page and no picture is cropped.
 const pieces: GalleryPiece[] = [
   {
+    src: "/playground/motive.jpg",
+    size: [1190, 845],
+    alt: "A white rounded trainer with a dark screen that shows an exercise and 8 of 15, with two hand controllers in front",
+    title: "motive",
+    caption: "An exercise trainer for older adults who are losing muscle and want to train at home.",
+    details: [
+      "In our research we read that about 1 in 10 older adults in Taiwan has sarcopenia, which means they lose muscle. Rehab can feel boring and painful, and the clinic can be hard to get to. At home, people don’t know which exercise is right for them.",
+      "motive has a main screen, a hand controller, an ankle band and a wristband. The white figure on the screen shows the right movement, and the yellow figure shows yours, so you can correct it right away. The hand controller also measures grip strength, so you can see your progress.",
+      "Family can follow along on their phones and exercise together. We wanted rehab to feel warm and fun, so people can build a habit.",
+    ],
+  },
+  {
+    src: "/playground/rapio.jpg",
+    size: [1157, 845],
+    alt: "Rapio, a white pill dispenser with a small radio and tubes of pills on a counter",
+    title: "Rapio",
+    caption: "A pill dispenser with a radio, to help older adults take the right pills at the right time.",
+    details: [
+      "When it is time to take pills, a light turns on, a voice reminds you, and a drawer opens with the right pills in it.",
+      "Many older people already carry a radio, so the part you take outside is also a radio. You tell Rapio when you will go out, and it puts the pills inside for you.",
+      "You can record how you feel every day. Family can listen, and a pharmacist can use it when they prepare the next pills. This is a concept for health supplements, and it is not for prescription medicine.",
+    ],
+  },
+  {
     src: "/playground/pebble.jpg",
+    size: [1094, 778],
     alt: "A small tan pebble strapped into an open palm, with haptic, light, warmth and cooling levels shown below",
     title: "Pebble",
     caption:
@@ -28,62 +55,55 @@ const pieces: GalleryPiece[] = [
   },
   {
     src: "/playground/ruilong-illustrations.jpg",
+    size: [1605, 1800],
     alt: "Fourteen flat illustrations of Ruilong landmarks, local characters, public art, and produce on a green background",
     title: "Travel to Ruilong",
-    caption: "14 element illustrations for a printed tourist map, with Ruilong Dist. Office (Taiwan).",
+    caption: "14 illustrations for a printed tourist map, with Ruilong District Office in Taiwan.",
     details: [
-      "In a collaboration with the Ruilong District Office in Taiwan, I illustrated 14 elements for a printed tourist map: landmarks, local characters, public art and produce.",
-      "The map background was fixed and I could not change it, and I had one week. I drew all 14 in one consistent style and tuned each one’s color contrast and silhouette so it stayed recognizable at map scale.",
-      "All 14 illustrations were accepted with no revision requests, and the map was printed for visitors.",
+      "I worked with the Ruilong District Office in Taiwan and drew 14 illustrations for a printed tourist map. They show landmarks, local characters, public art and produce.",
+      "I could not change the map background, and I had one week. I drew all 14 in the same style. I also adjusted the colors and shapes, so people can recognize them when they are small on the map.",
+      "They accepted all 14 illustrations and did not ask for changes. The map was printed for visitors.",
     ],
   },
   {
     src: "/playground/ugo-rice-packaging.jpg",
+    size: [1800, 1050],
     alt: "Blue festival-dancer character illustration beside three rice pouches in green, orange, and blue",
     title: "Rice packaging for Ugo Town",
-    caption: "Character illustration based on the Nishimonai Bon Odori dance, with a three-variety color system.",
+    caption: "A character based on the Nishimonai Bon Odori dance, with colors for three kinds of rice.",
     details: [
-      "This was a cultural collaboration between Tatung University and Ugo Town in Akita, Japan. The goal was export rice packaging that introduces the town’s heritage to singles and young working professionals overseas.",
-      "I researched Nishimonai Bon Odori, Ugo’s festival dance, and turned its signature poses into an original illustrated character. A flat modern style, sans serif type and a fresh palette speak to young overseas shoppers, and the colors also tell the three rice varieties (germ, brown and white) apart at a glance.",
-      "I delivered a complete packaging proposal with the character and the three-variety color system. The proposal was not selected for production.",
+      "This was a project between Tatung University and Ugo Town in Akita, Japan. They wanted rice packaging for other countries, to introduce the town to single people and young workers.",
+      "I studied Nishimonai Bon Odori, the festival dance in Ugo, and drew a character from its poses. I used a flat style, simple type and fresh colors for young people. The colors also show the three kinds of rice, which are germ, brown and white.",
+      "I finished the full packaging proposal. It was not chosen for production.",
     ],
   },
   {
     src: "/playground/key-visual-proposals.jpg",
+    size: [1800, 1545],
     alt: "Four key visual directions for the exhibition Design: Behind the Scenes",
     title: "Design: Behind the Scenes",
-    caption: "Key visual directions for CRE8's exhibition at the iF Taipei Design Salon.",
+    caption: "Key visual ideas for the CRE8 exhibition at the iF Taipei Design Salon.",
     details: [
-      "At CRE8 Design, I worked on the key visual for the company’s exhibition at the iF Taipei Design Salon, working from one creative brief within the company’s identity guidelines.",
-      "I proposed four visual directions. After a colleague’s design was selected, I helped produce the final campaign by adapting it into one large-format canvas and two website banners.",
-      "My proposals were not chosen, and the winning design taught me something I still use. It was built directly from the logo, so every touchpoint reinforced brand recognition.",
+      "At CRE8 Design, I worked on the key visual for our exhibition at the iF Taipei Design Salon. I followed one brief and the company’s brand guidelines.",
+      "I made four ideas. The company chose a colleague’s design, and I helped make the final files, which were one large canvas and two website banners.",
+      "My ideas were not chosen, but I learned from the final design. It was made from the logo, so people could recognize the brand everywhere.",
     ],
   },
   {
     src: "/playground/office-chair-colors.jpg",
+    size: [1800, 1005],
     alt: "3D renderings of an office chair in three color directions labeled A, B, and C",
     title: "Office chair color planning",
     caption: "Three color directions and 3D renderings for a client’s first lifestyle office chair, at CRE8.",
     details: [
-      "This was a client project at CRE8 Design. The client, known for gaming chairs, was launching its first lifestyle office chair and needed a color plan that fit the product, the brand and a new target market.",
-      "I developed the color planning and produced the 3D renderings in KeyShot. I made three directions, each answering a different business question: black and yellow for brand heritage, black and blue as the market-safe option, and beige-brown to explore lifestyle trends.",
-      "The client selected one direction and moved it into production.",
+      "This was a client project at CRE8 Design. The client is known for gaming chairs, and this was their first lifestyle office chair. They needed colors that fit the product, the brand and new customers.",
+      "I planned the colors and made the 3D renderings in KeyShot. I made three versions. Black and yellow is close to the brand. Black and blue is safe for the market. Beige and brown follows lifestyle trends.",
+      "The client chose one version and produced it.",
     ],
-  },
-  {
-    src: "/playground/rhythm-app.jpg",
-    alt: "Phone screen of the Rhythm app showing a recovery-load line chart against a personal baseline",
-    title: "Rhythm",
-    caption: "Hackathon prototype turning wearable data into an energy forecast readable in seconds.",
-    details: [
-      "Rhythm is a hackathon prototype that turns wearable data into an energy forecast, predicting energy dips a few days ahead. The challenge was making those predictions readable in seconds for busy women, without a wall of numbers.",
-      "I was one of two product designers on a four-person team with a PM and an ML engineer. I pair-designed most screens and owned the interaction flow and visual system: typography, color logic and data visualization.",
-      "Instead of raw numbers, the app shows a line chart against a personal baseline, with color as the urgency signal. We shipped a working, deployed prototype within the hackathon, using Figma Make to iterate quickly.",
-    ],
-    link: { href: "https://my-rythm.vercel.app", label: "Try the live prototype" },
   },
   {
     src: "/playground/chinatown-hacks-poster.jpg",
+    size: [920, 1200],
     alt: "Chinatown Hacks 2025 poster with a street photo of Chinatown lanterns and bold yellow title",
     title: "Chinatown Hacks 2025",
     caption: "Event poster for a high school programming competition in San Francisco.",
@@ -92,12 +112,26 @@ const pieces: GalleryPiece[] = [
     ],
   },
   {
+    src: "/playground/rhythm-app.jpg",
+    size: [1800, 1222],
+    alt: "Phone screen of the Rhythm app showing a recovery-load line chart against a personal baseline",
+    title: "Rhythm",
+    caption: "A hackathon prototype that uses wearable data to show your energy for the next few days.",
+    details: [
+      "Rhythm is a hackathon prototype. It uses wearable data to predict when your energy will be low in the next few days. It is for busy women, so it needs to be quick to read without too many numbers.",
+      "We had four people, a PM, an ML engineer and two product designers. I was one of the designers. We designed most screens together, and I was responsible for the interaction flow, type, colors and charts.",
+      "The app shows a line chart and compares it with your normal level. The color shows how urgent it is. We used Figma Make to work fast, and we finished a working prototype online during the hackathon.",
+    ],
+    link: { href: "https://my-rythm.vercel.app", label: "Try the live prototype" },
+  },
+  {
     src: "/playground/pm-concept-map.jpg",
+    size: [1800, 1442],
     alt: "Concept map titled What I learned about product management, with blue nodes grouped into strategy, people, delivery, and requirements",
     title: "What I learned about product management",
     caption: "Concept map for HCDE 531, Autumn 2026.",
     details: [
-      "I made this concept map for HCDE 531 to organize what I learned about product management. It groups the ideas into strategy, people, delivery and requirements.",
+      "I made this concept map for HCDE 531 to organize what I learned about product management. I put the ideas into four groups, which are strategy, people, delivery and requirements.",
     ],
   },
 ];
@@ -105,13 +139,8 @@ const pieces: GalleryPiece[] = [
 export default function PlaygroundPage() {
   return (
     <Container size="wide" padded>
-      <PageHeader
-        title="Playground"
-        lede="Visual work outside of research: illustration, packaging, key visuals, and interfaces. Click a piece to read more."
-      />
-      <Section label="Selected pieces" num="01">
-        <Gallery pieces={pieces} />
-      </Section>
+      <PageHeader title="Playground" lede="This is my visual work outside of research. You can click a piece to read more." />
+      <Gallery pieces={pieces} />
     </Container>
   );
 }

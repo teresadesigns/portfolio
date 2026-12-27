@@ -1,12 +1,14 @@
-import { Container } from "@/components/container";
-import { NextProject } from "@/components/next-project";
 import { CaseStudyHeader } from "@/components/case-study-header";
+import { Container } from "@/components/container";
+import { Finding, type FindingData } from "@/components/figures";
+import { NextProject } from "@/components/next-project";
 import { CaseStudyJsonLd, pageMetadata } from "@/lib/seo";
+import { FlowModel } from "./flow-model";
 
 const path = "/work/ctar-training";
 const title = "The Adoption Gap: Why Older Adults Don’t Keep Training";
 const description =
-  "UX research case study on preventive swallowing exercise (CTAR): a biofeedback game, 30 adults aged 50+, a questionnaire model and interviews on what would make people keep training.";
+  "My master’s thesis on swallowing exercise for older adults. I designed a training game, tested it with 30 adults aged 50 and over, and asked what would make them keep training.";
 
 export const metadata = pageMetadata({ path, title, description, ownImage: true, type: "article" });
 
@@ -14,126 +16,96 @@ export const metadata = pageMetadata({ path, title, description, ownImage: true,
 // the earlier project-4 page and her résumé). Numbers not in those sources are
 // deliberately left out: see the verification list in the handoff notes.
 
+const guesses = [
+  { guess: "If people are more focused in the game, they will want to keep training.", result: "The model supported this, but only for what people said right after one session. The interviews showed me it is more complicated." },
+  { guess: "Confidence with the device will be very important.", result: "The study did not support this." },
+  { guess: "If the game is fun, people will keep using it.", result: "The study did not support this." },
+];
+
 const flow = [
-  { title: "Chin tuck", body: "The person presses their chin down against the device" },
-  { title: "Sensor", body: "Measures how far the chin moves against the resistance" },
-  { title: "Arduino", body: "Turns raw readings into a few levels the game can use" },
-  { title: "Game", body: "The character moves at once, giving instant feedback" },
+  { title: "Chin tuck", body: "The person pushes the chin down on the device." },
+  { title: "Sensor", body: "It measures how far the chin moves." },
+  { title: "Arduino", body: "It changes the numbers into a few levels for the game." },
+  { title: "Game", body: "The character moves right away, so people see what they did." },
 ];
 
-const steps = [
-  { n: "1", title: "Theory and literature", body: "Flow Theory and the PAT model, plus research on games in rehabilitation" },
-  { n: "2", title: "Therapist interviews", body: "Four speech therapists on the exercise, safe thresholds and who could take part" },
-  { n: "3", title: "Build the instrument", body: "Sensor device with the engineers, game with a design studio, then calibration" },
-  { n: "4", title: "Sessions", body: "30 adults used the system, then a 27-item questionnaire and an interview" },
-  { n: "5", title: "Analysis", body: "PLS-SEM in SmartPLS, read against the interviews" },
+const people = [
+  { title: "Me", body: "I wrote the research question and chose the theories. I set the training levels from papers and therapist interviews. I designed how the game gives feedback, how it gets harder and how long a session is. I also wrote the questionnaire, found the participants, ran the sessions and interviews, and did the analysis." },
+  { title: "Engineers", body: "A mechanical engineering professor and two student engineers chose the sensor and built the device from my requirements. We calibrated the sensor together." },
+  { title: "Game studio", body: "They built the game from my design, and we improved it together." },
+  { title: "Speech therapists", body: "They gave advice about the exercise, the training levels and who could join safely." },
 ];
 
-const predictors = [
-  { name: "Intrinsic motivation", note: "0.788, strongest", strong: true },
-  { name: "Self-efficacy", note: "weaker" },
-  { name: "Clear goals", note: "negative" },
-  { name: "Unambiguous feedback", note: "weaker" },
-  { name: "Ease of use", note: "weaker" },
-  { name: "Challenge–skill balance", note: "weaker" },
+const method = [
+  { title: "Before", body: "I read about Flow Theory, the PAT model and games in rehabilitation. I asked four speech therapists about the exercise, safe levels and who could join." },
+  { title: "Who joined", body: "I found 30 adults at neighborhood community centers. They had no diagnosed swallowing problem and no injury or surgery on the head or neck. I also used the EAT-10, a standard questionnaire about swallowing risk, and people with a score of 3 or more could not join." },
+  { title: "The session", body: "Each person used the system once. Right after, they answered 27 questions on a scale from 1 to 5, about how it felt and if they want to keep using it. Then I interviewed them to ask why." },
+  { title: "Analysis", body: "I used PLS-SEM in SmartPLS, because it can test many relationships at the same time and works better with small samples than covariance-based SEM. Then I compared the results with the interviews." },
 ];
 
-const findings = [
+const findings: FindingData[] = [
   {
-    title: "Enjoying a session wasn’t the same as wanting to continue",
-    quote: "I can see myself using it, but I’ll only use it when I really need it.",
-    evidence: "Participants found the game engaging, yet tied future use to a time when they would need it.",
-    meaning: "Without a felt need, a good session didn’t become a reason to train.",
-    implication: "Give people a reason to start that doesn’t depend on having symptoms.",
+    title: "People liked the game, but they would wait until they need it",
+    text: "People said the game was fun. But they said they would use it later, when they really need it. If people don’t feel they need the exercise, a fun game may not be enough.",
+    fix: "Give people a reason to start before they have symptoms.",
   },
   {
-    title: "People who already looked after their health were the most interested",
-    quote: "I’ve been massaging my chin muscles before eating nowadays. Where can I get this system?",
-    evidence: "Interest was highest among participants who already had health-maintenance habits.",
-    meaning: "Their interest seemed to come from an existing habit of preventive care more than from the game.",
-    implication: "Reach people through health routines they already have.",
-  },
-  {
-    title: "A clinician’s recommendation was what would make them start",
-    evidence:
-      "A common answer to whether they would use the system was that they would if a doctor or therapist recommended it.",
-    meaning: "For these participants, starting looked like a health decision, so clinical advice belongs inside the design.",
-    implication: "Explore onboarding that starts with a clinician.",
-  },
-  {
-    title: "Setup competed with the exercise",
+    title: "The setup was hard",
     quote: "I might need a tech person or my kids to help me.",
-    evidence:
-      "Even participants who enjoyed the session named setup as a barrier. One said a simple mechanical device used while watching TV would fit daily life better. Another wanted content matched to their interests, like classical music.",
-    meaning: "The computer, device and game added a task of their own before training began. They wanted training that fit their evening more than they wanted a better game.",
-    implication: "Cut setup steps, and fit training into what people already do.",
+    text: "People had to set up the computer, the device and the game before they could train. Some people enjoyed the session but still said this was a problem. One person wanted a simple device to use while watching TV. Another person wanted content they like, such as classical music.",
+    fix: "Make the setup shorter, and let people train while they do other things.",
   },
+  {
+    title: "People with healthy habits were the most interested",
+    quote: "I’ve been massaging my chin muscles before eating nowadays. Where can I get this system?",
+    text: "The people who already took care of their health were more interested than others. I think their interest came from their habits more than from the game.",
+    fix: "Connect the training to health habits people already have.",
+  },
+  {
+    title: "People would start if a doctor or therapist told them to",
+    text: "I asked if they would use the system. A common answer was yes, if a doctor or therapist recommended it. For them, starting this training is a health decision.",
+    fix: "Try letting a doctor or therapist introduce the system.",
+  },
+];
+
+const changes = [
+  { title: "Motivation mattered more than confidence", body: "Enjoying the training had a much stronger link to flow." },
+  { title: "I also need to design the setup", body: "It matters who recommends the system, who sets it up and when people use it." },
+  { title: "Softer goals", body: "Clear goals had a negative link to flow, so I would test softer ways to show them. I have not built or tested this." },
+  { title: "More choice", body: "I would let people choose what they see and hear while they train. I have not built or tested this." },
+];
+
+const limits = [
+  { title: "Who took part", body: "30 people is small for this kind of model. One common rule says I would need about 60. Nobody had a high risk of swallowing problems, so I cannot say the same for people with dysphagia. I also found people at community centers, so maybe they were already more active and social." },
+  { title: "What I measured", body: "I only measured what people said after one session. I did not see what they do at home." },
+  { title: "Who shaped the design", body: "I talked with therapists, but I did not talk with people who have swallowing problems." },
 ];
 
 const nextSteps = [
-  "Let people use the system at home for several weeks, and compare the usage logs it already records with what they said they intended.",
+  "Let people use the system at home for several weeks. The system already records usage, so I can compare it with what people said.",
   "Include people with early swallowing difficulty.",
-  "Test a clinician-led onboarding path.",
-  "Measure adherence over time before claiming any clinical benefit.",
+  "Test the system with a doctor or therapist who introduces it.",
+  "Measure if people keep training over time, before I say anything about health benefits.",
 ];
 
-const shifts = [
-  {
-    title: "Enjoyment wasn’t enough",
-    after: "The game helps during a session. Coming back depends on a reason to start, the effort of setup and fitting into the day.",
-    before: "A more absorbing game keeps people training.",
-  },
-  {
-    title: "Motivation outweighed confidence",
-    after: "Enjoying the training for its own sake had a much stronger link to flow.",
-    before: "Confidence with the device would be one of the stronger drivers.",
-  },
-  {
-    title: "Setup and referral are part of the product",
-    after: "Who recommends it, who sets it up and when it gets used shape whether anyone starts.",
-    before: "If I got engagement right, continued use would follow.",
-  },
+const outcomes = [
+  { title: "Paper", body: "I co-authored a paper, and it was presented at IEEE-ICASI 2025 in Tokyo in April 2025." },
+  { title: "Conference", body: "It was also presented at the Journal of Design 2024 conference in Taiwan." },
+  { title: "Lab project", body: "Our lab’s bigger project got an “Excellent” rating in a government-funded research evaluation." },
+  { title: "What I made", body: "A working prototype, a questionnaire with its model, and design guidelines for future training systems." },
 ];
 
-const recommendations = [
-  {
-    title: "Cut the setup",
-    evidence: "Setup needed help from family or a “tech person”",
-    rec: "Reduce setup to as few steps as possible, so someone can start a session on their own.",
-  },
-  {
-    title: "Fit into routines",
-    evidence: "Preference for training during routines, like watching TV",
-    rec: "Explore a simpler device that works alongside everyday activities instead of at a computer.",
-  },
-  {
-    title: "Start with a clinician",
-    evidence: "Willingness to start depended on a clinician’s recommendation",
-    rec: "Explore clinician-supported onboarding, for example lending the device through hospitals and therapy clinics, where staff can help with setup.",
-  },
-  {
-    title: "Soften the targets",
-    evidence: "Clear goals had a negative relationship with flow",
-    rec: "Test gentler ways of presenting training targets.",
-  },
-  {
-    title: "Offer more choice",
-    evidence: "Wish for content matched to personal interests",
-    rec: "Let people choose what they see and hear while they train.",
-  },
-];
-
-function Quote({ children }: { children: string }) {
+function Rows({ rows }: { rows: { title: string; body: string }[] }) {
   return (
-    <blockquote className="ctar-quote">
-      <p>&ldquo;{children}&rdquo;</p>
-    </blockquote>
+    <dl className="cs-rows">
+      {rows.map((r) => <div key={r.title}><dt>{r.title}</dt><dd>{r.body}</dd></div>)}
+    </dl>
   );
 }
 
 export default function CTARCaseStudy() {
   return (
-    <article className="case-study">
+    <article className="case-study" data-tone="blue">
       <CaseStudyJsonLd
         path={path}
         title={title}
@@ -141,411 +113,153 @@ export default function CTARCaseStudy() {
         image="/work/ctar/cover.jpg"
         about={["Dysphagia", "Chin Tuck Against Resistance", "Healthy aging", "Biofeedback games", "Technology adoption"]}
       />
+      <CaseStudyHeader
+        href={path}
+        title={title}
+        lede="I designed a game that trains the muscles people swallow with. Then I tested it with 30 adults aged 50 and over, and asked what would make them keep training before they have any symptoms."
+        numbers={[
+          { n: "30", text: "adults aged 50 and over tried it" },
+          { n: "4", text: "speech therapists gave advice" },
+          { n: "27", text: "questions, and an interview with each person" },
+          { n: "1", text: "paper presented at IEEE-ICASI 2025 in Tokyo" },
+        ]}
+        facts={[
+          ["My role", "Lead researcher. I also designed the interaction."],
+          ["Team", "A mechanical engineering professor, two student engineers, a game design studio and speech therapists"],
+          ["When", "Sep 2022 – Jun 2024, master’s thesis, Tatung University"],
+          ["Methods", "Therapist interviews, prototype sessions, questionnaire, interviews, PLS-SEM"],
+        ]}
+      />
 
-      {/* Hero */}
       <section>
         <Container>
-          <CaseStudyHeader
-            title="The Adoption Gap: Why Older Adults Don’t Keep Training"
-            lede="My master’s thesis. I designed a biofeedback game around a swallowing exercise, had it built with engineers and a game studio, and used it to study what would make 30 adults aged 50 and over keep training before they have any symptoms."
-            tags={["Mixed methods", "Healthy aging", "Behavior change", "Medical devices", "PLS-SEM"]}
-            role="Lead researcher. I also defined the interaction design."
-            timeline="Sep 2022 – Jun 2024 · Master’s thesis, Tatung University"
-            team="A mechanical engineering professor and two student engineers (device and sensor), a game design studio (game build), speech therapists (clinical input)"
-            facts={[
-              ["Participants", "30 adults aged 50+ with no diagnosed swallowing difficulty"],
-              ["Methods", "Therapist interviews, prototype sessions, a 27-item questionnaire, interviews, PLS-SEM"],
-            ]}
-          />
-        </Container>
-      </section>
-
-      {/* 01 */}
-      <section>
-        <Container>
-          <h2>At a glance</h2>
-          <div className="ctar-glance">
+          <h2>In short</h2>
+          <div className="glance">
             <div>
               <h3>The problem</h3>
-              <p>Swallowing exercises can help prevent decline, but people rarely keep doing them before they feel a need.</p>
+              <p>Swallowing exercises can help older adults, but people often stop because they don’t feel sick yet.</p>
             </div>
             <div>
               <h3>What I did</h3>
-              <p>
-                Designed a game you control with a chin exercise, tested it with 30 adults, and compared a questionnaire model
-                with interviews.
-              </p>
+              <p>I designed a game that people control with their chin. I tested it with 30 adults, and I used a questionnaire and interviews.</p>
             </div>
             <div>
               <h3>What I found</h3>
-              <p>
-                Intrinsic motivation had by far the strongest link to flow, the feeling of being absorbed. But enjoying the game
-                didn’t mean wanting to continue. Setup, existing habits and a clinician’s advice mattered too.
-              </p>
+              <p>People who enjoyed the training were more focused in the game. But some people liked it and still would not use it until they need it. The setup, their habits and a doctor’s advice were also important.</p>
             </div>
             <div>
               <h3>What changed</h3>
-              <p>
-                I stopped treating a more engaging game as the answer and started designing for setup, daily routines and the
-                clinical relationship.
-              </p>
+              <p>Before, I thought a better game was the answer. Now I also think about the setup, people’s daily life and their doctor.</p>
             </div>
           </div>
-          <p className="ctar-note ctar-glance-note">
-            Co-authored paper presented at IEEE-ICASI 2025 in Tokyo. Also presented at the Journal of Design 2024
-            conference, Taiwan.
-          </p>
         </Container>
       </section>
 
-      {/* 02 */}
       <section>
         <Container>
-          <h2>The problem</h2>
-          <p className="ctar-p">
-            Dysphagia, or difficulty swallowing, becomes more common with age and affects nutrition, health and
-            independence. By the time symptoms appear, the muscles involved have often already weakened, which is why
-            preventive exercise matters.
+          <h2>Why exercise before you feel sick?</h2>
+          <p className="cs-lead">When people notice symptoms, the muscles are often already weak. So it is better to exercise before that.</p>
+          <p>
+            Dysphagia means difficulty swallowing. It is more common when people get older, and it affects what they eat, their health and their independence. One exercise for it is <strong>Chin Tuck Against Resistance (CTAR)</strong>. You push your chin down to your chest, and something soft pushes back, like a rubber ball or a small device.
           </p>
-          <p className="ctar-p">
-            One of these exercises is <strong>Chin Tuck Against Resistance (CTAR)</strong>. You tuck your chin toward your
-            chest while pressing against something that pushes back, such as a rubber ball or a small device under the
-            chin. It works the muscles under the chin that help you swallow.
+          <p>
+            The exercise is simple, but it is hard to do it often when you feel healthy. So my research question was, what would make an older adult want to keep doing an exercise that does not feel necessary yet?
           </p>
-          <p className="ctar-p">
-            The exercise itself is simple. Doing it regularly when nothing feels wrong yet is the hard part. That gave me my
-            research question: what would make an older adult want to keep doing a preventive exercise that doesn’t
-            yet feel necessary?
-          </p>
-        </Container>
-      </section>
-
-      {/* 03 */}
-      <section>
-        <Container>
-          <h2>What I assumed going in</h2>
-          <p className="ctar-p">
-            I believed that if training felt like a good game, people would want to come back. Two frameworks shaped how I
-            built and tested that idea.
-          </p>
-          <p className="ctar-p">
-            <strong>Flow Theory</strong> describes being absorbed in an activity: clear goals, immediate feedback and a
-            challenge matched to your skill. It decided what the game had to do, such as respond to every chin tuck at once
-            and raise the difficulty gradually, and which experiences the questionnaire measured.
-          </p>
-          <p className="ctar-p">
-            The <strong>Person-Artifact-Task (PAT) model</strong> looks at how the person, the device and the task interact.
-            It pushed me to measure the person’s side, their motivation and confidence, next to the device and the task.
-          </p>
-          <h3 className="ctar-h3">My assumptions</h3>
-          <ol className="cs-numlist">
-            <li><span aria-hidden="true">1</span><div>A more absorbing session would lead to a stronger intention to keep training.</div></li>
-            <li><span aria-hidden="true">2</span><div>Confidence in using the device (self-efficacy) would be one of the stronger drivers.</div></li>
-            <li><span aria-hidden="true">3</span><div>If I got engagement right, continued use would follow.</div></li>
-          </ol>
-          <p className="ctar-p">
-            The model was consistent with the first, for what people intended right after a session. The interviews
-            complicated it, and the study challenged the other two.
-          </p>
-        </Container>
-      </section>
-
-      {/* 04 */}
-      <section>
-        <Container>
-          <h2>What I built, and who built what</h2>
-          <p className="ctar-p">
-            I designed the system as a research instrument, not a finished product. The device is a modified Neckline
-            Slimmer, a low-cost chin-resistance product speech therapists already use for CTAR. Each chin tuck moves the
-            game character, so the exercise and the gameplay are the same action.
-          </p>
-          <h3 className="ctar-h3">How it works</h3>
-          <ol className="cs-flow" aria-label="How one chin tuck becomes gameplay">
-            {flow.map((f, i) => (
-              <li key={f.title}>
-                <span aria-hidden="true">{i + 1}</span>
-                <strong>{f.title}</strong>
-                {f.body}
-              </li>
-            ))}
-          </ol>
-          <h3 className="ctar-h3">Who built what</h3>
-          <dl className="cs-rows cs-rows-ruled">
-            <div>
-              <dt>Me</dt>
-              <dd>
-                The research question and framework; performance thresholds from the literature and therapist interviews;
-                the game’s feedback logic, challenge progression and session structure; the questionnaire, recruitment,
-                sessions, interviews and analysis.
-              </dd>
-            </div>
-            <div>
-              <dt>Engineers</dt>
-              <dd>
-                A mechanical engineering professor and two student engineers set the sensor specifications and built the
-                physical prototype to my system requirements. We calibrated the sensor readings together.
-              </dd>
-            </div>
-            <div>
-              <dt>Game studio</dt>
-              <dd>Built the game to my specifications, and we iterated on it together.</dd>
-            </div>
-            <div>
-              <dt>Speech therapists</dt>
-              <dd>Clinical input on the exercise, thresholds and who could safely take part.</dd>
-            </div>
+          <h3>I had three guesses, and two were wrong</h3>
+          <dl className="cs-rows cs-guess">
+            {guesses.map((g) => <div key={g.guess}><dt>{g.guess}</dt><dd>{g.result}</dd></div>)}
           </dl>
         </Container>
       </section>
 
-      {/* 05 */}
       <section>
         <Container>
-          <h2>How I studied it</h2>
-          <dl className="ctar-stats">
-            <div><dt>Participants</dt><dd>30</dd></div>
-            <div><dt>Age</dt><dd>50+</dd></div>
-            <div><dt>Questionnaire</dt><dd>27 items</dd></div>
-            <div><dt>Therapists interviewed</dt><dd>4</dd></div>
-          </dl>
-          <h3 className="ctar-h3">Process</h3>
-          <ol className="cs-flow cs-flow-steps" aria-label="Research process">
-            {steps.map((st) => (
-              <li key={st.n}>
-                <span aria-hidden="true">{st.n}</span>
-                <strong>{st.title}</strong>
-                {st.body}
-              </li>
-            ))}
-          </ol>
-          <p className="ctar-p">
-            I recruited participants myself through neighborhood community centers. The questionnaire measured how the
-            session felt and how much they intended to keep using the system; the interviews asked why. I analyzed the
-            questionnaire with PLS-SEM, which tests several relationships at once, then read the interviews against the
-            model to see where the numbers and the explanations agreed and where they didn’t.
+          <h2>A game you play with your chin</h2>
+          <p className="cs-lead">Every time people tuck their chin, the game character moves.</p>
+          <p>
+            I made this system for research. It is not a finished product. The device is a Neckline Slimmer that we changed. It is a cheap product, and speech therapists already use it for CTAR.
           </p>
-          <details className="ctar-details">
-            <summary>Why PLS-SEM, and how far 30 participants goes</summary>
-            <p>
-              PLS-SEM copes with small samples better than covariance-based SEM and suits exploratory models, which this
-              was. It still has limits. A common rule of thumb asks for ten participants per arrow pointing into the most
-              crowded construct. Six arrows point into flow here, which suggests about 60 participants, twice what I had.
-            </p>
-            <p>
-              So I treat the coefficients as exploratory. They show which relationships were strongest in this sample, not
-              effect sizes I’d expect to repeat in a larger one.
-            </p>
-          </details>
-          <details className="ctar-details">
-            <summary>Who could take part</summary>
-            <p>
-              Adults aged 50 and over with no diagnosed swallowing difficulty and no history of head or neck injury or
-              surgery, following the speech therapists’ guidance. I screened everyone with the EAT-10, a standard
-              10-item questionnaire for swallowing-difficulty risk, and excluded scores of 3 or above.
-            </p>
-            <p>The questionnaire used 5-point Likert items and was given right after each person used the system.</p>
-          </details>
+          <p>
+            I used two theories to design it. <strong>Flow Theory</strong> is about being very focused on an activity. It says people need clear goals, quick feedback and the right level of difficulty. So the game answers every chin tuck right away, and it gets harder slowly. The <strong>Person-Artifact-Task (PAT) model</strong> looks at the person, the device and the task together, so I also asked about people’s motivation and confidence.
+          </p>
+          <h3>How it works</h3>
+          <Rows rows={flow} />
+          <h3>Who did what</h3>
+          <Rows rows={people} />
         </Container>
       </section>
 
-      {/* 06 */}
       <section>
         <Container>
-          <h2>What the model showed</h2>
-          <figure className="ctar-figure">
-            <div className="ctar-model">
-              <ul className="ctar-model-in" aria-label="Six predictors of flow experience">
-                {predictors.map((p) => (
-                  <li key={p.name} className={p.strong ? "strong" : undefined}>
-                    <span>{p.name}</span>
-                    <em>{p.note}</em>
-                  </li>
-                ))}
-              </ul>
-              <ol className="ctar-model-chain" aria-label="Path from flow to intention">
-                <li>Flow experience</li>
-                <li>Attitude toward the system</li>
-                <li>Intention to keep using it</li>
-              </ol>
-            </div>
-            <figcaption>
-              Simplified from my SmartPLS model. Six experiences predict flow; flow predicts attitude; attitude predicts
-              intention. The only coefficient shown is the one I report; the other five paths into flow were weaker.
-            </figcaption>
-          </figure>
-          <p className="ctar-p">
-            Of the six experiences I expected to create flow, intrinsic motivation, enjoying the training for its own sake,
-            was by far the strongest (path coefficient 0.788). Clear goals had a negative relationship with flow. My reading,
-            which this data can’t confirm, is that explicit training targets made the session feel more like a clinical
-            task. Further along the model, flow predicted attitude toward the system, and attitude predicted intention to
-            keep using it.
+          <h2>30 people, one session each</h2>
+          <p className="cs-lead">The questionnaire told me what mattered, and the interviews told me why.</p>
+          <Rows rows={method} />
+        </Container>
+      </section>
+
+      <section>
+        <Container>
+          <h2>Enjoying the training mattered most</h2>
+          <p className="cs-lead">Enjoying the training itself had the strongest link to being focused in the game.</p>
+          <div className="wide"><FlowModel /></div>
+          <p>
+            I tested six experiences that could create flow. Intrinsic motivation was the strongest one, with a path coefficient of 0.788. It means people enjoy the training itself. Clear goals had a negative link to flow. Maybe the training goals made the game feel like a medical task, but my data cannot prove this. In the model, flow was linked to a better attitude, and a better attitude was linked to wanting to keep using the system.
           </p>
-          <p className="ctar-p">
-            Two things the model doesn’t show. Intention was what people said right after one session, so it isn’t
-            evidence that anyone kept training. And with healthy participants and no follow-up, it says nothing about whether
-            training improved anyone’s swallowing.
+          <p>
+            I am careful with these numbers. They show which links were strong in this group. With more people, the numbers could change.
           </p>
         </Container>
       </section>
 
-      {/* 07 */}
       <section>
         <Container>
-          <h2>What participants told me</h2>
-          <p className="ctar-p">
-            The model showed that motivation mattered. The interviews explained why someone who enjoyed the session might
-            still not continue.
-          </p>
-          <div className="ctar-findings">
-            {findings.map((f, i) => (
-              <div key={f.title} className="ctar-finding">
-                <h3>
-                  <span aria-hidden="true">{i + 1}</span>
-                  {f.title}
-                </h3>
-                {f.quote && <Quote>{f.quote}</Quote>}
-                <dl className="ctar-finding-cols">
-                  <div>
-                    <dt>Evidence</dt>
-                    <dd>{f.evidence}</dd>
-                  </div>
-                  <div>
-                    <dt>What I think it means</dt>
-                    <dd>{f.meaning}</dd>
-                  </div>
-                  <div>
-                    <dt>Design implication</dt>
-                    <dd>{f.implication}</dd>
-                  </div>
-                </dl>
-              </div>
-            ))}
+          <h2>They liked it, but they would wait</h2>
+          <blockquote className="loud wide">
+            <p>&ldquo;I can see myself using it, but I’ll only use it when I really need it.&rdquo;</p>
+            <p>One of the 30 people who tried it</p>
+          </blockquote>
+          <div className="wide finds finds-plain">
+            {findings.map((f) => <Finding key={f.title} {...f} fixLabel="What I would do." />)}
           </div>
         </Container>
       </section>
 
-      {/* 08 */}
       <section>
         <Container>
-          <h2>How the research changed my thinking</h2>
-          <ul className="cs-cards">
-            {shifts.map((sh) => (
-              <li key={sh.title}>
-                <h3>{sh.title}</h3>
-                <p>{sh.after}</p>
-                <p className="cs-cards-foot"><span>I assumed</span>{sh.before}</p>
-              </li>
-            ))}
-          </ul>
-          <h3 className="ctar-h3">From evidence to design direction</h3>
-          <p className="ctar-note">These are recommendations from the study. I haven’t built or tested them.</p>
-          <dl className="cs-rows cs-rows-ruled">
-            {recommendations.map((r) => (
-              <div key={r.title}>
-                <dt>{r.title}</dt>
-                <dd>
-                  {r.rec}
-                  <small>What I saw: {r.evidence}</small>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
-      {/* 09 */}
-      <section>
-        <Container>
-          <h2>Outcomes and recognition</h2>
-          <div className="ctar-glance">
-            <div>
-              <h3>Paper</h3>
-              <p>Co-authored conference paper, presented at IEEE-ICASI 2025 in Tokyo, April 2025.</p>
-            </div>
-            <div>
-              <h3>Conference</h3>
-              <p>Presented at the Journal of Design 2024 conference, Taiwan.</p>
-            </div>
-            <div>
-              <h3>Lab project</h3>
-              <p>The broader lab project received an &ldquo;Excellent&rdquo; rating in a government-funded research evaluation.</p>
-            </div>
-            <div>
-              <h3>Deliverables</h3>
-              <p>The working prototype, the measurement model and questionnaire, and design guidelines for future preventive training systems.</p>
-            </div>
-          </div>
-          <p className="ctar-note ctar-glance-note">
-            These are research outcomes. The study didn’t measure adherence over time, clinical effect or product
-            adoption.
+          <h2>A better game was not the answer</h2>
+          <p className="cs-lead">The game helps when people are using it. To come back, they also need a reason to start, an easy setup and time in their day.</p>
+          <Rows rows={changes} />
+          <p>
+            The model said motivation was the most important. But in the interviews, people talked about the computer, the sensor and the game they had to set up first. I did not have this in my model. I used theory and planned the study carefully, but the design was still based on what I thought people need.
+          </p>
+          <p>
+            Now when I plan a study, I ask what people have to do before they can use the product, and who can help them. If I want to know whether people keep using something, I will plan to watch it over time.
           </p>
         </Container>
       </section>
 
-      {/* 10 */}
       <section>
         <Container>
-          <h2>Limitations and next steps</h2>
-          <p className="cs-lead">
-            Read these results as early signals from a small, healthy group, not as proof that the game keeps people
-            training.
-          </p>
-          <h3 className="ctar-h3">Limitations</h3>
-          <dl className="cs-rows cs-rows-ruled">
-            <div>
-              <dt>Who took part</dt>
-              <dd>
-                30 participants is below what a model this size calls for, so the coefficients are exploratory. Everyone
-                screened negative for swallowing difficulty, so the findings don’t extend to people with dysphagia.
-                Recruiting through community centers may also have drawn people who were already active and social.
-              </dd>
-            </div>
-            <div>
-              <dt>What I measured</dt>
-              <dd>Self-reported intention after one session, not behavior.</dd>
-            </div>
-            <div>
-              <dt>Who shaped the design</dt>
-              <dd>Therapists informed it, but no one with swallowing difficulty did.</dd>
-            </div>
-          </dl>
-          <h3 className="ctar-h3 ctar-h3-apart">Next steps</h3>
+          <h2>What 30 people can’t tell us</h2>
+          <p className="cs-lead">This was a small study with healthy people. The results are an early sign, and I need more research to be sure.</p>
+          <Rows rows={limits} />
+          <h3>Next steps</h3>
           <ol className="cs-numlist">
             {nextSteps.map((n, i) => (
-              <li key={n}>
-                <span aria-hidden="true">{i + 1}</span>
-                <div>{n}</div>
-              </li>
+              <li key={n}><span aria-hidden="true">{i + 1}</span><div>{n}</div></li>
             ))}
           </ol>
         </Container>
       </section>
 
-      {/* 11 */}
       <section>
         <Container>
-          <h2>Reflection</h2>
-          <p className="ctar-p">
-            The most useful moment in this project came when the interviews raised something the model had never
-            measured. The model said motivation mattered most. The interviews showed that motivation wasn’t enough if
-            training meant setting up a computer, a sensor and a game first. I had built a careful, theory-based system, and it still
-            reflected what I thought people needed.
-          </p>
-          <p className="ctar-p">
-            Now, when I plan a study, I ask early on what a person has to do before the product even starts, and who they
-            would ask for help. When the claim is about continued use, I plan to measure behavior over time, not only
-            intention after one session.
-          </p>
+          <h2>From thesis to a conference in Tokyo</h2>
+          <Rows rows={outcomes} />
         </Container>
       </section>
 
-      <section>
-        <Container>
-          <nav className="ctar-endnav" aria-label="More case studies">
-            <NextProject current="/work/ctar-training" />
-          </nav>
-        </Container>
-      </section>
+      <NextProject current={path} />
     </article>
   );
 }

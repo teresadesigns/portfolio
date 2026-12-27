@@ -1,114 +1,100 @@
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/container";
-import { PageHeader, Section } from "@/components/section";
 
 export const metadata = pageMetadata({
   path: "/about",
+  markdown: true,
   title: "About",
   description:
     "Teresa Yeh is a UX researcher and MS HCDE student at the University of Washington, focused on healthcare, behavior change, and long-term adoption.",
 });
 
+const skills = [
+  { label: "Research methods", text: "Mixed-methods research design, usability testing and moderation, user interviews, survey design, thematic analysis, accessibility audits, and statistical analysis with Spearman’s, Mann-Whitney U and SEM" },
+  { label: "Tools", text: "Atlas.ti, SmartPLS, Python and Excel for analysis and charts, Tableau, Figma" },
+  { label: "Domains", text: "Healthcare, behavior change, accessibility, aging and rehabilitation, assistive technology" },
+];
+
 export default function AboutPage() {
   return (
-    <Container size="wide" padded>
-      <PageHeader
-        title="About"
-      />
-
-      <Section label="Intro" num="01">
-        <div className="about-intro">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/about/teresa.jpg" alt="Portrait of Teresa Yeh" />
-          <div>
-            <p className="about-lead">
-            Hi, I’m Teresa. I’m a UX researcher focused on healthcare and behavior
-            change. I study why people do or don’t keep using things meant to help them.
-          </p>
-          <p className="about-p">
-            Sometimes the barrier is awareness or access. Sometimes, I’ve learned, it’s the
-            design itself.
-          </p>
+    <article className="case-study about" data-tone="blue">
+      <header className="top">
+        <div className="top-band">
+          <div className="top-in">
+            <div className="top-say">
+              <h1>Hi, I’m Teresa.</h1>
+              <div>
+                <p>
+                  I’m a UX researcher, and I work on healthcare and behavior change. I want to know why people keep using, or stop using, things that are made to help them.
+                </p>
+                <p>
+                  Sometimes people don’t know about it, or they cannot get it. And sometimes, I’ve learned, the problem is the design.
+                </p>
+              </div>
+            </div>
+            <div className="top-pic">
+              <div className="pic">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="pic-photo" src="/about/teresa.jpg" width={960} height={960} alt="Teresa Yeh smiling, with palm trees and water in the background" />
+              </div>
+            </div>
           </div>
         </div>
-      </Section>
-
-      <Section label="Journey" num="02">
-        <h2 className="sec-title">Why well-designed solutions go unused</h2>
-          <p className="about-p">
-            I trained in industrial design in Taiwan (B.Des &amp; M.Des, Tatung University),
-            where one question kept bothering me: why do so many well-designed solutions go
-            unused? Working across assistive technology, healthcare, and a
-            humanitarian toolkit for communities in Kenya, I kept seeing simpler
-            designs reach people because they accounted for budgets, supply chains and existing
-            workflows.
-          </p>
-          <p className="about-p">
-            That question became personal with my grandmother, a farmer’s wife who
-            learned to read as an adult and took painting classes in her later years. After my
-            grandfather passed, I watched her slowly withdraw, until Parkinson’s and dementia
-            took hold. By the time she could no longer remember my name, the window for
-            early intervention had long passed. Treatment existed. Knowing when and how to act was the hard part.
-          </p>
-          <p className="about-p">
-            My master’s thesis put that question to the test: I designed a biofeedback
-            swallowing-training prototype for older adults, grounded in Flow Theory and
-            speech-therapist interviews. The prototype worked as a research tool, but user
-            testing revealed the motivational logic was mine, not theirs. Older adults brought their own rhythms,
-            their own reasons, their own definitions of what mattered. I realized I needed
-            stronger research skills than industrial design had given me, which brought me to the M.S. in Human Centered Design &amp; Engineering at the
-            University of Washington.
-          </p>
-      </Section>
-
-      <Section label="Values & mindset" num="03">
-          <p className="about-p">
-            I’m drawn to problems with long-term consequences: health behavior, daily habits
-            and well-being. I look for the root cause before the solution, and for long-term use over novelty.
-          </p>
-      </Section>
-
-      <Section label="Skills & expertise" num="04">
-          <div style={{ marginTop: "var(--spacing-block)", display: "flex", flexDirection: "column", gap: "var(--spacing-block)" }}>
+        <div className="top-under">
+          <dl className="facts">
+            <div><dt>Now</dt><dd>MS in Human Centered Design &amp; Engineering, University of Washington, June 2027</dd></div>
+            <div><dt>Before</dt><dd>B.Des and M.Des in industrial design, Tatung University, Taiwan</dd></div>
+            <div><dt>Résumé</dt><dd><a href="/resume.pdf" target="_blank" rel="noopener">Open my résumé (PDF)</a></dd></div>
             <div>
-              <h3 className="about-h3">Research methods</h3>
-              <p className="about-p" style={{ marginTop: "6px" }}>
-                Mixed-methods research design · Usability testing &amp; moderation · User interviews ·
-                Survey design · Thematic analysis · Accessibility audits · Statistical analysis
-                (Spearman’s, Mann-Whitney U, SEM)
-              </p>
+              <dt>Contact</dt>
+              <dd>
+                <a href="mailto:teresa.yeh1999@gmail.com">teresa.yeh1999@gmail.com</a>
+                <br />
+                <a href="https://www.linkedin.com/in/teresa-yeh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </dd>
             </div>
-            <div>
-              <h3 className="about-h3">Tools</h3>
-              <p className="about-p" style={{ marginTop: "6px" }}>
-                Atlas.ti · NVivo · SmartPLS · Python &amp; Excel (analysis &amp; visualization) ·
-                Tableau · Figma
-              </p>
-            </div>
-            <div>
-              <h3 className="about-h3">Domains</h3>
-              <p className="about-p" style={{ marginTop: "6px" }}>
-                Healthcare · Behavior change · Accessibility · Aging &amp; rehabilitation ·
-                Assistive technology
-              </p>
-            </div>
-          </div>
-      </Section>
+          </dl>
+        </div>
+      </header>
 
-      <Section label="Resume" num="05">
-          <p className="about-p" style={{ marginTop: 0 }}>
-            Want the full details? Download my resume or connect with me on LinkedIn.
+      <section>
+        <Container>
+          <h2>Why do people not use good designs?</h2>
+          <p className="cs-lead">
+            I studied industrial design in Taiwan, and one question always bothered me. Why do people not use so many good designs?
           </p>
-          <div style={{ marginTop: "var(--spacing-block)", display: "flex", gap: "var(--spacing-block)", flexWrap: "wrap" }}>
-            <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-              Download resume (PDF)
-            </a>
-            <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="mailto:teresa.yeh1999@gmail.com">Email me</a>
-            <a className="sec-link" style={{ marginTop: 0, borderBottom: "none" }} href="https://www.linkedin.com/in/teresa-yeh" target="_blank" rel="noopener noreferrer">
-              View LinkedIn profile
-            </a>
-          </div>
-      </Section>
-    </Container>
+          <p>
+            I worked on assistive technology, healthcare and a humanitarian toolkit for communities in Kenya. I saw that simple designs often reached more people, because they fit the budget, the supplies and the way people already work.
+          </p>
+          <p>
+            This question became personal because of my grandmother. She was a farmer’s wife. She learned to read as an adult, and she took painting classes when she was older. After my grandfather passed away, I watched her slowly withdraw. Then she had Parkinson’s and dementia. When she could not remember my name anymore, it was already too late to help early. There was treatment. It was hard to know when to act and what to do.
+          </p>
+          <p>
+            In my master’s thesis, I designed a swallowing training game for older adults. I used Flow Theory and interviews with speech therapists. But when I tested it with people, I saw that the design was based on what I thought would motivate them. They had their own habits and their own reasons. I felt I needed to learn more about research, so I came to the University of Washington for the M.S. in Human Centered Design &amp; Engineering.
+          </p>
+        </Container>
+      </section>
+
+      <section>
+        <Container>
+          <h2>What I care about</h2>
+          <p className="cs-lead">I like to work on things that affect people for a long time, like health, daily habits and well-being.</p>
+          <p>
+            I try to find the real cause first. I care more about whether people can use something for a long time than whether it looks new.
+          </p>
+        </Container>
+      </section>
+
+      <section>
+        <Container>
+          <h2>What I can do</h2>
+          <dl className="cs-rows">
+            {skills.map((s) => (
+              <div key={s.label}><dt>{s.label}</dt><dd>{s.text}</dd></div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+    </article>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
-import { PageHeader, Section } from "@/components/section";
+import { PageHeader } from "@/components/section";
 
 export const metadata: Metadata = {
   title: "Thinking",
@@ -17,12 +17,7 @@ export default function ThinkingPage() {
         title="Thinking"
         lede="Writing about UX research, design, and human-centered systems."
       />
-      <Section label="Writing" num="01">
-        <h2 className="sec-title">Coming soon</h2>
-        <p className="sec-text" style={{ marginTop: "10px" }}>
-          My thoughts on trends, technology, design, and more.
-        </p>
-      </Section>
+      <p className="page-note">Coming soon.</p>
     </Container>
   );
 }
