@@ -104,7 +104,7 @@ function link(href: string, text: string) {
 function pieces(list: GalleryPiece[]) {
   return list
     .map((p) =>
-      [`## ${p.title}`, p.caption, `![${p.alt}](${absolute(p.src)})`, ...(p.details ?? []), p.link && link(p.link.href, p.link.label)]
+      [`## ${p.title}`, p.caption, `![${p.alt}](${absolute(p.src)})`, ...(p.details ?? []), ...(p.more ?? []).map((m) => `![${m.alt}](${absolute(m.src)})`), p.link && link(p.link.href, p.link.label)]
         .filter(Boolean)
         .join("\n\n"),
     )

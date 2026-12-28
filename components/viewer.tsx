@@ -18,6 +18,8 @@ export type GalleryPiece = Artwork & {
   caption: string;
   details?: string[];
   link?: { href: string; label: string };
+  /** The steps, details and photos under the story. */
+  more?: (Artwork & { says?: string })[];
 };
 
 export function ratioOf({ size, crop }: Artwork) {
@@ -87,6 +89,16 @@ export function useViewer(pieces: GalleryPiece[]) {
             {piece.link && <p><a href={piece.link.href} target="_blank" rel="noopener">{piece.link.label}</a></p>}
           </div>
         </div>
+        {piece.more && (
+          <div className="sheet-more">
+            {piece.more.map((art) => (
+              <figure key={art.src} style={{ "--ratio": ratioOf(art) } as CSSProperties}>
+                <GalleryImage art={art} />
+                {art.says && <figcaption>{art.says}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
       </div>
     </dialog>
   );

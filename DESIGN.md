@@ -110,6 +110,7 @@ The outline on the left uses the `short` name of each part. Aim for two or three
 - “Let’s connect” on the homepage is the one filled button on the site. Its words are 20px, with square corners, white on the blue ground and black on hover.
 - An email link also copies the address and says so, because without a mail app it does nothing.
 - The walls and the transition from a tile into its page take 300ms. Keep other interface transitions shorter.
+- An opened Playground piece shows one big picture with the story, then more pictures in rows of the same height (`more` in `lib/playground.ts`). Show the steps and the real result, like the printed T-shirts. No photos from other people, no characters from films, no faces of students.
 - The Playground row moves at 60px per second, one pixel a frame. A mouse or a finger on it and keyboard focus hold it. The arrows, the bar and a sideways swipe stop it. The Playground page has a Pause and Play button, and the homepage has none. It stands still for visitors who prefer reduced motion. Keep the static grid available.
 - Hovers are only for a real mouse, and reduced motion turns the movement off.
 

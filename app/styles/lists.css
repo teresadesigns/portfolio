@@ -135,6 +135,10 @@ html:has(.sheet[open]) { overflow: hidden; }
 .sheet-in p { margin-top: 16px; }
 .sheet-in h2 + p { text-wrap: balance; font-size: var(--title-s); font-weight: 500; line-height: 1.28; letter-spacing: -0.018em; }
 .sheet-in a { color: var(--accent); }
+/* More pictures of the piece, in rows of the same height. Nothing is cropped. */
+.sheet-more { display: flex; flex-wrap: wrap; gap: 32px var(--gap); padding-bottom: 96px; }
+.sheet-more figure { flex: calc(var(--ratio) * 10) 1 calc(var(--ratio) * 24%); max-width: calc(var(--ratio) * 600px); }
+.sheet-more figcaption { margin-top: 12px; font-size: var(--text-s); line-height: 1.4; color: var(--muted); text-wrap: balance; }
 
 @media (max-width: 1100px) {
   .rows a { grid-template-columns: 300px minmax(0, 1fr); gap: 16px 32px; }
@@ -150,11 +154,14 @@ html:has(.sheet[open]) { overflow: hidden; }
   .sheet-bar > div { gap: 20px; }
   .sheet-in { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 8px; }
   .sheet-in .art-frame { width: calc(58dvh * var(--ratio)); }
+  .sheet-more { gap: 24px 16px; padding-bottom: 64px; }
+  .sheet-more figure { flex-basis: calc(var(--ratio) * 36%); }
 }
 @media (max-width: 600px) {
   .play { flex: 1 1 100%; }
   .rows a { grid-template-columns: minmax(0, 1fr); padding: 24px 0 32px; }
   .rows-pic { grid-row: auto; aspect-ratio: 4 / 3; }
+  .sheet-more figure { flex-basis: calc(var(--ratio) * 56%); max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sheet, .sheet-bar button:active, .gallery-controls button:active, .ticker-nav button:active, .ticker-run button:active .art-frame, .rows a:active .rows-pic, .play:active .art-frame { transform: none; }

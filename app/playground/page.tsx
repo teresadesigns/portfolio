@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   markdown: true,
   title: "Playground",
   description:
-    "Design work by Teresa Yeh outside of research, with products for older adults, illustrations, packaging, a poster, color planning and app design.",
+    "Design work by Teresa Yeh outside of research, with products for older adults, illustrations, a T-shirt, packaging, color planning and app design.",
 });
 
 export default function PlaygroundPage() {
