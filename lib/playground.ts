@@ -1,4 +1,4 @@
-import type { GalleryPiece } from "@/components/gallery";
+import type { GalleryPiece } from "@/components/viewer";
 
 export const pieces: GalleryPiece[] = [
   {

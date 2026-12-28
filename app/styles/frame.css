@@ -15,7 +15,7 @@
 /* ---------- Footer ---------- */
 .foot { margin-top: var(--part); border-top: 1px solid var(--border); padding: 48px 0; color: var(--muted); font-size: var(--text-s); }
 .foot .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
-.foot svg { margin-bottom: 24px; color: var(--foreground); }
+.foot-home { display: block; width: fit-content; max-width: 100%; margin-bottom: 24px; color: var(--foreground); }
 .foot a { border: none; }
 .foot p + p { margin-top: 4px; }
 /* Work, About and Resume come first. */

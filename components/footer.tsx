@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LINKEDIN } from "@/lib/seo";
 import { Email } from "./email";
+import { HomeLink } from "./home-link";
 import { Signature } from "./signature";
 
 export function Footer() {
@@ -8,7 +9,7 @@ export function Footer() {
     <footer className="foot">
       <div className="wrap">
         <div>
-          <Signature width={190} />
+          <HomeLink className="foot-home"><Signature width={190} /></HomeLink>
           <p><Email /></p>
           <p><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></p>
         </div>

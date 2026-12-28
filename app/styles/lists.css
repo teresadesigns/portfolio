@@ -26,8 +26,8 @@
 .reads h3 { font-size: var(--title-xs); line-height: 1.3; overflow-wrap: anywhere; }
 .reads h3 a { border: none; }
 .reads p { margin-top: 4px; font-size: var(--text-s); color: var(--muted); }
-:is(.reads, .home-marks) blockquote { overflow-wrap: anywhere; padding-right: 0.25em; }
-:is(.reads, .home-marks) mark { margin-left: -0.2em; padding: 0.12em 0.2em; background: color-mix(in srgb, var(--mark) var(--mark-tint), var(--background)); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.reads blockquote { overflow-wrap: anywhere; padding-right: 0.25em; }
+.reads mark { margin-left: -0.2em; padding: 0.12em 0.2em; background: color-mix(in srgb, var(--mark) var(--mark-tint), var(--background)); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
 /* The ticker, grid and viewer share each artwork’s framing. */
 .art-frame { display: block; position: relative; overflow: hidden; aspect-ratio: var(--ratio); }

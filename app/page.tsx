@@ -1,20 +1,21 @@
-import { Gallery } from "@/components/gallery";
-import { pieces } from "@/lib/playground";
 import Link from "next/link";
 import { Arrow } from "@/components/arrow";
 import { Email } from "@/components/email";
+import { Gallery } from "@/components/gallery";
 import { Panel } from "@/components/panel";
 import { Picture } from "@/components/pictures";
 import { ProjectTitle } from "@/components/project-title";
 import { StickyTitle } from "@/components/sticky-title";
+import { Strip } from "@/components/strip";
 import { getFeatured } from "@/lib/curius";
+import { pieces } from "@/lib/playground";
 import { project, projects, type Project } from "@/lib/projects";
 import { essay } from "@/app/writing/voice-id/essay";
 import { pageMetadata, siteDescription, siteTitle } from "@/lib/seo";
 
 export const metadata = pageMetadata({ path: "/", title: siteTitle, description: siteDescription, ownImage: true });
 
-// Two highlights come from Curius, at most every 6 hours, like on the Reading page.
+// The highlights come from Curius, at most every 6 hours, like on the Reading page.
 export const revalidate = 21600;
 
 // What stands between people and the support they need, in the words of the people Teresa studied.
@@ -24,105 +25,102 @@ const walls = [
   { href: "/work/spendsense", says: "They feel guilty after they overspend.", name: "SpendSense", more: ", a\u00a0budgeting app" },
 ];
 
-function Tile({ project: p, quote }: { project: Project; quote?: { text: string; who: string } }) {
+/** A project. Its picture, its title, Teresa’s role and what came out of it line up with the project next to it. */
+function WorkItem({ project: p, note }: { project: Project; note?: string }) {
   const id = p.href.split("/").pop();
   return (
-    <article className={quote ? "tile tile-big" : "tile"} data-tone={p.tone}>
-      <Link href={p.href} aria-labelledby={`${id}-title`} aria-describedby={`${id}-more`}>
-        <Panel href={p.href}><div className="tile-panel">
-          <Picture href={p.href} sizes="(max-width: 860px) calc(100vw - 48px), 60vw" />
-          {quote && (
-            <blockquote>
-              <p>&ldquo;{quote.text}&rdquo;</p>
-              <footer>{quote.who}</footer>
-            </blockquote>
-          )}
-        </div></Panel>
-        <div className="tile-words">
-          <h3 id={`${id}-title`}><ProjectTitle title={p.title} /></h3>
-          <div id={`${id}-more`}>
-            <p className="tile-what">{p.what}</p>
-            <p>{p.line}</p>
+    <article className="work" data-tone={p.tone}>
+      <Link href={p.href} aria-labelledby={`${id}-title`} aria-describedby={`${id}-role ${id}-out`}>
+        <Panel href={p.href}>
+          <div className="work-pic">
+            <Picture href={p.href} sizes="(max-width: 860px) calc(100vw - 48px), 60vw" />
+            {note && <span>{note}</span>}
           </div>
-        </div>
+        </Panel>
+        <h3 id={`${id}-title`}><ProjectTitle title={p.title} /></h3>
+        <p id={`${id}-role`}>{p.what}</p>
+        <p id={`${id}-out`}>{p.line}</p>
       </Link>
     </article>
   );
 }
 
 export default async function Home() {
-  const [first, ...rest] = projects;
   const reading = await getFeatured();
   return (
-    <div className="wrap">
-      <section className="gap">
-        <h1 className="sr-only">Teresa Yeh studies what stands between people and the support they need.</h1>
-        <p className="gap-say" aria-hidden="true">Teresa Yeh studies what stands between</p>
-        <div className="gap-field">
-          <p className="gap-end" aria-hidden="true">people</p>
-          {walls.map((w) => (
-            <Link key={w.href} href={w.href} className="wall" data-tone={project(w.href).tone}>
-              <span>{w.says}</span>
-              <small>{w.name}<i>{w.more}</i></small>
-            </Link>
-          ))}
-          <p className="gap-end" aria-hidden="true">and the <strong>support</strong> they need.</p>
-        </div>
-        <div className="gap-foot">
-          <p>UX researcher in healthcare and behavior change</p>
-          <div>
-            <p>Looking for full-time UX research and human factors roles from June&nbsp;2027</p>
-            <p>MS in Human Centered Design &amp; Engineering, University of Washington</p>
+    <div className="home">
+      <div className="wrap">
+        <section className="gap">
+          <h1 className="sr-only">Teresa Yeh studies what stands between people and the support they need.</h1>
+          <p className="gap-say" aria-hidden="true">Teresa Yeh studies what stands between</p>
+          <div className="gap-field">
+            <p className="gap-end" aria-hidden="true">people</p>
+            {walls.map((w) => (
+              <Link key={w.href} href={w.href} className="wall" data-tone={project(w.href).tone}>
+                <span>{w.says}</span>
+                <small>{w.name}<i>{w.more}</i></small>
+              </Link>
+            ))}
+            <p className="gap-end" aria-hidden="true">and the <strong>support</strong> they need.</p>
           </div>
-        </div>
-      </section>
+          <div className="gap-foot">
+            <div>
+              <p>UX researcher in healthcare and behavior change</p>
+              <p>I do interviews, usability tests, surveys and statistics</p>
+            </div>
+            <div>
+              <p>Looking for full-time UX research and human factors roles from June&nbsp;2027</p>
+              <p>MS in Human Centered Design &amp; Engineering, University of Washington</p>
+            </div>
+          </div>
+        </section>
+      </div>
 
-      <section className="home-part" id="work" data-toc="Work">
+      <Strip />
+
+      <section className="wrap giant-part" id="work" data-toc="Work">
+        <h2 className="giant giant-work"><span>Work</span></h2>
         <StickyTitle>Work</StickyTitle>
         <div className="work-grid">
-          <Tile project={first} quote={{ text: "I might need a tech person or my kids to help me.", who: "One of the 30 people who tried the training. The photo is a stock photo." }} />
-          {rest.map((p) => <Tile key={p.href} project={p} />)}
+          {projects.map((p, i) => <WorkItem key={p.href} project={p} note={i === 0 ? "Stock photo" : undefined} />)}
         </div>
       </section>
 
-      <section className="home-part" id="thoughts" data-toc="Thoughts">
-        <Link href={essay.path} className="home-more">
-          <h2>Thoughts</h2>
-          <div className="home-essay">
-            <h3>{essay.title}</h3>
-            <div>
-              <p>{essay.hook}</p>
-              <p><span className="go">Read the essay <Arrow /></span></p>
-            </div>
-          </div>
-        </Link>
+      <section className="ground" id="thoughts" data-toc="Thoughts" data-tone="yellow">
+        <div className="wrap">
+          <h2 className="giant giant-think"><span>Thoughts</span></h2>
+          <Link href={essay.path} className="sheet-think" aria-labelledby="essay-title" aria-describedby="essay-hook">
+            <h3 id="essay-title">{essay.title}</h3>
+            <p id="essay-hook">{essay.hook}</p>
+            <p className="go">Read the essay <Arrow /></p>
+          </Link>
+        </div>
       </section>
 
-      <section className="home-part" id="playground" data-toc="Playground">
-        <h2><Link href="/playground">Playground</Link></h2>
+      <section className="roll" id="playground" data-toc="Playground">
+        <div className="wrap"><h2 className="giant giant-play"><span>Playground</span></h2></div>
         <Gallery pieces={pieces} preview />
-        <Link className="go" href="/playground">Explore all design work <Arrow /></Link>
+        <div className="wrap"><Link className="go" href="/playground">Explore all design work <Arrow /></Link></div>
       </section>
 
-      <section className="home-part" id="reading" data-toc="Reading">
-        <Link href="/reading" className="home-more">
-          <h2>Reading</h2>
-          {reading.length > 0 && (
-            <div className="home-marks">
-              {reading.map((r) => (
-                <div key={r.id}>
-                  <blockquote><mark>{r.marked}</mark></blockquote>
-                  <p>{r.title}</p>
-                  <p>{r.source}</p>
-                </div>
-              ))}
-            </div>
-          )}
-          <p><span className="go">Papers and articles I save, with the passages I highlighted <Arrow /></span></p>
-        </Link>
+      <section className="ground" id="reading" data-toc="Reading" data-tone="lilac">
+        <div className="wrap">
+          <h2 className="giant giant-read"><span>Reading</span></h2>
+          <Link href="/reading" className="marked">
+            {reading.map((r) => (
+              <figure key={r.id}>
+                <blockquote>{r.marked}</blockquote>
+                <figcaption>{r.title}, {r.source}</figcaption>
+              </figure>
+            ))}
+            <p className="go">Papers and articles I save, with the passages I highlighted <Arrow /></p>
+          </Link>
+        </div>
       </section>
 
-      <div className="hello" data-tone="blue">Still curious? <Email>Let’s connect <Arrow out /></Email></div>
+      <div className="hello" data-tone="blue">
+        <div className="wrap"><p>Still curious?</p> <Email>Let’s connect <Arrow out /></Email></div>
+      </div>
     </div>
   );
 }

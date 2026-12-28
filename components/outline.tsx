@@ -39,8 +39,8 @@ export function Outline() {
       // The last part is often too short to reach the top of the screen.
       const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
       setActive((atEnd ? parts.at(-1) : (parts.findLast((el) => top(el) <= 140) ?? parts[0]))?.id ?? "");
-      // Only between the colored top and the next project, so the lines never sit on a color.
-      const end = document.querySelector(".end");
+      // Only between the colored top and the next project or the blue end of the homepage, so the lines never sit on a dark color.
+      const end = document.querySelector(".end, .hello");
       setShown(parts.length > 1 && top(parts[0]) <= innerHeight * 0.45 && (!end || top(end) > innerHeight * 0.65));
     };
     const frame = requestAnimationFrame(() => {

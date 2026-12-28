@@ -2,39 +2,7 @@
 
 import { Arrow } from "@/components/arrow";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-
-type Artwork = {
-  src: string;
-  /** Width and height of the picture, so the page does not move while it loads. */
-  size: [number, number];
-  alt: string;
-  /** Visible rectangle in source pixels. The original render stays intact. */
-  crop?: [left: number, top: number, width: number, height: number];
-  filter?: string;
-};
-
-export type GalleryPiece = Artwork & {
-  thumbnail?: Artwork;
-  title: string;
-  caption: string;
-  details?: string[];
-  link?: { href: string; label: string };
-};
-
-function ratioOf({ size, crop }: Artwork) {
-  return crop ? crop[2] / crop[3] : size[0] / size[1];
-}
-
-function GalleryImage({ art, decorative }: { art: Artwork; decorative?: boolean }) {
-  const [width, height] = art.size;
-  const [x, y, w, h] = art.crop ?? [0, 0, width, height];
-  return (
-    <span className="art-frame" style={{ "--ratio": ratioOf(art) } as CSSProperties}>
-      <img src={art.src} width={width} height={height} alt={decorative ? "" : art.alt} loading="lazy"
-        style={{ width: `${100 * width / w}%`, left: `${-100 * x / w}%`, top: `${-100 * y / h}%`, filter: art.filter }} />
-    </span>
-  );
-}
+import { GalleryImage, ratioOf, useViewer, type GalleryPiece } from "@/components/viewer";
 
 export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; preview?: boolean }) {
   const [grid, setGrid] = useState(false);
@@ -48,17 +16,7 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
   const loop = useRef(0);
   /** Where the arrows are going, so quick clicks add up. */
   const goal = useRef({ x: 0, until: 0 });
-  const [at, setAt] = useState(0);
-  const sheet = useRef<HTMLDialogElement>(null);
-  const piece = pieces[at];
-
-  useEffect(() => {
-    const el = sheet.current;
-    if (!el?.open) return;
-    el.scrollTo(0, 0);
-    // The link that had the focus may be gone in the next piece, and then the arrow keys would stop.
-    if (!el.contains(document.activeElement)) el.focus();
-  }, [at]);
+  const { open, viewer } = useViewer(pieces);
 
   // Follow native swipes and automatic scrolling without rendering on every frame.
   useEffect(() => {
@@ -108,7 +66,7 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
     function advance(time: number) {
       if (!el) return;
       const hovering = mouse.matches && el.matches(":hover");
-      if (last && !held.current && !hovering && !el.matches(":has(:focus-visible, :active)") && !sheet.current?.open) {
+      if (last && !held.current && !hovering && !el.matches(":has(:focus-visible, :active)") && !document.querySelector(".sheet[open]")) {
         // One pixel a frame. A speed in between, like 40, leaves every third frame standing still.
         fraction += Math.min(time - last, 50) * 0.06;
         const pixels = Math.floor(fraction);
@@ -161,16 +119,6 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ left: to, behavior: still ? "instant" : "smooth" });
   }
-
-  const open = (i: number) => {
-    setAt(i);
-    sheet.current?.showModal();
-    sheet.current?.focus();
-    sheet.current?.scrollTo(0, 0);
-  };
-
-  const step = (d: number) => setAt((i) => (i + d + pieces.length) % pieces.length);
-  const close = () => sheet.current?.close();
 
   const toggle = (
     <button className="ticker-toggle" type="button" onClick={() => setPaused(!paused)}>
@@ -264,36 +212,7 @@ export function Gallery({ pieces, preview = false }: { pieces: GalleryPiece[]; p
         )}
       </div>
 
-      <dialog
-        ref={sheet}
-        className="sheet"
-        tabIndex={-1}
-        aria-label={piece.title}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") step(1);
-          if (e.key === "ArrowLeft") step(-1);
-        }}
-      >
-        <div className="wrap">
-          <div className="sheet-bar">
-            <p aria-live="polite">{at + 1} of {pieces.length}<span className="sr-only">, {piece.title}</span></p>
-            <div>
-              <button type="button" onClick={() => step(-1)}>Previous</button>
-              <button type="button" onClick={() => step(1)}>Next</button>
-              <button type="button" onClick={close}>Close</button>
-            </div>
-          </div>
-          <div className="sheet-in">
-            <GalleryImage key={piece.src} art={piece} />
-            <div>
-              <h2>{piece.title}</h2>
-              <p>{piece.caption}</p>
-              {piece.details?.map((d) => <p key={d}>{d}</p>)}
-              {piece.link && <p><a href={piece.link.href} target="_blank" rel="noopener">{piece.link.label}</a></p>}
-            </div>
-          </div>
-        </div>
-      </dialog>
+      {viewer}
     </>
   );
 }

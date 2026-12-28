@@ -1,6 +1,7 @@
 /* ---------- First screen ----------
    The drawing is the sentence. The walls stand on one line that goes from the people to the support. */
-.gap { --h: clamp(310px, 49vh, 440px); container-type: inline-size; }
+/* On a laptop the walls leave room for the dark strip at the end of the first screen. */
+.gap { --h: clamp(305px, calc(100svh - 456px), 440px); container-type: inline-size; }
 .gap-say, .gap-end { font-weight: 500; letter-spacing: -0.03em; }
 /* The line is as wide as the page at every size, so it never breaks. */
 .gap-say { font-size: 5.87cqw; line-height: 1; }
@@ -32,68 +33,110 @@
 
 .gap-foot { display: flex; justify-content: space-between; gap: 32px; margin-top: 24px; }
 .gap-foot p { text-wrap: pretty; }
-.gap-foot div { flex: none; text-align: right; }
+.gap-foot div:last-child { flex: none; text-align: right; }
+/* What Teresa is, and what Teresa looks for. Recruiters read these two first. */
+.gap-foot p:first-child { font-weight: 600; }
 
-/* ---------- Work: one big, then two by two ---------- */
-.home-part { margin-top: var(--part); }
-.home-part h2 { margin-bottom: 32px; font-size: var(--title-xl); line-height: 1.06; letter-spacing: -0.03em; transition: color 150ms ease; }
-/* The title “Work” stays at the top of the screen until the projects end, at its full size. The bar behind it is as
-   wide as the screen. Phones and tablets have less room, so there it gets smaller, by transform. */
-.stick { --edge: 12px; position: sticky; top: var(--edge); z-index: 10; pointer-events: none; }
-.stick::before { content: ""; position: absolute; inset: calc(-1 * var(--edge)) 0; z-index: -1; border-image: linear-gradient(var(--background) calc(100% - 1px), var(--border) 0) fill 0 / 0 / 0 100vw; opacity: 0; transition: opacity 150ms ease; }
-.stick span { display: inline-block; }
-.stick[data-stuck]::before { opacity: 1; pointer-events: auto; }
-#work a { scroll-margin-top: 104px; }
-@media (scripting: none) { .stick { position: static; } }
+/* ---------- The dark strip ----------
+   A narrow row about Teresa between the opening and the projects. It runs like the news at the bottom of a TV. */
+.strip { display: flex; align-items: center; min-height: 88px; overflow: hidden; margin-top: clamp(32px, 5vh, 56px); border: none; background: var(--dark); color: #fff; font-size: var(--title-xs); letter-spacing: -0.01em; }
+.strip-run { display: flex; flex: none; justify-content: space-around; min-width: 100%; animation: strip 90s linear infinite; }
+@keyframes strip { to { transform: translateX(-100%); } }
+.strip-item { display: flex; align-items: center; gap: 20px; flex: none; margin-right: 56px; white-space: nowrap; }
+.strip img { flex: none; width: auto; height: 88px; }
+.strip:focus-visible { outline: 3px solid var(--mark); outline-offset: -6px; }
+.strip:focus-visible .strip-run { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .strip:hover { color: var(--mark); }
+  .strip:hover .strip-run { animation-play-state: paused; }
+}
+/* It stands still, and people can push it sideways. */
+@media (prefers-reduced-motion: reduce) {
+  .strip { overflow-x: auto; }
+  .strip-run { animation: none; }
+  .strip-run[aria-hidden] { display: none; }
+}
 
-.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px var(--gap); }
+/* ---------- A giant name for every part ----------
+   Each part has its own ground. Work and Playground are white, Thoughts is yellow, Reading is lilac, and the end is
+   blue. The name is as wide as the page, and what belongs to it stands in front of its feet.
+   --fit is the size that fills the width. --w is the width of the page. */
+.home { --w: min(var(--width), 100vw - 2 * var(--side)); }
+.giant { container-type: inline-size; }
+.giant span { display: block; font-size: calc(var(--fit) * 1cqw); line-height: 0.697; letter-spacing: -0.055em; white-space: nowrap; text-indent: calc(var(--edge) * -1em); }
+.giant-work { --fit: 45.2; --edge: 0.02; color: var(--accent); }
+.giant-think { --fit: 26.9; --edge: 0.014; }
+.giant-play { --fit: 22.75; --edge: 0.075; }
+.giant-read { --fit: 31.9; --edge: 0.075; }
+.giant-work span { overflow: clip; height: 0.57em; }
+.giant-part { margin-top: clamp(40px, 5vw, 72px); }
+.ground { scroll-margin-top: 0; padding-block: clamp(48px, 6vw, 88px) clamp(56px, 6.6vw, 96px); background: var(--tone); color: var(--on); }
+.giant-part + .ground, .roll, .roll + .ground { margin-top: clamp(72px, 8.4vw, 120px); }
 
-.tile a { display: block; border: none; }
-.tile-panel { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tone); color: var(--on); transition: transform 160ms var(--ease-out); }
-.tile-words { margin-top: 16px; }
-.tile h3 { font-size: var(--title-s); transition: color 150ms ease; }
-.tile-words p { text-wrap: pretty; }
-.tile-what { margin-top: 8px; color: var(--muted); }
-.tile-words p + p { margin-top: 4px; }
-.tile a:active .tile-panel { transform: scale(0.985); }
-.tile a:hover { color: inherit; }
-@media (hover: hover) and (pointer: fine) { .tile a:hover h3 { color: var(--accent); } }
+/* The small name that stays at the top while people look at the projects */
+.stick { --bar: 56px; position: sticky; top: 0; z-index: 10; height: var(--bar); font-size: var(--title-s); font-weight: 500; line-height: var(--bar); letter-spacing: -0.02em; opacity: 0; pointer-events: none; transition: opacity 150ms ease; }
+.stick::before { content: ""; position: absolute; inset: 0; z-index: -1; border-image: linear-gradient(var(--background) calc(100% - 1px), var(--border) 0) fill 0 / 0 / 0 100vw; }
+.stick[data-stuck] { opacity: 1; }
+.stick + * { margin-top: -56px; }
 
-.tile-big { grid-column: 1 / -1; }
-.tile-big .tile-panel { display: grid; grid-template-columns: 7fr 5fr; aspect-ratio: auto; min-height: 520px; }
-.tile-big .pic { position: relative; }
-.tile-big blockquote { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 32px; }
-.tile-big blockquote p { font-size: var(--title-l); font-weight: 500; letter-spacing: -0.03em; line-height: 1.06; text-wrap: balance; }
-.tile-big blockquote footer { font-size: var(--text-s); text-wrap: balance; }
-.tile-big .tile-words { display: grid; grid-template-columns: 7fr 5fr; align-items: first baseline; }
-.tile-big h3 { padding-right: 32px; font-size: var(--title-m); letter-spacing: -0.028em; }
-.tile-big .tile-words > div { padding-left: 32px; }
-.tile-big .tile-what { margin-top: 0; }
+/* Work. Pictures, titles, roles and results stand on the same lines. */
+.work-grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.work, .work > a { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.work { grid-column: span 4; margin-bottom: 64px; }
+.work:nth-child(1) { grid-column: span 7; }
+.work:nth-child(2) { grid-column: span 5; }
+@media (min-width: 861px) { .work:nth-child(n + 3) { margin-bottom: 0; } }
+.work > a { border: none; scroll-margin-top: 80px; }
+.work > a:hover { color: inherit; }
+.work-pic { position: relative; overflow: hidden; height: 340px; background: var(--tone); color: var(--on); transition: transform 160ms var(--ease-out); }
+.work:nth-child(-n + 2) .work-pic { height: 520px; }
+.work-pic > span { position: absolute; right: 16px; bottom: 12px; font-size: 14px; }
+.work-pic :is(.pic-pair, .pic-phones) { margin-block: auto; padding-top: 0; }
+.work-pic .pic-phones { align-items: center; }
+.work-pic .pic-phones img { margin-top: 0; }
+.work-pic .pic-pair figcaption { font-size: var(--text-s); }
+.work h3 { margin-top: 20px; font-size: var(--title-s); line-height: 1.15; transition: color 150ms ease; }
+.work h3 ~ p { max-width: 34em; margin-top: 8px; font-size: var(--text-s); }
+/* The role comes first, then what came out of it. */
+.work h3 + p { font-weight: 600; line-height: 1.4; }
+.work > a:active .work-pic { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) { .work > a:hover h3 { color: var(--accent); } }
 
-/* ---------- Playground, reading and hello ---------- */
-#playground h2 a, #playground > .go { border: none; }
-#playground > .go { display: inline-block; margin-top: 8px; }
-.home-more { display: block; border: none; }
-.home-more:hover { color: inherit; }
-.home-more > p { margin-top: 24px; }
-/* The words that say it is a link */
+/* White paper in front of the names on a color. It stays white in dark mode, like the colors. */
+.sheet-think, .marked figure { position: relative; background: #fff; color: var(--ink); }
+.sheet-think { display: block; width: 50%; margin: calc(var(--w) * -0.05) 0 0 auto; padding: 36px; border: none; }
+.sheet-think h3 { font-size: var(--title-m); letter-spacing: -0.03em; transition: color 150ms ease; }
+.sheet-think p { margin-top: 16px; }
+.marked { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: calc(var(--w) * -0.054); border: none; }
+.marked figure { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 32px; }
+.marked blockquote { font-size: var(--title-s); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; transition: color 150ms ease; }
+.marked figcaption { font-size: var(--text-s); color: #525252; }
+.marked .go { grid-column: 1 / -1; margin-top: 8px; color: inherit; }
 .go { font-weight: 500; color: var(--accent); }
-@media (hover: hover) and (pointer: fine) { .home-more:hover h2 { color: var(--accent); } }
+.sheet-think .go { color: var(--pen); }
+.sheet-think:hover, .marked:hover { color: inherit; }
+.sheet-think:hover { color: var(--ink); }
+.ground a:focus-visible { outline-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .sheet-think:hover h3, .marked:hover blockquote { color: var(--pen); } }
 
-.home-essay { display: grid; grid-template-columns: 1fr 1fr; gap: 16px var(--gap); align-items: first baseline; }
-.home-essay h3 { max-width: 14em; font-size: var(--title-m); letter-spacing: -0.028em; }
-.home-essay p { max-width: 34em; }
-.home-essay p + p { margin-top: 16px; }
+/* Playground rolls from edge to edge, in front of the tails of its name. Half of the tails show, or the y looks like a v. */
+.roll .gallery { position: relative; margin-top: calc(var(--w) * 0.025); }
+.roll .ticker-run .art-frame { height: clamp(190px, 27vw, 360px); }
+.roll .ticker-run button .ticker-name.ticker-name { left: 16px; }
+.roll .ticker-nav { width: var(--w); margin-inline: auto; }
+.roll .go { display: inline-block; margin-top: 8px; border: none; }
 
-.home-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 32px var(--gap); }
-.home-marks blockquote { text-wrap: balance; font-size: var(--title-s); font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; }
-.home-marks p { margin-top: 12px; }
-.home-marks p + p { margin-top: 0; font-size: var(--text-s); color: var(--muted); }
-
-/* The one button on the page, so people find it. */
-.hello { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: var(--part); font-size: var(--title-xs); letter-spacing: -0.015em; }
-.hello a { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; border: none; background: var(--tone); color: var(--on); font-weight: 600; line-height: 1.2; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .hello a:hover { background: var(--foreground); color: var(--background); } }
+/* The end, one blue ground for the last question and the footer */
+.hello { background: var(--tone); color: var(--on); }
+.hello .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-block: clamp(56px, 6vw, 80px) 8px; }
+.hello p { font-size: var(--title-xl); font-weight: 500; line-height: 1.06; letter-spacing: -0.035em; }
+.hello a { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; border: none; background: #fff; color: var(--ink); font-size: var(--title-xs); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .hello a:hover { background: var(--ink); color: #fff; } }
+.hello a:focus-visible { outline-color: #fff; }
+main:has(.home) + .foot { margin-top: 0; border: none; background: var(--pen); color: #fff; }
+main:has(.home) + .foot :is(a, li:nth-child(-n + 3) a) { color: #fff; }
+main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
+@media (hover: hover) and (pointer: fine) { main:has(.home) + .foot :is(a, li:nth-child(-n + 3) a):hover { color: var(--mark); } }
 @media (prefers-reduced-motion: no-preference) { .hello a:active { transform: scale(0.97); } }
 /* It keeps its room when it is empty, so the footer does not move. */
 .email-says { flex-basis: 100%; min-height: 24px; font-size: var(--text-s); line-height: 24px; letter-spacing: 0; }
@@ -109,30 +152,29 @@
   .gap-end strong { font-size: min(11cqw, 66px); font-weight: 600; }
   .wall span { font-size: clamp(13px, 4.1vw, 26px); }
   .wall small { font-size: clamp(12px, 3.5vw, 16px); line-height: 1.2; }
-  .gap-foot, .gap-foot div { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+  .gap-foot, .gap-foot div, .gap-foot div:last-child { display: flex; flex-direction: column; gap: 8px; text-align: left; }
 
-  .work-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .stick { --bar: 48px; --small: 0.6; --edge: 0px; }
-  .stick::before { bottom: auto; height: var(--bar); }
-  .stick span { transform-origin: 0 0; transition: transform 200ms var(--ease-out); }
-  .stick[data-stuck] span { transform: translateY(calc((var(--bar) - 1.06em * var(--small)) / 2)) scale(var(--small)); }
-  .home-part h2 { margin-bottom: 24px; font-size: clamp(36px, 7.5vw, 48px); }
-  .tile-big .tile-panel, .tile-big .tile-words { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .tile-big .pic { aspect-ratio: 3 / 2; }
-  .tile-big blockquote { gap: 24px; padding: 24px; }
-  .tile-big h3 { padding: 0; }
-  .tile-big .tile-words > div { margin-top: 8px; padding: 0; }
-  .home-marks, .home-essay { grid-template-columns: minmax(0, 1fr); }
-}
-/* Tablets have room for two projects in a row. */
-@media (min-width: 721px) and (max-width: 860px) {
-  .work-grid { grid-template-columns: 1fr 1fr; gap: 48px var(--gap); }
+  .strip { font-size: var(--text); min-height: 72px; }
+  .strip img { height: 72px; }
+  .strip-item { gap: 16px; margin-right: 32px; }
+  .work { margin-bottom: 56px; }
+  .work, .work:nth-child(-n + 2) { grid-column: span 6; }
+  .work-pic, .work:nth-child(-n + 2) .work-pic { height: auto; aspect-ratio: 1.1; }
+  .work:nth-child(1) { grid-column: 1 / -1; }
+  .work:nth-child(1) .work-pic { aspect-ratio: 1.6; }
+  .sheet-think { width: 66%; }
 }
 @media (max-width: 600px) {
   .gap-field { column-gap: 8px; }
   .wall { padding: 8px; }
   .wall small i { display: none; }
+  .stick { --bar: 48px; }
+  .stick + * { margin-top: -48px; }
+  .work, .work:nth-child(-n + 2) { grid-column: 1 / -1; }
+  .work { margin-bottom: 48px; }
+  .work-pic, .work:nth-child(-n + 2) .work-pic { aspect-ratio: 1.15; }
+  .sheet-think { width: auto; padding: 24px; }
+  .marked { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .marked figure { padding: 24px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tile a:active .tile-panel { transform: none; }
-}
+@media (prefers-reduced-motion: reduce) { .work > a:active .work-pic { transform: none; } }

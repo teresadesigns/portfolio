@@ -8,6 +8,25 @@ Teresa studies what stands between people and the support they need. The site sh
 
 About shares the thesis blue. Reading uses yellow for years and highlights.
 
+## The homepage
+
+The styles are in `app/styles/home.css`. Every part after the opening has a giant name as wide as the page, and its own ground. Teresa chose this from a drawing.
+
+| Part | Ground | In front of the name |
+| --- | --- | --- |
+| Work | page | the five projects in an even grid |
+| Thoughts | yellow | one white paper with the essay |
+| Playground | page | the rolling row, from edge to edge |
+| Reading | lilac | two white papers with passages Teresa highlighted |
+| The end and the footer | pen blue | “Still curious?” and “Let’s connect” |
+
+- What belongs to a name stands in front of its feet, and the word must still be easy to read. Half of the tails in “Playground” show, or the y looks like a v.
+- The yellow, lilac and blue grounds and the white papers stay the same in dark mode.
+- In Work, pictures in a row have the same height, and titles, roles and results start on the same lines. No tiles of different heights. Teresa tried a mosaic with round tiles and found it too messy.
+- Under a project comes the title, then Teresa’s role with the method and the number of people in bold, then what came out of it. Recruiters look for the role first.
+- The dark strip under the opening is about Teresa as a person, with small photos and short sentences. Every sentence is also on About or in a project. To add a photo, put a 264px high picture in `public/strip/` and a line in `components/strip.tsx`.
+- The signature in the footer goes to the homepage, on every page.
+
 ## Color
 
 | Project | Name | Panel | Text on it |
@@ -86,8 +105,9 @@ The outline on the left uses the `short` name of each part. Aim for two or three
 
 - A hover changes a color in 150ms. Pictures never move on hover. The walls on the homepage are the one exception, they come down when the mouse is on them.
 - A press gives a little (`scale(0.985)` for pictures, `0.97` for buttons) in 160ms.
-- “Work” on the homepage stays at the top of the screen until the projects end. The other titles scroll away. It keeps its size on desktop. On phones and tablets it gets smaller by `transform`, so nothing under it moves.
-- “Let’s connect” on the homepage is the one filled button on the site. Its words are 20px, square corners, and black on hover.
+- When the giant “Work” is gone, a small “Work” stays at the top of the screen until the projects end. The other names scroll away.
+- The dark strip moves at about 48px per second. It stops under a mouse and for the keyboard, and opens About. With reduced motion it stands still and people can push it sideways.
+- “Let’s connect” on the homepage is the one filled button on the site. Its words are 20px, with square corners, white on the blue ground and black on hover.
 - An email link also copies the address and says so, because without a mail app it does nothing.
 - The walls and the transition from a tile into its page take 300ms. Keep other interface transitions shorter.
 - The Playground row moves at 60px per second, one pixel a frame. A mouse or a finger on it and keyboard focus hold it. The arrows, the bar and a sideways swipe stop it. The Playground page has a Pause and Play button, and the homepage has none. It stands still for visitors who prefer reduced motion. Keep the static grid available.

@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ReactNode } from "react";
-import type { GalleryPiece } from "@/components/gallery";
+import type { GalleryPiece } from "@/components/viewer";
 import { siteUrl } from "@/lib/seo";
 
 // Turns a page component into Markdown for AI tools, by walking the same React elements the site renders.
