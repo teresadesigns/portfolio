@@ -1,13 +1,13 @@
 /* ---------- First screen ----------
    The drawing is the sentence. The walls stand on one line that goes from the people to the support. */
-/* On a laptop the walls leave room for the dark strip at the end of the first screen. */
-.gap { --h: clamp(305px, calc(100svh - 456px), 440px); container-type: inline-size; }
+/* The walls are lower than they could be, so there is white around them. The dark strip comes after the first screen. */
+.gap { --h: clamp(280px, calc(100svh - 540px), 400px); padding-top: 32px; container-type: inline-size; }
 .gap-say, .gap-end { font-weight: 500; letter-spacing: -0.03em; }
 /* The line is as wide as the page at every size, so it never breaks. */
 .gap-say { font-size: 5.87cqw; line-height: 1; }
 @media (min-width: 861px) { .gap-say { white-space: nowrap; } }
 .gap-end strong { font-weight: inherit; }
-.gap-field { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto; grid-template-rows: var(--h) 4px; align-items: end; column-gap: 16px; margin-top: clamp(24px, 4vh, 48px); }
+.gap-field { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto; grid-template-rows: var(--h) 4px; align-items: end; column-gap: 16px; margin-top: 80px; }
 .gap-field::after { content: ""; grid-area: 2 / 1 / 3 / -1; height: 100%; background: var(--foreground); }
 .gap-end { padding-bottom: 16px; font-size: min(50px, 4cqw); line-height: 1.02; }
 .gap-end:first-child { margin-right: 16px; }
@@ -31,7 +31,7 @@
 }
 @media (hover: none) and (prefers-reduced-motion: no-preference) { .wall:active::before { transform: scaleY(0.985); transition-duration: 160ms; } }
 
-.gap-foot { display: flex; justify-content: space-between; gap: 32px; margin-top: 24px; }
+.gap-foot { display: flex; justify-content: space-between; gap: 32px; margin-top: 48px; }
 .gap-foot p { text-wrap: pretty; }
 .gap-foot div:last-child { flex: none; text-align: right; }
 /* What Teresa is, and what Teresa looks for. Recruiters read these two first. */
@@ -39,7 +39,7 @@
 
 /* ---------- The dark strip ----------
    A narrow row about Teresa between the opening and the projects. It runs like the news at the bottom of a TV. */
-.strip { display: flex; align-items: center; min-height: 88px; overflow: hidden; margin-top: clamp(32px, 5vh, 56px); border: none; background: var(--dark); color: #fff; font-size: var(--title-xs); letter-spacing: -0.01em; }
+.strip { display: flex; align-items: center; min-height: 88px; overflow: hidden; margin-top: 128px; border: none; background: var(--dark); color: #fff; font-size: var(--title-xs); letter-spacing: -0.01em; }
 .strip-run { display: flex; flex: none; justify-content: space-around; min-width: 100%; animation: strip 90s linear infinite; }
 @keyframes strip { to { transform: translateX(-100%); } }
 .strip-item { display: flex; align-items: center; gap: 20px; flex: none; margin-right: 56px; white-space: nowrap; }
@@ -60,8 +60,8 @@
 /* ---------- A giant name for every part ----------
    Each part has its own ground. Work and Playground are white, Thoughts is yellow, Reading is lilac, and the end is
    blue. The name is as wide as the page, and what belongs to it stands in front of its feet.
-   --fit is the size that fills the width. --w is the width of the page. */
-.home { --w: min(var(--width), 100vw - 2 * var(--side)); }
+   --fit is the size that fills the width. --w is the width of the page. --air is the empty room around every part. */
+.home { --w: min(var(--width), 100vw - 2 * var(--side)); --air: clamp(128px, 12.2vw, 176px); }
 .giant { container-type: inline-size; }
 .giant span { display: block; font-size: calc(var(--fit) * 1cqw); line-height: 0.697; letter-spacing: -0.055em; white-space: nowrap; text-indent: calc(var(--edge) * -1em); }
 .giant-work { --fit: 45.2; --edge: 0.02; color: var(--accent); }
@@ -69,9 +69,9 @@
 .giant-play { --fit: 22.75; --edge: 0.075; }
 .giant-read { --fit: 31.9; --edge: 0.075; }
 .giant-work span { overflow: clip; height: 0.57em; }
-.giant-part { margin-top: clamp(40px, 5vw, 72px); }
-.ground { scroll-margin-top: 0; padding-block: clamp(48px, 6vw, 88px) clamp(56px, 6.6vw, 96px); background: var(--tone); color: var(--on); }
-.giant-part + .ground, .roll, .roll + .ground { margin-top: clamp(72px, 8.4vw, 120px); }
+.giant-part { margin-top: var(--air); }
+.ground { scroll-margin-top: 0; padding-block: calc(var(--air) - 16px) var(--air); background: var(--tone); color: var(--on); }
+.giant-part + .ground, .roll, .roll + .ground { margin-top: calc(var(--air) + 24px); }
 
 /* The small name that stays at the top while people look at the projects */
 .stick { --bar: 56px; position: sticky; top: 0; z-index: 10; height: var(--bar); font-size: var(--title-s); font-weight: 500; line-height: var(--bar); letter-spacing: -0.02em; opacity: 0; pointer-events: none; transition: opacity 150ms ease; }
@@ -80,9 +80,9 @@
 .stick + * { margin-top: -56px; }
 
 /* Work. Pictures, titles, roles and results stand on the same lines. */
-.work-grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.work-grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(24px, 2.8vw, 40px); }
 .work, .work > a { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-.work { grid-column: span 4; margin-bottom: 64px; }
+.work { grid-column: span 4; margin-bottom: 136px; }
 .work:nth-child(1) { grid-column: span 7; }
 .work:nth-child(2) { grid-column: span 5; }
 @media (min-width: 861px) { .work:nth-child(n + 3) { margin-bottom: 0; } }
@@ -95,8 +95,8 @@
 .work-pic .pic-phones { align-items: center; }
 .work-pic .pic-phones img { margin-top: 0; }
 .work-pic .pic-pair figcaption { font-size: var(--text-s); }
-.work h3 { margin-top: 20px; font-size: var(--title-s); line-height: 1.15; transition: color 150ms ease; }
-.work h3 ~ p { max-width: 34em; margin-top: 8px; font-size: var(--text-s); }
+.work h3 { margin-top: 28px; font-size: var(--title-s); line-height: 1.15; transition: color 150ms ease; }
+.work h3 ~ p { max-width: 34em; margin-top: 12px; font-size: var(--text-s); }
 /* The role comes first, then what came out of it. */
 .work h3 + p { font-weight: 600; line-height: 1.4; }
 .work > a:active .work-pic { transform: scale(0.985); }
@@ -104,17 +104,17 @@
 
 /* White paper in front of the names on a color. It stays white in dark mode, like the colors. */
 .sheet-think, .marked figure { position: relative; background: #fff; color: var(--ink); }
-.sheet-think { display: block; width: 50%; margin: calc(var(--w) * -0.05) 0 0 auto; padding: 36px; border: none; }
+.sheet-think { display: block; width: 50%; margin: calc(var(--w) * -0.05) 0 0 auto; padding: clamp(36px, 3.9vw, 56px); border: none; }
 .sheet-think h3 { font-size: var(--title-m); letter-spacing: -0.03em; transition: color 150ms ease; }
-.sheet-think p { margin-top: 16px; }
-.sheet-think .sub { margin-top: 8px; font-size: var(--title-xs); line-height: 1.3; color: #525252; text-wrap: balance; }
+.sheet-think p { margin-top: 24px; }
+.sheet-think .sub { margin-top: 12px; font-size: var(--title-xs); line-height: 1.3; color: #525252; text-wrap: balance; }
 .sheet-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; }
 .sheet-foot #essay-minutes { font-size: var(--text-s); color: #525252; }
-.marked { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: calc(var(--w) * -0.054); border: none; }
-.marked figure { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 32px; }
+.marked { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 2.8vw, 40px); margin-top: calc(var(--w) * -0.054); border: none; }
+.marked figure { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: clamp(32px, 3.4vw, 48px); }
 .marked blockquote { font-size: var(--title-s); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; transition: color 150ms ease; }
 .marked figcaption { font-size: var(--text-s); color: #525252; }
-.marked .go { grid-column: 1 / -1; margin-top: 8px; color: inherit; }
+.marked .go { grid-column: 1 / -1; margin-top: 24px; color: inherit; }
 .go { font-weight: 500; color: var(--accent); }
 .sheet-think .go { color: var(--pen); }
 .sheet-think:hover, .marked:hover { color: inherit; }
@@ -127,11 +127,11 @@
 .roll .ticker-run .art-frame { height: clamp(190px, 27vw, 360px); }
 .roll .ticker-run button .ticker-name.ticker-name { left: 16px; }
 .roll .ticker-nav { width: var(--w); margin-inline: auto; }
-.roll .go { display: inline-block; margin-top: 8px; border: none; }
+.roll .go { display: inline-block; margin-top: 32px; border: none; }
 
 /* The end, one blue ground for the last question and the footer */
 .hello { background: var(--tone); color: var(--on); }
-.hello .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-block: clamp(56px, 6vw, 80px) 8px; }
+.hello .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-block: calc(var(--air) - 16px) 72px; }
 .hello p { font-size: var(--title-xl); font-weight: 500; line-height: 1.06; letter-spacing: -0.035em; }
 .hello a { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; border: none; background: #fff; color: var(--ink); font-size: var(--title-xs); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .hello a:hover { background: var(--ink); color: #fff; } }
@@ -146,7 +146,8 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
 
 @media (max-width: 860px) {
   /* The same drawing, smaller. The words that stood beside the walls go above and below them. */
-  .gap { --h: clamp(192px, 43vw, 300px); }
+  .home { --air: 104px; }
+  .gap { --h: clamp(192px, 43vw, 300px); padding-top: 0; }
   .gap-say { font-size: min(8.6cqw, 52px); line-height: 1.04; text-wrap: balance; }
   .gap-field { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto var(--h) 4px auto; margin-top: 0; }
   .gap-field::after { grid-row: 3; }
@@ -156,11 +157,12 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
   .wall span { font-size: clamp(13px, 4.1vw, 26px); }
   .wall small { font-size: clamp(12px, 3.5vw, 16px); line-height: 1.2; }
   .gap-foot, .gap-foot div, .gap-foot div:last-child { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+  .gap-foot { margin-top: 40px; }
 
-  .strip { font-size: var(--text); min-height: 72px; }
+  .strip { font-size: var(--text); min-height: 72px; margin-top: 72px; }
   .strip img { height: 72px; }
   .strip-item { gap: 16px; margin-right: 32px; }
-  .work { margin-bottom: 56px; }
+  .work { margin-bottom: 88px; }
   .work, .work:nth-child(-n + 2) { grid-column: span 6; }
   .work-pic, .work:nth-child(-n + 2) .work-pic { height: auto; aspect-ratio: 1.1; }
   .work:nth-child(1) { grid-column: 1 / -1; }
@@ -174,10 +176,12 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
   .stick { --bar: 48px; }
   .stick + * { margin-top: -48px; }
   .work, .work:nth-child(-n + 2) { grid-column: 1 / -1; }
-  .work { margin-bottom: 48px; }
   .work-pic, .work:nth-child(-n + 2) .work-pic { aspect-ratio: 1.15; }
   .sheet-think { width: auto; padding: 24px; }
+  .sheet-think p { margin-top: 16px; }
   .marked { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .marked figure { padding: 24px; }
+  .marked figure { gap: 24px; padding: 24px; }
+  .hello .wrap { padding-bottom: 40px; }
 }
+@media (max-width: 360px) { .work-pic .pic-pair figcaption { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .work > a:active .work-pic { transform: none; } }

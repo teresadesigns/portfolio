@@ -24,6 +24,7 @@ The styles are in `app/styles/home.css`. Every part after the opening has a gian
 - The yellow, lilac and blue grounds and the white papers stay the same in dark mode.
 - In Work, pictures in a row have the same height, and titles, roles and results start on the same lines. No tiles of different heights. Teresa tried a mosaic with round tiles and found it too messy.
 - Under a project comes the title, then Teresa’s role with the method and the number of people in bold, then what came out of it. Recruiters look for the role first.
+- Every part has a lot of empty room around it, `--air` in `home.css`, 128 to 176px on a computer and 104px on a phone. Teresa wants the page calm, not like a shop. The dark strip starts just below the first screen.
 - The dark strip under the opening is about Teresa as a person, with small photos and short sentences. Every sentence is also on About or in a project. To add a photo, put a 264px high picture in `public/strip/` and a line in `components/strip.tsx`.
 - The signature in the footer goes to the homepage, on every page.
 
