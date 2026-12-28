@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 
 type Item = { id: string; text: string };
@@ -27,6 +27,9 @@ export function Outline() {
   const [items, setItems] = useState<Item[]>([]);
   const [active, setActive] = useState("");
   const [shown, setShown] = useState(false);
+
+  // Next keeps a small scroll when it opens a page, and then the top bar is cut.
+  useLayoutEffect(() => { if (window.scrollY < 100) window.scrollTo(0, 0); }, [pathname]);
 
   useEffect(() => {
     const parts = Array.from(document.querySelectorAll<HTMLElement>("main [data-toc][id]"));

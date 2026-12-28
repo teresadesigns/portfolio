@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
 });
 
 const skills = [
-  { title: "Research methods", body: "Mixed-methods research design, usability testing and moderation, user interviews, survey design, thematic analysis, accessibility audits, and statistical analysis with Spearman’s correlation, the Mann‑Whitney U test and PLS‑SEM" },
+  { title: "Research methods", body: "Mixed-methods research design, usability testing and moderation, user interviews, survey design, thematic analysis, and statistical analysis with Spearman’s correlation, the Mann‑Whitney U test, the Kruskal‑Wallis H test and PLS‑SEM" },
   { title: "Tools", body: "Atlas.ti, SmartPLS, Python and Excel for analysis and charts, Tableau, Figma" },
   { title: "Domains", body: "Healthcare, human factors, behavior change, accessibility, aging and rehabilitation, assistive technology" },
   { title: "More projects", body: "A survey study on cultural values and disability identity with 37 people, a home training system for people with COPD with a team of 7, and an internship at CRE8 Design in Taipei. They are on my resume." },
@@ -36,7 +36,7 @@ export default function AboutPage() {
             </div>
             <div className="top-pic">
               <div className="pic">
-                <img className="pic-photo" src="/about/teresa.webp?v=portrait" width={1254} height={1254} fetchPriority="high" alt="Teresa Yeh smiling, with palm trees and water in the background" />
+                <img className="pic-photo" src="/about/teresa.webp?v=portrait" width={1216} height={1216} fetchPriority="high" alt="Teresa Yeh smiling, with palm trees and water in the background" />
               </div>
             </div>
           </div>

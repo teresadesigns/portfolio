@@ -75,12 +75,12 @@ h3 + .pattern { margin-top: 12px; }
   .demo-hint { bottom: 16px; font-size: var(--text-s); }
   .demo-side { padding: 24px 0; }
   .demo-set { min-height: 24px; }
+  .demo-set label { min-height: 44px; }
   .demo-tracks { --lane: 88px; }
   .demo-tracks li { font-size: var(--text-s); }
 }
 @media (max-width: 560px) {
   .demo-set { gap: 0 24px; min-height: 88px; }
-  .demo-set label { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

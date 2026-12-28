@@ -30,7 +30,7 @@
   --title-xl: clamp(36px, 4.3vw, 58px);
   --title-xxl: clamp(40px, 5.3vw, 73px);
 
-  /* Space. Everything else uses 4, 8, 12, 16, 24, 32, 48 or 64. */
+  /* Space. Everything else uses 4, 8, 12, 16, 20, 24, 32, 48 or 64. */
   --width: 1240px;
   --side: 24px;
   --gap: 24px;

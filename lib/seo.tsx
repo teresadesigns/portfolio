@@ -115,3 +115,25 @@ export function CaseStudyJsonLd({ href }: { href: string }) {
     />
   );
 }
+
+/** An essay. */
+export function EssayJsonLd({ path, title, description, published }: { path: string; title: string; description: string; published: string }) {
+  const url = `${siteUrl}${path}`;
+  return (
+    <JsonLd
+      data={{
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: title,
+        description,
+        url,
+        mainEntityOfPage: url,
+        image: `${url}/opengraph-image`,
+        inLanguage: "en",
+        datePublished: published,
+        dateModified: published,
+        author: personRef,
+      }}
+    />
+  );
+}

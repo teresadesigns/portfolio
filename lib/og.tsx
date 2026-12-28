@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { project, type Tone } from "@/lib/projects";
+import { project, titleLines, type Tone } from "@/lib/projects";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -18,12 +18,16 @@ async function options() {
 export const cardAlt = (href: string) => `${project(href).title}. A case study by Teresa Yeh.`;
 
 // Share card for a case study: the title on the project’s own color, like the top of its page.
-export async function caseStudyCard(href: string) {
-  const p = project(href);
+export const caseStudyCard = (href: string) => card(project(href));
+
+/** A title on a color, with Teresa’s name under it. */
+export async function card(p: { title: string; what: string; tone: Tone }) {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", fontFamily: "Hanken", background: tones[p.tone], color: p.tone === "blue" ? "#fff" : INK }}>
-        <div style={{ display: "block", textWrap: "balance", fontSize: 82, lineHeight: 1.04, letterSpacing: -3, maxWidth: 1020 }}>{p.title}</div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 82, lineHeight: 1.04, letterSpacing: -3, maxWidth: 1020 }}>
+          {titleLines(p.title).map((line) => <div key={line} style={{ display: "block", textWrap: "balance" }}>{line}</div>)}
+        </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 30, letterSpacing: -0.4 }}>
           <div style={{ display: "flex" }}>Teresa Yeh</div>
           <div style={{ display: "flex" }}>{p.what}</div>

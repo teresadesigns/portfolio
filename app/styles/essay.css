@@ -1,0 +1,30 @@
+/* ---------- An essay ----------
+   The name of a part on the left, and its text on the right. */
+.essay h1 { max-width: 14em; font-size: var(--title-xxl); }
+.essay-date { font-size: var(--text-s); color: var(--muted); }
+.essay > section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: first baseline; margin-top: var(--part); }
+.essay > h1 + section { margin-top: 64px; }
+.essay h2 { max-width: 13em; font-size: var(--title-m); }
+.essay section > div, .essay-note > * { grid-column: 2; }
+.essay section > div { font-size: var(--title-xs); line-height: 1.55; }
+.essay section > div > * + * { margin-top: 24px; }
+.essay section > div > * + :is(blockquote, figure), .essay :is(blockquote, figure) + * { margin-top: 32px; }
+.essay blockquote { font-size: var(--title-m); font-weight: 500; letter-spacing: -0.028em; line-height: 1.24; text-wrap: balance; }
+.essay img { width: 100%; border: 1px solid var(--border); filter: var(--dim, none); }
+.essay figcaption { margin-top: 12px; font-size: var(--text-s); line-height: 1.45; color: var(--muted); }
+.essay section a { color: var(--accent); }
+
+/* A short line, like the one above a footnote */
+.essay-note::before { content: ""; grid-column: 2; width: 56px; margin-bottom: 16px; border-top: 1px solid var(--foreground); }
+.essay-note { font-size: var(--text-s); }
+.essay-note h2 { font-size: inherit; font-weight: 600; letter-spacing: normal; line-height: 1.45; }
+.essay-note p { margin-top: 4px; line-height: 1.45; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .essay > section { display: block; max-width: 42em; }
+  .essay > h1 + section { margin-top: 24px; }
+  .essay-date { margin-bottom: 48px; }
+  .essay h2 { max-width: none; margin-bottom: 24px; }
+  .essay-note::before { display: block; }
+  .essay-note h2 { margin: 0; }
+}

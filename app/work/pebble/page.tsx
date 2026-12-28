@@ -39,7 +39,7 @@ export default function PebbleCaseStudy() {
       ]}
       facts={[
         ["My role", "Interaction designer. I did the hospital visit, the sketches, the prototype and the test."],
-        ["When", "Autumn 2026, final project, HCDE 536 Interaction Design, UW"],
+        ["When", "Autumn 2026, final project, HCDE\u00a0536 Interaction Design, UW"],
         ["The demo", "This is my prototype. The vibrations are the files I made in Hapticlabs, and here you hear them as sound. The light, warmth and cooling are simulated, and the closing hand is a 3D animation."],
       ]}
       live={<PebbleDemo />}
@@ -49,7 +49,7 @@ export default function PebbleCaseStudy() {
         items={[
           { title: "The problem", body: "Some patients feel nervous at a clinic, and it can be hard to ask for support out loud." },
           { title: "What I made", body: "I sketched ten ideas, designed the vibration patterns in Hapticlabs, and built an interactive prototype with them." },
-          { title: "What I learned", body: "One person tested the vibrations and learned the gestures from a card. In the critique, my classmates said calling and soothing were easy to mix up." },
+          { title: "What I learned", body: "One person tested the vibrations. They learned the gestures from a card, but they could not tell what two of the vibrations meant. In the critique, my classmates said calling and soothing were easy to mix up." },
         ]}
       />
 
@@ -92,7 +92,7 @@ export default function PebbleCaseStudy() {
           width={1624}
           height={805}
           alt="Sketch of Pebble from the top, left and bottom, with a light in the indent and an elastic strap around the hand"
-          caption="The shape I chose, about 7 × 5 × 2 cm, with a strap to hold it in the palm"
+          caption={"The shape I chose, about 7\u00a0×\u00a05\u00a0×\u00a02\u00a0cm, with a strap to hold it in the palm"}
         />
       </Section>
 
@@ -114,7 +114,7 @@ export default function PebbleCaseStudy() {
           src="/work/pebble/storyboard.webp"
           width={1150}
           height={530}
-          alt="Storyboard: check-in with a nurse, holding Pebble on the arm or in the hand, soothing, then a squeeze that calls the companion so they face the visit together"
+          alt="Storyboard of a visit, with check-in with a nurse, holding Pebble on the arm or in the hand, soothing, then a squeeze that calls the companion so they face the visit together"
           caption="An early storyboard. When the patient squeezes, the companion feels a buzz and the nurse gets a note. I took the nurse’s note out later."
         />
       </Section>

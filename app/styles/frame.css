@@ -60,12 +60,12 @@ main:has(> .case-study .end) + .foot { margin-top: 48px; }
 .pic-pair, .pic-phones { flex: none; margin-top: auto; }
 .pic-pair { display: flex; justify-content: center; gap: 7cqw; padding-top: 5cqw; }
 .pic-pair figure { display: flex; flex-direction: column; justify-content: flex-end; width: 34cqw; }
-.pic-pair figcaption { margin-bottom: 2.4cqw; font-size: max(14px, 2.9cqw); font-weight: 500; line-height: 1.2; color: var(--ink); }
+.pic-pair figcaption { margin-bottom: 2.4cqw; font-size: clamp(14px, 2.9cqw, var(--text)); font-weight: 500; line-height: 1.2; white-space: nowrap; color: var(--ink); }
 .pic-phones { display: flex; justify-content: center; align-items: flex-start; gap: 3.4cqw; padding-top: 11cqw; }
 .pic-phones img { width: 27cqw; margin-top: 13cqw; }
 .pic-phones img:nth-child(2) { width: 31cqw; margin-top: 0; }
 .pic-pebble { object-position: center; }
-.pic-notes { position: absolute; inset: 5cqw; width: 90cqw; height: calc(100% - 10cqw); background: #fff; object-fit: contain; }
+.pic-notes { position: absolute; inset: 5cqw; width: 90cqw; height: calc(100% - 10cqw); padding: 2cqw; background: #fff; object-fit: contain; }
 
 /* A project’s color opens into its page, so people see it is the same thing. */
 ::view-transition-group(.open) { animation-duration: 300ms; animation-timing-function: var(--ease-drawer); }
@@ -82,20 +82,23 @@ main:has(> .case-study .end) + .foot { margin-top: 48px; }
   .band { margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); }
 }
 
-@media (max-width: 600px) {
-  .nav .wrap { min-height: 64px; }
-  .nav ul { gap: 20px; }
-  .foot { padding-block: 32px; }
-  .foot .wrap { gap: 16px; }
+@media (max-width: 860px) {
   /* Room for a thumb */
-  .foot ul { gap: 16px 32px; }
+  .foot ul { gap: 16px 48px; }
   .foot p + p { margin-top: 16px; }
   .foot :is(li, p) a { position: relative; }
   .foot :is(li, p) a::after { content: ""; position: absolute; inset: -8px; }
 }
 
+@media (max-width: 600px) {
+  .nav .wrap { min-height: 64px; }
+  .nav ul { gap: 20px; }
+  .foot { padding-block: 32px; }
+  .foot .wrap { gap: 16px; }
+  .foot ul { gap: 16px 32px; }
+}
+
 @media (max-width: 480px) {
-  .foot .wrap { align-items: center; }
   .foot ul { grid-template-columns: auto; grid-template-rows: none; grid-auto-flow: row; text-align: right; }
   .foot .wrap > div { min-width: 0; overflow-wrap: anywhere; }
   .foot svg { height: auto; }

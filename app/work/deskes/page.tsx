@@ -10,11 +10,11 @@ export const metadata = studyMetadata(href);
 const methods = [
   {
     title: "Three tasks",
-    body: "People looked for content, made a post and used the AI Assistant. In the first two tasks, we asked them to think about their own life and interests, so we could see if the content felt right for them.",
+    body: "We asked people to look for content, make a post and use the AI Assistant. In the first two tasks, we asked them to think about their own life and interests, so we could see if the content felt right for them.",
   },
   {
     title: "Observation",
-    body: "We asked people to think aloud, checked the 8 success points and took notes. I designed the observation protocol, so everyone wrote down the same things and we could compare the sessions.",
+    body: "We asked people to think aloud, checked the 8 success points and took notes. I designed the observation protocol, so our team took notes in the same way and we could compare the sessions.",
   },
   {
     title: "Ratings and interview",
@@ -105,12 +105,12 @@ export default function KenyaCaseStudy() {
   return (
     <CaseStudy
       href={href}
-      lede="We tested it with people in Kenya and in Seattle. The people in Kenya gave it higher scores, but none of them could make a post."
+      lede="We tested the platform with people in Kenya and in Seattle. The people in Kenya gave it higher scores, but none of them could make a post."
       numbers={[
         { n: "9", text: "people in Kenya and Seattle" },
         { n: "0 of 3", text: "people in Kenya made a post" },
         { n: "88.3", text: "mean usability score from the people in Kenya, out of 100" },
-        { n: "20", text: "findings for the client" },
+        { n: "20", text: "design considerations for the client" },
       ]}
       facts={[
         ["My role", "UX researcher. I was responsible for the observation protocol, participant accounts and bug notes."],
@@ -125,12 +125,13 @@ export default function KenyaCaseStudy() {
           { title: "The question", body: "Do young people understand what the platform is for? Can they use it? Does the content feel helpful to them?" },
           { title: "What we did", body: "We ran 60-minute remote sessions with 10 people aged 18 to 24, and used the data from 9. I designed the observation protocol. Then we compared what people did with the scores they gave." },
           { title: "What we found", body: "None of the 3 people in Kenya could make a post, but they gave the platform a mean usability score (SUS) of 88.3 out of 100. The mean for everyone was 77.8, so we could not see this problem from that number." },
-          { title: "What happened next", body: "We gave the client 20 findings and rated how serious each one was. They said they would use them in the next development cycle." },
+          { title: "What happened next", body: "We gave the client 20 design considerations and rated how serious each one was. They said they would use them in the next development cycle." },
         ]}
       />
 
       <Section title="The people who got stuck gave higher scores" short="The scores">
-        <p className="cs-lead">We checked 8 success points for each person. The people in Kenya reached fewer of them, but they gave higher scores.</p>
+        <p className="cs-lead">None of the 3 people in Kenya could make a post, and all 6 people in Seattle could. But the people in Kenya gave higher scores.</p>
+        <p>We also checked 8 success points for each person. The median was 5 in Kenya and 6&nbsp;in&nbsp;Seattle.</p>
         <DidAndSaid />
         <Points />
         <p>
@@ -144,7 +145,7 @@ export default function KenyaCaseStudy() {
           This platform, called Də&apos;skəs, tries to help with stories from other young people, community forums and an AI Assistant. It is part of a program called <span lang="sw">Imarisha Afya ya Akili</span> (Enhancing Mental Wellness).
         </p>
         <p>
-          The client was still building it, and they wanted to know if it worked for people before they built more. We wanted to know more than if people can finish a task. Someone may know how to post about their mental health but still not want to do it.
+          The client was still building it, and they wanted to know if it worked for people before they built more. We wanted to know if people can finish a task, and also if they would want to. Someone may know how to post about their mental health but still not want to do it.
         </p>
       </Section>
 
@@ -154,7 +155,7 @@ export default function KenyaCaseStudy() {
       </Section>
 
       <Section title="Six problems to fix first" short="Six problems">
-        <p className="cs-lead">We gave the client 20 findings and rated each one on four levels of severity. These are the six key ones.</p>
+        <p className="cs-lead">We gave the client 20 design considerations and rated each one on four levels of severity. These are the six key ones.</p>
         <div className="finds">
           {findings.map((f) => <Finding key={f.title} {...f} fixLabel="We suggested" />)}
         </div>
@@ -178,7 +179,7 @@ export default function KenyaCaseStudy() {
       <Section title="Only 3 of the 9 people were in Kenya" short="Limits">
         <p className="cs-lead">The platform is for young people in Kenya, so this is the biggest limit of our study.</p>
         <p>
-          We can show where people got stuck, but we cannot say how common each problem is. The numbers for the two privacy findings are only from people in Seattle. Some bugs we already knew about were also still there in the test.
+          We can show where people got stuck, but we cannot say how common each problem is. In the two privacy findings, the counts 3 of 6 and 5 of 6 are only from people in Seattle. Some bugs we already knew about were also still there in the test.
         </p>
         <h3>What I would do next</h3>
         <Steps steps={nextSteps} />

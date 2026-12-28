@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Panel } from "@/components/panel";
 import { Picture } from "@/components/pictures";
 import { NextProject } from "@/components/next-project";
+import { ProjectTitle } from "@/components/project-title";
 import { project } from "@/lib/projects";
 import { CaseStudyJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -32,7 +33,7 @@ export function CaseStudy({ href, lede, numbers, facts, live, credit, children }
           <div className="top-band">
             <div className="top-in wrap" data-live={live ? true : undefined}>
               <div className="top-say">
-                <h1>{title}</h1>
+                <h1><ProjectTitle title={title} /></h1>
                 <p>{lede}</p>
               </div>
               {live ?? (

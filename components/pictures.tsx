@@ -23,7 +23,7 @@ const pictures: Record<string, (load: Load, sizes: string) => ReactNode> = {
       </figure>
       <figure>
         <figcaption>What we suggested</figcaption>
-        <Phone load={load} src="/work/deskes/phone-suggested.webp" w={560} h={1154} alt="The same page with a plus button in the top bar, so people can post from any page." />
+        <Phone load={load} src="/work/deskes/phone-suggested.webp" w={560} h={1153} alt="The same page with a plus button in the top bar, so people can post from any page." />
       </figure>
     </div>
   ),

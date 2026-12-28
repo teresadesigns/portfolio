@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Panel } from "@/components/panel";
 import { Picture } from "@/components/pictures";
+import { ProjectTitle } from "@/components/project-title";
 import { projects } from "@/lib/projects";
 
 // End of a case study. The next project waits in its own color, and opens into its page.
@@ -14,7 +15,7 @@ export function NextProject({ current }: { current: string }) {
             <div className="end-in wrap">
               <div className="end-say">
                 <p>Next project</p>
-                <p>{next.title}</p>
+                <p><ProjectTitle title={next.title} /></p>
               </div>
               <div className="end-pic"><Picture href={next.href} /></div>
             </div>

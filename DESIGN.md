@@ -70,18 +70,24 @@ Content tops out at 1240px with a minimum of 24px on either side.
 
 The outline on the left uses the `short` name of each part. Aim for two or three words. About uses short first-person phrases.
 
+## An essay
+
+`app/styles/essay.css`. The name of a part is on the left and its text is on the right, one column on tablets and phones. Text is 20px, and the first quote is the only big one. The AI Use Disclosure closes the page under a short line, like a footnote. No color, no box.
+
 ## Pictures and charts
 
 - Use real screens, sketches, notes and photos. The thesis cover is a labeled stock photo. Nothing is cropped if people need to read it.
 - Charts look like blue pen, filled with the project's color. The numbers are written out, so nothing depends on color.
 - People in a chart are small drawn people, one for each participant.
+- Arrows come from `components/arrow.tsx`. The font has none, so a typed arrow looks different on every computer.
+- A project title goes through `ProjectTitle`, so the part after a colon always starts on a new line.
 
 ## Motion
 
 - A hover changes a color in 150ms. Pictures never move on hover. The walls on the homepage are the one exception, they come down when the mouse is on them.
 - A press gives a little (`scale(0.985)` for pictures, `0.97` for buttons) in 160ms.
 - The walls and the transition from a tile into its page take 300ms. Keep other interface transitions shorter.
-- The Playground ticker moves at 40px per second on its page and 60px per second in the homepage preview. It pauses on hover and keyboard focus, and starts stationary for visitors who prefer reduced motion. Keep the static grid available.
+- The Playground row moves at 60px per second, one pixel a frame. A mouse or a finger on it and keyboard focus hold it. The arrows, the bar and a sideways swipe stop it. The Playground page has a Pause and Play button, and the homepage has none. It stands still for visitors who prefer reduced motion. Keep the static grid available.
 - Hovers are only for a real mouse, and reduced motion turns the movement off.
 
 ## Words

@@ -3,13 +3,14 @@ import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/page-header";
 import { Panel } from "@/components/panel";
 import { Picture } from "@/components/pictures";
+import { ProjectTitle } from "@/components/project-title";
 import { projects } from "@/lib/projects";
 
 export const metadata = pageMetadata({
   path: "/work",
   title: "UX research case studies",
   description:
-    "Five UX research case studies by Teresa Yeh, on swallowing training for older adults, mental wellness in Kenya, budgeting, clinic visits and Notion.",
+    "Five case studies by Teresa Yeh, UX researcher, on swallowing training for older adults, mental wellness in Kenya, budgeting, clinic visits and Notion.",
 });
 
 // The same projects as the homepage, as a list people can read quickly.
@@ -25,7 +26,7 @@ export default function WorkPage() {
               <Link href={p.href} aria-labelledby={`${id}-title`} aria-describedby={`${id}-did ${id}-out`}>
                 <Panel href={p.href}><div className="rows-pic"><Picture href={p.href} first={i === 0} sizes="(max-width: 600px) 100vw, 400px" /></div></Panel>
                 <div>
-                  <h2 id={`${id}-title`}>{p.title}</h2>
+                  <h2 id={`${id}-title`}><ProjectTitle title={p.title} /></h2>
                   <p>{p.meta.split(" · ").map((x) => <span key={x}>{x}</span>)}</p>
                 </div>
                 <div id={`${id}-did`}>

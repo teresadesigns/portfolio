@@ -1,8 +1,10 @@
 import { Gallery } from "@/components/gallery";
 import { pieces } from "@/lib/playground";
 import Link from "next/link";
+import { Arrow } from "@/components/arrow";
 import { Panel } from "@/components/panel";
 import { Picture } from "@/components/pictures";
+import { ProjectTitle } from "@/components/project-title";
 import { getFeatured } from "@/lib/curius";
 import { project, projects, type Project } from "@/lib/projects";
 import { EMAIL, pageMetadata, siteDescription, siteTitle } from "@/lib/seo";
@@ -25,7 +27,7 @@ function Tile({ project: p, quote }: { project: Project; quote?: { text: string;
     <article className={quote ? "tile tile-big" : "tile"} data-tone={p.tone}>
       <Link href={p.href} aria-labelledby={`${id}-title`} aria-describedby={`${id}-more`}>
         <Panel href={p.href}><div className="tile-panel">
-          <Picture href={p.href} />
+          <Picture href={p.href} sizes="(max-width: 860px) calc(100vw - 48px), 60vw" />
           {quote && (
             <blockquote>
               <p>&ldquo;{quote.text}&rdquo;</p>
@@ -34,7 +36,7 @@ function Tile({ project: p, quote }: { project: Project; quote?: { text: string;
           )}
         </div></Panel>
         <div className="tile-words">
-          <h3 id={`${id}-title`}>{p.title}</h3>
+          <h3 id={`${id}-title`}><ProjectTitle title={p.title} /></h3>
           <div id={`${id}-more`}>
             <p className="tile-what">{p.what}</p>
             <p>{p.line}</p>
@@ -83,7 +85,7 @@ export default async function Home() {
       <section className="home-part" id="playground" data-toc="Playground">
         <h2><Link href="/playground">Playground</Link></h2>
         <Gallery pieces={pieces} preview />
-        <Link className="go" href="/playground">Explore all design work <span aria-hidden="true">→</span></Link>
+        <Link className="go" href="/playground">Explore all design work <Arrow /></Link>
       </section>
 
       <section className="home-part" id="reading" data-toc="Reading">
@@ -100,11 +102,11 @@ export default async function Home() {
               ))}
             </div>
           )}
-          <p><span className="go">Papers and articles I save</span>, with the passages I highlighted.</p>
+          <p><span className="go">Papers and articles I save, with the passages I highlighted <Arrow /></span></p>
         </Link>
       </section>
 
-      <p className="hello">Still curious? <a href={`mailto:${EMAIL}`}>Let’s connect <span aria-hidden="true">↗</span></a></p>
+      <p className="hello">Still curious? <a href={`mailto:${EMAIL}`}>Let’s connect <Arrow out /></a></p>
     </div>
   );
 }

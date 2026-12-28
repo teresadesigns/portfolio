@@ -1,5 +1,6 @@
 import { projects } from "@/lib/projects";
 import { EMAIL, LINKEDIN, siteUrl } from "@/lib/seo";
+import { essay } from "@/app/writing/voice-id/essay";
 
 // A plain-text summary for AI assistants and recruiting tools, built from the same data as the site.
 export function llmsIndex() {
@@ -33,11 +34,15 @@ Every case study below links to a full Markdown copy. The whole portfolio is als
 
 ${work}
 
+## Writing
+
+- [${essay.title}](${siteUrl}${essay.path}.md): ${essay.description}
+
 ## More
 
 - [About](${siteUrl}/about.md): background, and why Teresa works on healthcare
 - [Resume (PDF)](${siteUrl}/resume.pdf)
-- [Playground](${siteUrl}/playground.md): visual and interaction design projects
+- [Playground](${siteUrl}/playground.md): product concepts, illustrations and visual design
 - [Reading](${siteUrl}/reading): papers and articles Teresa saves, with highlights
 
 ## Contact

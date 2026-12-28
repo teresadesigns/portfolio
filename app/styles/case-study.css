@@ -203,6 +203,11 @@
   .top .pic-phones img { width: 28cqw; margin-top: 13cqw; }
   .top .pic-phones img:nth-child(2) { width: 31cqw; }
   .nums { grid-template-columns: 1fr 1fr; }
+  /* Room for a thumb */
+  .facts a, .end-all a { position: relative; }
+  .facts a::after, .end-all a::after { content: ""; position: absolute; inset: -8px; }
+  .facts dd p + p { margin-top: 16px; }
+  :is(.top, .end) .pic-notes { inset: var(--side); width: calc(100% - 2 * var(--side)); height: calc(100% - 2 * var(--side)); }
 
   .case-study { --num: 32px; }
   /* Bands and colored panels go to the edges of the screen, and the text in them stays where it was. */
@@ -210,6 +215,7 @@
   .case-study section > h2 { padding-inline: var(--side); }
   .loud, .pairs, .screens { padding-inline: calc(var(--side) + var(--num)) var(--side); }
   .screens { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .screens h3 { font-size: var(--text); }
   .find:has(.find-n > h3) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .cs-even > div { gap: 24px; }
   .cs-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -223,13 +229,18 @@
 @media (min-width: 861px) {
   .find { align-items: first baseline; }
   .case-study section > .glance:not(:has(> :nth-child(3):last-child)) { grid-template-columns: calc(50% - 64px) minmax(0, 1fr); }
+  .top .pic-pair figure { width: 47.5cqw; }
   .end .pic-pair { padding-top: 32px; }
+  .end :is(.pic-pair, .pic-phones) { justify-content: flex-end; }
   :is(.top, .end) .pic-pair figcaption { font-size: var(--text); line-height: 1.5; }
   .end .pic-notes { inset: 32px 0; width: 100%; height: calc(100% - 64px); }
-  .top .pic-notes { inset: 48px 0 48px auto; width: auto; height: calc(100% - 96px); }
+  .top .pic-notes { inset: 48px 0; width: 100%; height: calc(100% - 96px); }
 }
 @media (min-width: 601px) and (max-width: 860px) {
   .top-pic:has(.pic-photo) { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 721px) and (max-width: 860px) {
+  .screens { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 }
 @media (max-width: 720px) {
   .model .model-wide { display: none; }
@@ -240,9 +251,6 @@
   .nums[data-count="3"] { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .nums[data-count="3"] li { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 0; }
   .nums[data-count="3"] span { max-width: none; }
-  .facts a, .end-all a { position: relative; }
-  .facts a::after, .end-all a::after { content: ""; position: absolute; inset: -8px; }
-  .facts dd p + p { margin-top: 16px; }
 
   /* One column. The number stays next to the title, and the text uses the full width. */
   .case-study > section { grid-template-columns: minmax(0, 1fr); }

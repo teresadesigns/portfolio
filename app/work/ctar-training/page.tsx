@@ -12,7 +12,7 @@ export const metadata = studyMetadata(href);
 const guesses = [
   { title: "If people are more focused in the game, they will want to keep training.", body: "The model supported this, but only for what people said right after one session." },
   { title: "Confidence with the device will be very important.", body: "The study did not support this. Confidence had a weaker link to flow than enjoying the training." },
-  { title: "If the game is fun, people will keep using it.", body: "The interviews did not support this. In the model, enjoying the training was linked to focus, focus to liking the system, and liking it to wanting to continue. But in the interviews, some people said the game was fun and still wanted to wait until they really need it." },
+  { title: "If the game is fun, people will keep using it.", body: "The model showed a link, but the interviews did not support this. Some people said the game was fun and still wanted to wait until they really needed it." },
 ];
 
 const flow = [
@@ -49,7 +49,7 @@ const findings: FindingData[] = [
     fix: "make the setup shorter, and let people train while they do other things.",
   },
   {
-    title: "People with healthy habits were the most interested",
+    title: "People with healthy habits seemed more interested",
     quote: "I’ve been massaging my chin muscles before eating nowadays. Where can I get this system?",
     text: "The people who already took care of their health were more interested than others. I think their interest came from their habits more than from the game.",
     fix: "connect the training to health habits people already have.",
@@ -106,7 +106,7 @@ export default function CTARCaseStudy() {
         items={[
           { title: "The problem", body: "Swallowing exercises can help older adults, but it is hard to keep doing them when you don’t feel sick yet." },
           { title: "What I did", body: "I designed a game that people control with their chin. Then 30 adults used it once, answered 27 questions and did an interview with me." },
-          { title: "What I found", body: "People who enjoyed the training were more focused in the game. But some people liked it and still would not use it until they needed it. The setup, their habits and a doctor’s advice were also important." },
+          { title: "What I found", body: "People who enjoyed the training were more focused in the game. But some people still would not use it until they needed it, and some said the setup was a problem." },
           { title: "What changed", body: "Before, I thought a better game was the answer. Now I also think about the setup, people’s daily life and their doctor." },
         ]}
       />
@@ -162,12 +162,12 @@ export default function CTARCaseStudy() {
         </div>
       </Section>
 
-      <Section title="A better game was not the answer" short="What I learned">
+      <Section title="A better game may not be enough" short="What I learned">
         <p className="cs-lead">People enjoyed the game when they tried it. But first they need a reason to start, and the setup has to be easy.</p>
         <h3>I had three guesses, and the data supported one</h3>
         <Rows rows={guesses} even />
         <p>
-          In the model, enjoying the training had the strongest link to focus. But in the interviews, people talked about the setup. My model had ease of use in it, but it did not have the setup. I used theory, but the design was still based on what I thought people needed.
+          In the interviews, people talked about the setup. My model had ease of use in it, but it did not have the setup. I used theory, but the design was still based on what I thought people needed.
         </p>
         <p>
           So I also need to design the setup. It matters who recommends the system, who sets it up and when people use it. Now when I plan a study, I ask what people have to do before they can use the product, and who can help them. If I want to know whether people keep using something, I will plan to watch it over time.

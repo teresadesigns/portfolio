@@ -7,6 +7,7 @@ import Deskes from "@/app/work/deskes/page";
 import SpendSense from "@/app/work/spendsense/page";
 import Pebble from "@/app/work/pebble/page";
 import NotionStudy from "@/app/work/notion/page";
+import VoiceId from "@/app/writing/voice-id/page";
 
 // Pages that have a Markdown copy. The key is the file name, the path is where it is served.
 export const markdownPages = {
@@ -15,6 +16,7 @@ export const markdownPages = {
   spendsense: { path: "/work/spendsense", render: () => <SpendSense /> },
   pebble: { path: "/work/pebble", render: () => <Pebble /> },
   notion: { path: "/work/notion", render: () => <NotionStudy /> },
+  "voice-id": { path: "/writing/voice-id", render: () => <VoiceId /> },
   about: { path: "/about", render: () => <About /> },
   playground: { path: "/playground", render: () => <Playground /> },
 };

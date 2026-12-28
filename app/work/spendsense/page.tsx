@@ -67,8 +67,8 @@ export default function SpendSenseCaseStudy() {
       <InShort
         items={[
           { title: "The problem", body: "People who just started working make a budget, spend too much, feel guilty and stop tracking. We wanted to help them after they overspend." },
-          { title: "What we did", body: "We did a survey with 37 people and interviews with 9 people. Then we tested the design with 3 people." },
-          { title: "What we made", body: "We made a mobile app prototype. When people spend too much in one category, it suggests where to move money from." },
+          { title: "What we found", body: "The main thing we saw was that people did not really know how much they were spending." },
+          { title: "What we made", body: "We made a mobile app prototype. When people spend too much in one category, it suggests where to move money from. After the test, we cut the feelings from 9 to 6 and let people skip the reason." },
           { title: "What I did", body: "I designed the survey and the interview script, did one interview, put the findings together and ran one usability session. I also designed the whole Rebalance Budget flow." },
         ]}
       />
@@ -85,8 +85,8 @@ export default function SpendSenseCaseStudy() {
         <Rows rows={problems} />
       </Section>
 
-      <Section title="People make a budget, then stop checking it" short="The research">
-        <p className="cs-lead">The main thing we saw was that people did not really know how much they were spending.</p>
+      <Section title="People did not really know how much they spent" short="The research">
+        <p className="cs-lead">This was the main theme in the survey and the interviews.</p>
         <p>
           I designed the survey and the interview script. I did one of the 9 interviews and took notes for two more. Then I sorted the answers from all 37 people and the 9 interviews into themes. 20 people answered the two survey questions below.
         </p>

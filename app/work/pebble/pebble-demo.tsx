@@ -25,7 +25,7 @@ const say = ({ tab, call, mode, pressed, ready, exam }: Status): [string, string
   if (exam && !pressed && (call === "idle" || call === "coming")) return ["Hold Pebble for 5\u00a0seconds.", "You are in an exam now, so the call will wait."];
   if (call === "waiting") return ["Not yet.", "You are in an exam, so the call waits. Turn off the exam to let it through."];
   if (call === "coming") return ["Your companion is coming.", "Pebble gives three pulses, and each one is stronger."];
-  if (call === "sent") return [exam ? "Pebble got it." : "The call is sent.", exam ? "Two quick green lights say so." : "Two quick green lights say that Pebble got it."];
+  if (call === "sent") return [exam ? "Pebble got it." : "The call is sent.", exam ? "Two quick green blinks say so." : "Two quick green blinks say that Pebble got it."];
   if (pressed) return ["Keep holding.", "The buzzes get stronger until the call is sent."];
   if (call === "early") return ["You let go early, so nobody was called.", "Hold it for 5\u00a0seconds to call."];
   return ["Hold Pebble for 5\u00a0seconds.", "It calls the person who came with you."];

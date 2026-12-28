@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   async headers() {
     // Pictures and sounds rarely change, so a visitor only gets them once a day.
     return [
-      // The résumé keeps Teresa’s name when a recruiter saves it.
+      // The resume keeps Teresa’s name when a recruiter saves it.
       { source: "/resume.pdf", headers: [{ key: "Content-Disposition", value: 'inline; filename="Teresa-Yeh-Resume.pdf"' }] },
       {
         source: "/:file(.*\\.(?:webp|png|svg|wav))",
@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
     return [
       // Old copy of the CTAR case study; the current one lives at /work/ctar-training.
       { source: "/work/project-4", destination: "/work/ctar-training", permanent: true },
+      // There is one essay for now, so the short address goes straight to it.
+      { source: "/writing", destination: "/writing/voice-id", permanent: false },
     ];
   },
   async rewrites() {
@@ -26,6 +28,7 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/work/:slug.md", destination: "/md/:slug" },
+        { source: "/writing/:slug.md", destination: "/md/:slug" },
         { source: "/:slug(about|playground).md", destination: "/md/:slug" },
       ],
       afterFiles: [],

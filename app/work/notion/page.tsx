@@ -64,7 +64,7 @@ export default function NotionCaseStudy() {
         { n: "9", text: "features the AI counted, and it was wrong" },
       ]}
       facts={[
-        ["My role", "UX researcher. I planned the study, wrote the survey, did the interviews and did the analysis."],
+        ["My role", "UX researcher. I planned the study, wrote the survey with help from Claude, and did the interviews and the analysis."],
         ["Project", "Individual project, HCDE 564 Human Centered Research and AI, UW"],
         ["When", "Apr 2026 – Jun 2026"],
         ["Tools", "Claude, ChatGPT, Consensus, JMP, Zoom"],
@@ -74,7 +74,7 @@ export default function NotionCaseStudy() {
       <InShort
         items={[
           { title: "The question", body: "Do people use more of Notion after they have had it for years? If not, what stops them?" },
-          { title: "What I found", body: "In my survey, more years did not mean more features. In the interviews, people stopped when their setup felt good enough." },
+          { title: "What I found", body: "In my survey, more years did not mean more features. In the interviews, 2 of the 3 people stopped when their setup felt good enough." },
           { title: "What I learned about AI", body: "It helped me see more patterns, faster. But I could only judge its work because I did my own analysis first." },
         ]}
       />
@@ -122,8 +122,8 @@ export default function NotionCaseStudy() {
           {workflow.map((w) => (
             <div key={w.title}>
               <h3>{w.title}</h3>
-              <p><span>AI’s part. </span>{w.ai}</p>
-              <p><span>My part. </span>{w.me}</p>
+              <p><span>AI’s part<i className="sr-only">. </i></span>{w.ai}</p>
+              <p><span>My part<i className="sr-only">. </i></span>{w.me}</p>
             </div>
           ))}
         </div>

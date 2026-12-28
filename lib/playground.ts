@@ -5,8 +5,8 @@ export const pieces: GalleryPiece[] = [
     src: "/playground/motive.webp",
     thumbnail: {
       src: "/playground/motive-living-room.webp",
-      size: [2783, 1950],
-      crop: [155, 0, 2320, 1770],
+      size: [1920, 1345],
+      crop: [107, 0, 1600, 1221],
       filter: "contrast(1.15) saturate(1.22)",
       alt: "A person in a yellow top following a knee lift on the motive trainer in a living room",
     },
@@ -36,8 +36,8 @@ export const pieces: GalleryPiece[] = [
   },
   {
     src: "/playground/rapio-product.webp",
-    size: [2482, 1750],
-    crop: [116, 305, 2100, 1340],
+    size: [1920, 1354],
+    crop: [90, 236, 1624, 1037],
     filter: "brightness(0.94) contrast(1.28) saturate(1.35)",
     alt: "Rapio, a white pill dispenser with a small radio and tubes of pills on a counter",
     title: "Rapio",
