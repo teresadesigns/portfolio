@@ -1,10 +1,10 @@
 /* ---------- An essay ----------
-   The name of a part on the left, and its text on the right. */
+   The text is in the middle of the page, and the name of a part is on its left. */
 .essay h1 { max-width: 14em; font-size: var(--title-xxl); }
 .essay-date { font-size: var(--text-s); color: var(--muted); }
-.essay > section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: first baseline; margin-top: var(--part); }
+.essay > section { display: grid; grid-template-columns: clamp(200px, 20.65%, 256px) minmax(0, 680px); column-gap: var(--gap); align-items: first baseline; margin-top: var(--part); }
 .essay > h1 + section { margin-top: 64px; }
-.essay h2 { max-width: 13em; font-size: var(--title-m); }
+.essay h2 { font-size: var(--title-s); }
 .essay section > div, .essay-note > * { grid-column: 2; }
 .essay section > div { font-size: var(--title-xs); line-height: 1.55; }
 .essay section > div > * + * { margin-top: 24px; }
@@ -24,7 +24,7 @@
   .essay > section { display: block; max-width: 42em; }
   .essay > h1 + section { margin-top: 24px; }
   .essay-date { margin-bottom: 48px; }
-  .essay h2 { max-width: none; margin-bottom: 24px; }
+  .essay h2 { margin-bottom: 24px; font-size: var(--title-m); }
   .essay-note::before { display: block; }
   .essay-note h2 { margin: 0; }
 }

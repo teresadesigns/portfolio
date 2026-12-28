@@ -34,7 +34,7 @@ Every case study below links to a full Markdown copy. The whole portfolio is als
 
 ${work}
 
-## Writing
+## Thoughts
 
 - [${essay.title}](${siteUrl}${essay.path}.md): ${essay.description}
 

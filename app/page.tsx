@@ -89,9 +89,9 @@ export default async function Home() {
         <Link className="go" href="/playground">Explore all design work <Arrow /></Link>
       </section>
 
-      <section className="home-part" id="writing" data-toc="Writing">
+      <section className="home-part" id="thoughts" data-toc="Thoughts">
         <Link href={essay.path} className="home-more">
-          <h2>Writing</h2>
+          <h2>Thoughts</h2>
           <div className="home-essay">
             <h3>{essay.title}</h3>
             <div>
