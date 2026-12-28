@@ -71,6 +71,11 @@
 .go { font-weight: 500; color: var(--accent); }
 @media (hover: hover) and (pointer: fine) { .home-more:hover h2 { color: var(--accent); } }
 
+.home-essay { display: grid; grid-template-columns: 1fr 1fr; gap: 16px var(--gap); align-items: first baseline; }
+.home-essay h3 { max-width: 14em; font-size: var(--title-m); letter-spacing: -0.028em; }
+.home-essay p { max-width: 34em; }
+.home-essay p + p { margin-top: 16px; }
+
 .home-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 32px var(--gap); }
 .home-marks blockquote { text-wrap: balance; font-size: var(--title-s); font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; }
 .home-marks p { margin-top: 12px; }
@@ -99,7 +104,7 @@
   .tile-big blockquote { gap: 24px; padding: 24px; }
   .tile-big h3 { padding: 0; }
   .tile-big .tile-words > div { margin-top: 8px; padding: 0; }
-  .home-marks { grid-template-columns: minmax(0, 1fr); }
+  .home-marks, .home-essay { grid-template-columns: minmax(0, 1fr); }
 }
 /* Tablets have room for two projects in a row. */
 @media (min-width: 721px) and (max-width: 860px) {

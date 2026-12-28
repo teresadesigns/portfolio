@@ -9,7 +9,7 @@ export default function VoiceId() {
     <article className="essay wrap">
       <EssayJsonLd {...essay} />
       <h1>{essay.title}</h1>
-      <section>
+      <section id="the-pitch" data-toc="The pitch">
         <p className="essay-date">Essay, <time dateTime={essay.published}>December 27, 2026</time></p>
         <div>
           <p>After studying a swallowing exercise game for older adults, I worked on a separate product management project about swallowing difficulties as an extension. I was drafting an elevator pitch for that project, and AI suggested this opening.</p>
@@ -23,7 +23,7 @@ export default function VoiceId() {
           <p>English is my second language. I pick up expressions from friends, professors and articles I read. Now I pick them up from AI too, thinking that the LLMs are better trained English writers than me. Sometimes people tell me that something I wrote on my own sounds like AI. With shock, it makes me wonder how I recognize my own voice in the first place.</p>
         </div>
       </section>
-      <section>
+      <section id="sound-like-me" data-toc="Sound like me?">
         <h2>Does this sound like me?</h2>
         <div>
           <p>In Human-AI Partnership, a course I took at the University of Washington, I designed a weekly exercise called Voice ID Check. I wanted to understand what I was picking up on when I recognized myself in a sentence. Why did some words feel like mine and others feel borrowed?</p>
@@ -41,7 +41,7 @@ export default function VoiceId() {
           <p>With the elevator pitch, I liked the wording and barely recognized myself in it (even though it strengthened what I wanted to convey). Here I recognized myself right away and still wanted to rewrite it.</p>
         </div>
       </section>
-      <section>
+      <section id="borrowing" data-toc="Borrowing or copying?">
         <h2>When does borrowing become copying?</h2>
         <div>
           <p>If a friend had said “steak night” and I’d used it in my pitch, would I have spent this much time thinking about it?</p>
@@ -49,7 +49,7 @@ export default function VoiceId() {
           <p>In the pitch, I wanted people to understand how someone could change what she ate and who she ate with and still think she was just getting older. “Steak night” gave the audience a way to picture what she’d stopped doing. I could explain why I kept it even though I’d checked “Doesn’t sound like me.”</p>
         </div>
       </section>
-      <section>
+      <section id="my-own-writing" data-toc="My own writing">
         <h2>What I could hear in my own writing</h2>
         <div>
           <p>Before Voice ID Check, I would have told you I recognized my writing by my word choice, punctuation and grammar patterns. I tend to write short, direct sentences and use a lot of commas. Four weeks later, I would have given you the same answer.</p>
@@ -59,14 +59,14 @@ export default function VoiceId() {
           <p>Or maybe it had more to do with the sample. I’d only reviewed nine sentence-level excerpts, all selected by AI. I don’t know what it left out or whether it favored certain kinds of sentences. I also never tried coding a whole paragraph. How do I lead into an idea? When do I stop explaining and trust the reader to follow? I’d have a hard time answering either question from a sentence in isolation.</p>
         </div>
       </section>
-      <section>
+      <section id="a-reader" data-toc="What a reader heard">
         <h2>What a reader heard</h2>
         <div>
           <p>A peer who reviewed my product management work told me she could tell the thinking was mine when she asked me questions. But when she read the write-ups on their own, they sounded like AI to her.</p>
           <p>She suggested I study the patterns people associate with <a href="https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns" target="_blank" rel="noopener">AI writing</a> so I could recognize when several showed up together in my work. I started thinking about someone opening my portfolio for the first time. If the writing gives them a reason to doubt that I did the work, will I ever get to answer their questions?</p>
         </div>
       </section>
-      <section>
+      <section id="next" data-toc="What I’d try next">
         <h2>What I’d try next</h2>
         <div>
           <p>I’d like to read the same passages twice. On the first pass, I’d mark what I notice on my own. On the second, I’d try a deductive approach, starting with features researchers have used to study voice in second-language writing. Then I’d compare what I noticed each time.</p>

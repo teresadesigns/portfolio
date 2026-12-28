@@ -72,7 +72,7 @@ The outline on the left uses the `short` name of each part. Aim for two or three
 
 ## An essay
 
-`app/styles/essay.css`. The name of a part is on the left and its text is on the right, one column on tablets and phones. Text is 20px, and the first quote is the only big one. The AI Use Disclosure closes the page under a short line, like a footnote. No color, no box.
+`app/styles/essay.css`. The name of a part is on the left and its text is on the right, one column on tablets and phones. It has the same outline on the left edge as every other page. Text is 20px, and the first quote is the only big one. The AI Use Disclosure closes the page under a short line, like a footnote. No color, no box.
 
 ## Pictures and charts
 

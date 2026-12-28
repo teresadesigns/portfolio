@@ -7,6 +7,7 @@ import { Picture } from "@/components/pictures";
 import { ProjectTitle } from "@/components/project-title";
 import { getFeatured } from "@/lib/curius";
 import { project, projects, type Project } from "@/lib/projects";
+import { essay } from "@/app/writing/voice-id/essay";
 import { EMAIL, pageMetadata, siteDescription, siteTitle } from "@/lib/seo";
 
 export const metadata = pageMetadata({ path: "/", title: siteTitle, description: siteDescription, ownImage: true });
@@ -86,6 +87,19 @@ export default async function Home() {
         <h2><Link href="/playground">Playground</Link></h2>
         <Gallery pieces={pieces} preview />
         <Link className="go" href="/playground">Explore all design work <Arrow /></Link>
+      </section>
+
+      <section className="home-part" id="writing" data-toc="Writing">
+        <Link href={essay.path} className="home-more">
+          <h2>Writing</h2>
+          <div className="home-essay">
+            <h3>{essay.title}</h3>
+            <div>
+              <p>{essay.hook}</p>
+              <p><span className="go">Read the essay <Arrow /></span></p>
+            </div>
+          </div>
+        </Link>
       </section>
 
       <section className="home-part" id="reading" data-toc="Reading">
