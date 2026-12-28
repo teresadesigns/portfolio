@@ -24,7 +24,8 @@ The styles are in `app/styles/home.css`. Every part after the opening has a gian
 - The yellow, lilac and blue grounds and the white papers stay the same in dark mode.
 - In Work, pictures in a row have the same height, and titles, roles and results start on the same lines. No tiles of different heights. Teresa tried a mosaic with round tiles and found it too messy.
 - Under a project comes the title, then Teresa’s role with the method and the number of people in bold, then what came out of it. Recruiters look for the role first.
-- Every part has a lot of empty room around it, `--air` in `home.css`, 128 to 176px on a computer and 104px on a phone. Teresa wants the page calm, not like a shop. The dark strip starts just below the first screen.
+- Every part has a lot of empty room around it, `--air` in `home.css`, 128 to 176px on a computer and 104px on a phone. Teresa wants the page calm, not like a shop. The dark strip starts just below the first screen, and its black goes 28px above and below the photos, 20px on a phone.
+- The fourth wall in the opening is empty, with a dashed lilac outline. It asks “What’s in your users’ way?”, and a click writes to Teresa. It stands for the reader’s next problem, never for their team, because the walls are what is in the way. It does not come down. The quotes in the walls are 20px on a computer, about 3 words on a line, and the project names 14px. Under the drawing are the role, large, and two short lines of at most 8 words.
 - The dark strip under the opening is about Teresa as a person, with small photos and short sentences. Every sentence is also on About or in a project. To add a photo, put a 264px high picture in `public/strip/` and a line in `components/strip.tsx`.
 - The signature in the footer goes to the homepage, on every page.
 
@@ -57,7 +58,7 @@ Hanken Grotesk everywhere. Weight 400 for text, 500 for titles, 600 for small la
 | `--title-s` | 22 to 26 | Lead sentences, project titles, findings |
 | `--title-xs` | 20 | Small titles inside a part |
 | `--text` | 18 | Text |
-| `--text-s` | 16 | Captions, labels, facts. Small previews and mobile walls use smaller labels |
+| `--text-s` | 16 | Captions, labels, facts. Small previews and the homepage walls use smaller labels |
 
 Big type is tight (-0.035em) and text is normal. Keep body paragraphs and captions within 42em. The homepage opening uses 5.87cqw on desktop and 8.6cqw up to 52px through 860px, with larger type for “people” and “support”. Featured quotes use 30 to 60px.
 
@@ -108,7 +109,7 @@ The outline on the left uses the `short` name of each part. Aim for two or three
 - A press gives a little (`scale(0.985)` for pictures, `0.97` for buttons) in 160ms.
 - When the giant “Work” is gone, a small “Work” stays at the top of the screen until the projects end. The other names scroll away.
 - The dark strip moves at about 48px per second. It stops under a mouse and for the keyboard, and opens About. With reduced motion it stands still and people can push it sideways.
-- “Let’s connect” on the homepage is the one filled button on the site. Its words are 20px, with square corners, white on the blue ground and black on hover.
+- “Let’s connect” is the one filled button on the site. It is at the end of the homepage and on the empty wall, lilac there and black on hover. Its words are 20px, with square corners, white on the blue ground and black on hover.
 - An email link also copies the address and says so, because without a mail app it does nothing.
 - The walls and the transition from a tile into its page take 300ms. Keep other interface transitions shorter.
 - An opened Playground piece shows one big picture with the story, then more pictures in rows of the same height (`more` in `lib/playground.ts`). Show the steps and the real result, like the printed T-shirts. No photos from other people, no characters from films, no faces of students.

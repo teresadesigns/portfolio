@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Arrow } from "@/components/arrow";
-import { Email } from "@/components/email";
+import { Email, NextWall } from "@/components/email";
 import { Gallery } from "@/components/gallery";
 import { Panel } from "@/components/panel";
 import { Picture } from "@/components/pictures";
@@ -61,17 +61,15 @@ export default async function Home() {
                 <small>{w.name}<i>{w.more}</i></small>
               </Link>
             ))}
+            <NextWall />
             <p className="gap-end" aria-hidden="true">and the <strong>support</strong> they need.</p>
           </div>
           <div className="gap-foot">
-            <div>
-              <p>UX researcher in healthcare and behavior change</p>
-              <p>I do interviews, usability tests, surveys and statistics</p>
-            </div>
-            <div>
-              <p>Looking for full-time UX research and human factors roles from June&nbsp;2027</p>
-              <p>MS in Human Centered Design &amp; Engineering, University of Washington</p>
-            </div>
+            <p>UX researcher in healthcare and behavior change</p>
+            <p>
+              <span>MS HCDE student at University of Washington.</span>{" "}
+              <span>Open to full-time roles from June&nbsp;2027.</span>
+            </p>
           </div>
         </section>
       </div>

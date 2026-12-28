@@ -1,13 +1,13 @@
 /* ---------- First screen ----------
    The drawing is the sentence. The walls stand on one line that goes from the people to the support. */
 /* The walls are lower than they could be, so there is white around them. The dark strip comes after the first screen. */
-.gap { --h: clamp(280px, calc(100svh - 540px), 400px); padding-top: 32px; container-type: inline-size; }
+.gap { --h: clamp(344px, calc(100svh - 516px), 464px); padding-top: clamp(40px, calc(16svh - 80px), 72px); container-type: inline-size; }
 .gap-say, .gap-end { font-weight: 500; letter-spacing: -0.03em; }
 /* The line is as wide as the page at every size, so it never breaks. */
 .gap-say { font-size: 5.87cqw; line-height: 1; }
 @media (min-width: 861px) { .gap-say { white-space: nowrap; } }
 .gap-end strong { font-weight: inherit; }
-.gap-field { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto; grid-template-rows: var(--h) 4px; align-items: end; column-gap: 16px; margin-top: 80px; }
+.gap-field { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)) auto; grid-template-rows: var(--h) 4px; align-items: end; column-gap: 16px; margin-top: 56px; }
 .gap-field::after { content: ""; grid-area: 2 / 1 / 3 / -1; height: 100%; background: var(--foreground); }
 .gap-end { padding-bottom: 16px; font-size: min(50px, 4cqw); line-height: 1.02; }
 .gap-end:first-child { margin-right: 16px; }
@@ -19,8 +19,11 @@
 .wall:nth-of-type(3) { --rise: 0.88; }
 .wall::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tone); transform-origin: bottom; }
 .wall span, .wall small { text-wrap: balance; }
-.wall span { font-size: clamp(21px, 2vw, 28px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.14; }
-.wall small { font-size: var(--text-s); line-height: 1.3; }
+/* About 3 words on a line. */
+.wall span { font-size: clamp(15px, 1.5625vw, 20px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
+/* The lines of this one fill from the top, so “They feel guilty” stays together. */
+@media (min-width: 1024px) { .wall:nth-of-type(3) span { text-wrap: wrap; } }
+.wall small { font-size: 14px; line-height: 1.3; }
 .wall::before, .wall span { transition: transform 300ms var(--ease-out); }
 .wall:hover { color: var(--on); }
 .wall:focus-visible { outline: 3px solid currentColor; outline-offset: -8px; }
@@ -31,15 +34,30 @@
 }
 @media (hover: none) and (prefers-reduced-motion: no-preference) { .wall:active::before { transform: scaleY(0.985); transition-duration: 160ms; } }
 
-.gap-foot { display: flex; justify-content: space-between; gap: 32px; margin-top: 48px; }
-.gap-foot p { text-wrap: pretty; }
-.gap-foot div:last-child { flex: none; text-align: right; }
-/* What Teresa is, and what Teresa looks for. Recruiters read these two first. */
-.gap-foot p:first-child { font-weight: 600; }
+/* The empty wall. Its outline is a stronger lilac, because the pale one is hard to see on white. */
+.wall-next { --rise: 0.76; --dash: #a68fdc; gap: 0; padding: 0; color: inherit; }
+.wall-next::before { border: 2px dashed var(--dash); border-bottom: 0; background: none; transition: background-color 150ms ease; }
+.wall-next > span { padding: 16px 16px 0; }
+.wall-next small { display: block; padding: 0 16px 12px; }
+.wall-next b { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: var(--tone); color: var(--on); font-size: clamp(15px, 1.2vw, 16px); font-weight: 600; white-space: nowrap; }
+.wall-next:focus-visible { outline-color: var(--accent); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .wall-next:hover::before { background: var(--tone); }
+  .wall-next:hover b { background: var(--ink); color: #fff; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .wall-next:hover::before, .wall-next:hover span { transform: none; }
+}
+
+.gap-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; margin-top: 48px; }
+/* What Teresa is. Recruiters read this first. */
+.gap-foot p:first-child { font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+.gap-foot p:last-child { flex: none; font-size: var(--text-s); line-height: 1.5; text-align: right; color: var(--muted); }
+.gap-foot span { display: block; }
 
 /* ---------- The dark strip ----------
    A narrow row about Teresa between the opening and the projects. It runs like the news at the bottom of a TV. */
-.strip { display: flex; align-items: center; min-height: 88px; overflow: hidden; margin-top: 128px; border: none; background: var(--dark); color: #fff; font-size: var(--title-xs); letter-spacing: -0.01em; }
+.strip { display: flex; align-items: center; padding-block: 28px; overflow: hidden; margin-top: 128px; border: none; background: var(--dark); color: #fff; font-size: var(--title-xs); letter-spacing: -0.01em; }
 .strip-run { display: flex; flex: none; justify-content: space-around; min-width: 100%; animation: strip 90s linear infinite; }
 @keyframes strip { to { transform: translateX(-100%); } }
 .strip-item { display: flex; align-items: center; gap: 20px; flex: none; margin-right: 56px; white-space: nowrap; }
@@ -147,19 +165,25 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
 @media (max-width: 860px) {
   /* The same drawing, smaller. The words that stood beside the walls go above and below them. */
   .home { --air: 104px; }
-  .gap { --h: clamp(192px, 43vw, 300px); padding-top: 0; }
+  .gap { --h: clamp(212px, 49vw, 340px); padding-top: 0; }
   .gap-say { font-size: min(8.6cqw, 52px); line-height: 1.04; text-wrap: balance; }
-  .gap-field { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto var(--h) 4px auto; margin-top: 0; }
+  .gap-field { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto var(--h) 4px auto auto; margin-top: 0; }
   .gap-field::after { grid-row: 3; }
-  .gap-end:first-child { grid-column: 1 / -1; margin: 0; font-size: min(11cqw, 66px); font-weight: 600; }
+  .gap-end:first-child { grid-column: 1 / -1; margin: 0; padding-bottom: 20px; font-size: min(11cqw, 66px); font-weight: 600; }
   .gap-end:last-child { grid-area: 4 / 1 / 5 / -1; width: auto; margin: 0; padding: 12px 0 0; text-align: right; font-size: min(6.4cqw, 40px); }
   .gap-end strong { font-size: min(11cqw, 66px); font-weight: 600; }
-  .wall span { font-size: clamp(13px, 4.1vw, 26px); }
-  .wall small { font-size: clamp(12px, 3.5vw, 16px); line-height: 1.2; }
-  .gap-foot, .gap-foot div, .gap-foot div:last-child { display: flex; flex-direction: column; gap: 8px; text-align: left; }
-  .gap-foot { margin-top: 40px; }
+  .wall span { font-size: clamp(13px, 3.55vw, 18px); }
+  .wall small { font-size: clamp(12px, 3.1vw, 14px); line-height: 1.2; }
+  .gap-foot { flex-direction: column; align-items: flex-start; margin-top: 48px; }
+  .gap-foot p:last-child { text-align: left; }
+  /* The empty wall is under the drawing, as wide as the page. */
+  .wall.wall-next { grid-area: 5 / 1 / 6 / -1; height: auto; margin-top: 36px; padding: 0; }
+  .wall-next::before { border-bottom: 2px dashed var(--dash); }
+  .wall-next > span { font-size: clamp(23px, 6.4vw, 30px); }
+  .wall-next small { padding: 8px 16px 16px; font-size: var(--text-s); }
+  .wall-next b { padding-block: 14px; font-size: var(--text); }
 
-  .strip { font-size: var(--text); min-height: 72px; margin-top: 72px; }
+  .strip { font-size: var(--text); padding-block: 20px; margin-top: 72px; }
   .strip img { height: 72px; }
   .strip-item { gap: 16px; margin-right: 32px; }
   .work { margin-bottom: 88px; }

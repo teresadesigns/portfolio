@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { Arrow } from "@/components/arrow";
 import { EMAIL } from "@/lib/seo";
 
 /**
@@ -30,6 +31,32 @@ export function Email({ children }: { children?: ReactNode }) {
     <>
       <a href={`mailto:${EMAIL}`} onClick={copy}>{children ?? (says || EMAIL)}</a>
       <span role="status" className={children ? "email-says" : "sr-only"}>{says}</span>
+    </>
+  );
+}
+
+/** The empty wall in the drawing on the homepage. It stands for the next problem, and it writes to Teresa. */
+export function NextWall() {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 8000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  const copy = () => navigator.clipboard?.writeText(EMAIL).then(() => setCopied(true), () => {});
+
+  return (
+    <>
+      <a href={`mailto:${EMAIL}`} onClick={copy} className="wall wall-next" data-tone="lilac">
+        <span>What’s in your users’ way?</span>
+        <div>
+          <small>{copied ? "My email address is copied" : "Let’s find out together"}</small>
+          <b>Let’s connect <Arrow out /></b>
+        </div>
+      </a>
+      <i role="status" className="sr-only">{copied ? "My email address is copied" : ""}</i>
     </>
   );
 }

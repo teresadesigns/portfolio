@@ -4,7 +4,7 @@ type Item = { says: string; pic?: { src: string; width: number; alt: string } };
 
 // What Teresa does, in small. Every line is also on the About page or in a project.
 const items: Item[] = [
-  { says: "Hello from Seattle." },
+  { says: "Hello from Seattle :)" },
   { says: "I’m Teresa.", pic: { src: "/strip/teresa.webp", width: 264, alt: "Teresa smiling in front of palm trees" } },
   { says: "I studied industrial design in Taiwan." },
   { says: "I sketch my ideas by hand.", pic: { src: "/strip/sketch.webp", width: 359, alt: "Blue and yellow pen sketches of Pebble" } },
