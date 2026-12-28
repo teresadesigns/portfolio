@@ -2,13 +2,15 @@ import { Gallery } from "@/components/gallery";
 import { pieces } from "@/lib/playground";
 import Link from "next/link";
 import { Arrow } from "@/components/arrow";
+import { Email } from "@/components/email";
 import { Panel } from "@/components/panel";
 import { Picture } from "@/components/pictures";
 import { ProjectTitle } from "@/components/project-title";
+import { StickyTitle } from "@/components/sticky-title";
 import { getFeatured } from "@/lib/curius";
 import { project, projects, type Project } from "@/lib/projects";
 import { essay } from "@/app/writing/voice-id/essay";
-import { EMAIL, pageMetadata, siteDescription, siteTitle } from "@/lib/seo";
+import { pageMetadata, siteDescription, siteTitle } from "@/lib/seo";
 
 export const metadata = pageMetadata({ path: "/", title: siteTitle, description: siteDescription, ownImage: true });
 
@@ -76,7 +78,7 @@ export default async function Home() {
       </section>
 
       <section className="home-part" id="work" data-toc="Work">
-        <h2>Work</h2>
+        <StickyTitle>Work</StickyTitle>
         <div className="work-grid">
           <Tile project={first} quote={{ text: "I might need a tech person or my kids to help me.", who: "One of the 30 people who tried the training. The photo is a stock photo." }} />
           {rest.map((p) => <Tile key={p.href} project={p} />)}
@@ -85,7 +87,7 @@ export default async function Home() {
 
       <section className="home-part" id="thoughts" data-toc="Thoughts">
         <Link href={essay.path} className="home-more">
-          <h2>Thoughts</h2>
+          <StickyTitle>Thoughts</StickyTitle>
           <div className="home-essay">
             <h3>{essay.title}</h3>
             <div>
@@ -97,14 +99,14 @@ export default async function Home() {
       </section>
 
       <section className="home-part" id="playground" data-toc="Playground">
-        <h2><Link href="/playground">Playground</Link></h2>
+        <StickyTitle><Link href="/playground">Playground</Link></StickyTitle>
         <Gallery pieces={pieces} preview />
         <Link className="go" href="/playground">Explore all design work <Arrow /></Link>
       </section>
 
       <section className="home-part" id="reading" data-toc="Reading">
         <Link href="/reading" className="home-more">
-          <h2>Reading</h2>
+          <StickyTitle>Reading</StickyTitle>
           {reading.length > 0 && (
             <div className="home-marks">
               {reading.map((r) => (
@@ -120,7 +122,7 @@ export default async function Home() {
         </Link>
       </section>
 
-      <p className="hello">Still curious? <a href={`mailto:${EMAIL}`}>Let’s connect <Arrow out /></a></p>
+      <div className="hello">Still curious? <Email>Let’s connect <Arrow out /></Email></div>
     </div>
   );
 }

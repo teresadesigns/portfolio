@@ -86,6 +86,8 @@ The outline on the left uses the `short` name of each part. Aim for two or three
 
 - A hover changes a color in 150ms. Pictures never move on hover. The walls on the homepage are the one exception, they come down when the mouse is on them.
 - A press gives a little (`scale(0.985)` for pictures, `0.97` for buttons) in 160ms.
+- The title of a part on the homepage stays at the top of the screen until its part ends. It keeps its size on desktop. On phones and tablets it gets smaller by `transform`, so nothing under it moves.
+- An email link also copies the address and says so, because without a mail app it does nothing.
 - The walls and the transition from a tile into its page take 300ms. Keep other interface transitions shorter.
 - The Playground row moves at 60px per second, one pixel a frame. A mouse or a finger on it and keyboard focus hold it. The arrows, the bar and a sideways swipe stop it. The Playground page has a Pause and Play button, and the homepage has none. It stands still for visitors who prefer reduced motion. Keep the static grid available.
 - Hovers are only for a real mouse, and reduced motion turns the movement off.

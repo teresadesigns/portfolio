@@ -1,4 +1,5 @@
-import { EMAIL, LINKEDIN, pageMetadata, ProfileJsonLd } from "@/lib/seo";
+import { LINKEDIN, pageMetadata, ProfileJsonLd } from "@/lib/seo";
+import { Email } from "@/components/email";
 import { Rows, Section } from "@/components/parts";
 
 export const metadata = pageMetadata({
@@ -49,7 +50,7 @@ export default function AboutPage() {
             <div>
               <dt>Contact</dt>
               <dd>
-                <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+                <p><Email /></p>
                 <p><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></p>
                 <p><a href="/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></p>
               </dd>

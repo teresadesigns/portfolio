@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { EMAIL, LINKEDIN } from "@/lib/seo";
+import { LINKEDIN } from "@/lib/seo";
+import { Email } from "./email";
 import { Signature } from "./signature";
 
 export function Footer() {
@@ -8,7 +9,7 @@ export function Footer() {
       <div className="wrap">
         <div>
           <Signature width={190} />
-          <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+          <p><Email /></p>
           <p><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></p>
         </div>
         <nav aria-label="Footer">
