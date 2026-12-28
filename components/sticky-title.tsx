@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** The title of a part on the homepage. It stays at the top of the screen until its part ends. */
+/** The title of the projects on the homepage. It stays at the top of the screen until its part ends. */
 export function StickyTitle({ children }: { children: ReactNode }) {
   const title = useRef<HTMLHeadingElement>(null);
 

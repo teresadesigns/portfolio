@@ -87,7 +87,7 @@ export default async function Home() {
 
       <section className="home-part" id="thoughts" data-toc="Thoughts">
         <Link href={essay.path} className="home-more">
-          <StickyTitle>Thoughts</StickyTitle>
+          <h2>Thoughts</h2>
           <div className="home-essay">
             <h3>{essay.title}</h3>
             <div>
@@ -99,14 +99,14 @@ export default async function Home() {
       </section>
 
       <section className="home-part" id="playground" data-toc="Playground">
-        <StickyTitle><Link href="/playground">Playground</Link></StickyTitle>
+        <h2><Link href="/playground">Playground</Link></h2>
         <Gallery pieces={pieces} preview />
         <Link className="go" href="/playground">Explore all design work <Arrow /></Link>
       </section>
 
       <section className="home-part" id="reading" data-toc="Reading">
         <Link href="/reading" className="home-more">
-          <StickyTitle>Reading</StickyTitle>
+          <h2>Reading</h2>
           {reading.length > 0 && (
             <div className="home-marks">
               {reading.map((r) => (
@@ -122,7 +122,7 @@ export default async function Home() {
         </Link>
       </section>
 
-      <div className="hello">Still curious? <Email>Let’s connect <Arrow out /></Email></div>
+      <div className="hello" data-tone="blue">Still curious? <Email>Let’s connect <Arrow out /></Email></div>
     </div>
   );
 }

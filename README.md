@@ -29,7 +29,7 @@ pnpm check      # types, lint and build
 | `app/writing/voice-id/` | The essay. `essay.ts` has its title and date. The words are Teresa's own, so change them only when Teresa asks |
 | `app/about/`, `app/playground/`, `app/reading/` | The other pages. Reading comes from Teresa's public list on Curius, and it updates every 6 hours |
 | `lib/playground.ts` | Every Playground piece. The homepage row, the Playground page and its text copy all read from here |
-| `components/sticky-title.tsx` | The titles on the homepage that stay at the top while people scroll |
+| `components/sticky-title.tsx` | The title “Work” on the homepage, which stays at the top while people scroll |
 | `components/email.tsx` | The email link. A click also copies the address |
 | `components/gallery.tsx` | The moving row, the grid and the viewer |
 | `components/case-study.tsx` | The frame of a case study |

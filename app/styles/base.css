@@ -20,7 +20,7 @@ figcaption { text-wrap: balance; }
 .title-rest { display: inline-block; }
 .arrow { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; stroke-width: 2.25; }
 .arrow.out { transform: rotate(-45deg); }
-@media (hover: hover) and (pointer: fine) { :is(a.go, .hello a, .end-all a, .page-top a, .facts a):hover { color: var(--foreground); } }
+@media (hover: hover) and (pointer: fine) { :is(a.go, .end-all a, .page-top a, .facts a):hover { color: var(--foreground); } }
 
 a { border-bottom: 1px solid currentColor; color: inherit; text-decoration: none; transition: color 150ms ease; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
