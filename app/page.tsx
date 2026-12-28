@@ -89,10 +89,11 @@ export default async function Home() {
       <section className="ground" id="thoughts" data-toc="Thoughts" data-tone="yellow">
         <div className="wrap">
           <h2 className="giant giant-think"><span>Thoughts</span></h2>
-          <Link href={essay.path} className="sheet-think" aria-labelledby="essay-title" aria-describedby="essay-hook">
+          <Link href={essay.path} className="sheet-think" aria-labelledby="essay-title" aria-describedby="essay-sub essay-hook essay-minutes">
             <h3 id="essay-title">{essay.title}</h3>
+            <p className="sub" id="essay-sub">{essay.about}</p>
             <p id="essay-hook">{essay.hook}</p>
-            <p className="go">Read the essay <Arrow /></p>
+            <p className="sheet-foot"><span className="go">Read the essay <Arrow /></span> <span id="essay-minutes">{essay.minutes} min read</span></p>
           </Link>
         </div>
       </section>

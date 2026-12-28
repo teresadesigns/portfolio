@@ -9,8 +9,12 @@ export default function VoiceId() {
     <article className="essay wrap">
       <EssayJsonLd {...essay} />
       <h1>{essay.title}</h1>
+      <p className="essay-sub">{essay.about}</p>
       <section id="the-pitch" data-toc="The pitch">
-        <p className="essay-date">Essay, <time dateTime={essay.published}>December 27, 2026</time></p>
+        <p className="essay-date">
+          <span>Essay, <time dateTime={essay.published}>December 27, 2026</time></span>{" "}
+          <span>{essay.minutes} min read</span>
+        </p>
         <div>
           <p>After studying a swallowing exercise game for older adults, I worked on a separate product management project about swallowing difficulties as an extension. I was drafting an elevator pitch for that project, and AI suggested this opening.</p>
           <blockquote>A 71-year-old who needs extra water to get food down and has quietly stopped joining steak night. She calls it aging, not a warning sign.</blockquote>

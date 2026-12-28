@@ -1,9 +1,12 @@
 /* ---------- An essay ----------
    The text is in the middle of the page, and the name of a part is on its left. */
 .essay h1 { max-width: 14em; font-size: var(--title-xxl); }
+.essay-sub { margin-top: 20px; font-size: var(--title-s); letter-spacing: -0.02em; line-height: 1.3; color: var(--muted); text-wrap: balance; }
 .essay-date { font-size: var(--text-s); color: var(--muted); }
+.essay-date span { display: block; }
+.essay-date span + span { margin-top: 4px; }
 .essay > section { display: grid; grid-template-columns: clamp(200px, 20.65%, 256px) minmax(0, 680px); column-gap: var(--gap); align-items: first baseline; margin-top: var(--part); }
-.essay > h1 + section { margin-top: 64px; }
+.essay > .essay-sub + section { margin-top: 64px; }
 .essay h2 { font-size: var(--title-s); }
 .essay section > div, .essay-note > * { grid-column: 2; }
 .essay section > div { font-size: var(--title-xs); line-height: 1.55; }
@@ -22,7 +25,8 @@
 
 @media (max-width: 860px) {
   .essay > section { display: block; max-width: 42em; }
-  .essay > h1 + section { margin-top: 24px; }
+  .essay-sub { margin-top: 16px; }
+  .essay > .essay-sub + section { margin-top: 32px; }
   .essay-date { margin-bottom: 48px; }
   .essay h2 { margin-bottom: 24px; font-size: var(--title-m); }
   .essay-note::before { display: block; }

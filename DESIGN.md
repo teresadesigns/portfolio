@@ -91,7 +91,7 @@ The outline on the left uses the `short` name of each part. Aim for two or three
 
 ## An essay
 
-`app/styles/essay.css`. The text is a 680px column in the middle of the page, and the name of a part is on its left. Tablets and phones have one column. The site calls this section “Thoughts”. It has the same outline on the left edge as every other page. Text is 20px, and the first quote is the only big one. The AI Use Disclosure closes the page under a short line, like a footnote. No color, no box.
+`app/styles/essay.css`. The text is a 680px column in the middle of the page, and the name of a part is on its left. Tablets and phones have one column. The site calls this section “Thoughts”. It has the same outline on the left edge as every other page. What it is about is a gray subtitle under the title, here and on the homepage card. The date and the reading time are small plain text, not tags in a pill. Text is 20px, and the first quote is the only big one. The AI Use Disclosure closes the page under a short line, like a footnote. No color, no box.
 
 ## Pictures and charts
 
