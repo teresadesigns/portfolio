@@ -18,13 +18,16 @@
 .foot svg { margin-bottom: 24px; color: var(--foreground); }
 .foot a { border: none; }
 .foot p + p { margin-top: 4px; }
+/* Work, About and Resume come first. */
+.foot li:nth-child(-n + 3) a { color: var(--foreground); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .foot li:nth-child(-n + 3) a:hover { color: var(--accent); } }
 .foot ul { display: grid; grid-template-columns: auto auto; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 4px 48px; }
 /* The next project already closes the page with a color. */
 main:has(> .case-study .end) + .foot { margin-top: 48px; }
 
 /* ---------- Outline on the left edge ----------
    The rows never change size, so nothing moves under the mouse. */
-.toc { position: fixed; left: 20px; top: 50%; z-index: 20; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 150ms ease, visibility 150ms; }
+.toc { position: fixed; left: 20px; top: 50%; z-index: 20; transform: translateY(-50%); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 150ms ease, visibility 150ms; }
 .toc[data-shown] { opacity: 1; visibility: visible; }
 .toc ul { position: relative; width: max-content; padding: 8px 0; pointer-events: none; }
 .toc ul::before { content: ""; position: absolute; inset: 0 -20px 0 0; background: var(--background); box-shadow: 0 0 0 1px var(--border); opacity: 0; transition: opacity 150ms ease; }

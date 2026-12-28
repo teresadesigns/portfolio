@@ -83,12 +83,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="home-part" id="playground" data-toc="Playground">
-        <h2><Link href="/playground">Playground</Link></h2>
-        <Gallery pieces={pieces} preview />
-        <Link className="go" href="/playground">Explore all design work <Arrow /></Link>
-      </section>
-
       <section className="home-part" id="thoughts" data-toc="Thoughts">
         <Link href={essay.path} className="home-more">
           <h2>Thoughts</h2>
@@ -100,6 +94,12 @@ export default async function Home() {
             </div>
           </div>
         </Link>
+      </section>
+
+      <section className="home-part" id="playground" data-toc="Playground">
+        <h2><Link href="/playground">Playground</Link></h2>
+        <Gallery pieces={pieces} preview />
+        <Link className="go" href="/playground">Explore all design work <Arrow /></Link>
       </section>
 
       <section className="home-part" id="reading" data-toc="Reading">
