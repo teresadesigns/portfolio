@@ -75,18 +75,20 @@
   .strip-run[aria-hidden] { display: none; }
 }
 
-/* ---------- A giant name for every part ----------
+/* ---------- A name for every part ----------
    Each part has its own ground. Work and Playground are white, Thoughts is yellow, Reading is lilac, and the end is
-   blue. The name is as wide as the page, and what belongs to it stands in front of its feet.
-   --fit is the size that fills the width. --w is the width of the page. --air is the empty room around every part. */
-.home { --w: min(var(--width), 100vw - 2 * var(--side)); --air: clamp(128px, 12.2vw, 176px); }
+   blue. The names are medium, with room under them. Only Playground is as wide as the page, with its pictures in front.
+   --name is the medium size. --under is the room between a name and what belongs to it.
+   --w is the width of the page. --air is the empty room around every part. */
+.home { --w: min(var(--width), 100vw - 2 * var(--side)); --air: clamp(128px, 12.2vw, 176px); --name: clamp(48px, 23px + 8.4vw, 144px); --under: clamp(28px, 3.4vw, 48px); }
 .giant { container-type: inline-size; }
-.giant span { display: block; font-size: calc(var(--fit) * 1cqw); line-height: 0.697; letter-spacing: -0.055em; white-space: nowrap; text-indent: calc(var(--edge) * -1em); }
-.giant-work { --fit: 45.2; --edge: 0.02; color: var(--accent); }
-.giant-think { --fit: 26.9; --edge: 0.014; }
-.giant-play { --fit: 22.75; --edge: 0.075; }
-.giant-read { --fit: 31.9; --edge: 0.075; }
-.giant-work span { overflow: clip; height: 0.57em; }
+.giant span { display: block; font-size: var(--name); line-height: 0.697; letter-spacing: -0.055em; white-space: nowrap; text-indent: calc(var(--edge) * -1em); }
+.giant-work { --edge: 0.02; margin-bottom: var(--under); color: var(--accent); }
+.giant-think { --edge: 0.014; }
+.giant-play { --edge: 0.075; }
+.giant-play span { font-size: 22.75cqw; }
+/* The tail of the g needs its own room. */
+.giant-read { --edge: 0.075; margin-bottom: calc(var(--name) * 0.21 + var(--under)); }
 .giant-part { margin-top: var(--air); }
 .ground { scroll-margin-top: 0; padding-block: calc(var(--air) - 16px) var(--air); background: var(--tone); color: var(--on); }
 .giant-part + .ground, .roll, .roll + .ground { margin-top: calc(var(--air) + 24px); }
@@ -120,15 +122,16 @@
 .work > a:active .work-pic { transform: scale(0.985); }
 @media (hover: hover) and (pointer: fine) { .work > a:hover h3 { color: var(--accent); } }
 
-/* White paper in front of the names on a color. It stays white in dark mode, like the colors. */
+/* White paper on a color. It stays white in dark mode, like the colors. The essay starts next to its name. */
+#thoughts .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
 .sheet-think, .marked figure { position: relative; background: #fff; color: var(--ink); }
-.sheet-think { display: block; width: 50%; margin: calc(var(--w) * -0.05) 0 0 auto; padding: clamp(36px, 3.9vw, 56px); border: none; }
+.sheet-think { display: block; padding: clamp(36px, 3.9vw, 56px); border: none; }
 .sheet-think h3 { font-size: var(--title-m); letter-spacing: -0.03em; transition: color 150ms ease; }
 .sheet-think p { margin-top: 24px; }
 .sheet-think .sub { margin-top: 12px; font-size: var(--title-xs); line-height: 1.3; color: #525252; text-wrap: balance; }
 .sheet-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; }
 .sheet-foot #essay-minutes { font-size: var(--text-s); color: #525252; }
-.marked { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 2.8vw, 40px); margin-top: calc(var(--w) * -0.054); border: none; }
+.marked { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 2.8vw, 40px); border: none; }
 .marked figure { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: clamp(32px, 3.4vw, 48px); }
 .marked blockquote { font-size: var(--title-s); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; transition: color 150ms ease; }
 .marked figcaption { font-size: var(--text-s); color: #525252; }
@@ -191,7 +194,9 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
   .work-pic, .work:nth-child(-n + 2) .work-pic { height: auto; aspect-ratio: 1.1; }
   .work:nth-child(1) { grid-column: 1 / -1; }
   .work:nth-child(1) .work-pic { aspect-ratio: 1.6; }
-  .sheet-think { width: 66%; }
+  #thoughts .wrap { grid-template-columns: minmax(0, 1fr); }
+  .giant-think { margin-bottom: calc(var(--name) * 0.21 + var(--under)); }
+  .sheet-think > p:not(.sheet-foot) { max-width: 34em; }
 }
 @media (max-width: 600px) {
   .gap-field { column-gap: 8px; }
@@ -201,7 +206,7 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
   .stick + * { margin-top: -48px; }
   .work, .work:nth-child(-n + 2) { grid-column: 1 / -1; }
   .work-pic, .work:nth-child(-n + 2) .work-pic { aspect-ratio: 1.15; }
-  .sheet-think { width: auto; padding: 24px; }
+  .sheet-think { padding: 24px; }
   .sheet-think p { margin-top: 16px; }
   .marked { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .marked figure { gap: 24px; padding: 24px; }

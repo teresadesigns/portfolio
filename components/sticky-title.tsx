@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** A small name at the top of the screen. It shows after the giant word is gone, until its part ends. */
+/** A small name at the top of the screen. It shows after the large word is gone, until its part ends. */
 export function StickyTitle({ children }: { children: ReactNode }) {
   const title = useRef<HTMLParagraphElement>(null);
 
