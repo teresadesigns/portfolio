@@ -76,7 +76,7 @@
 }
 
 /* ---------- A name for every part ----------
-   Each part has its own ground. Work and Playground are white, Thoughts is yellow, Reading is lilac, and the end is
+   Each part has its own ground. Work and Playground are white, Thoughts is yellow, Reading is light blue, and the end is
    blue. The names are medium, with room under them. Only Playground is as wide as the page, with its pictures in front.
    --name is the medium size. --under is the room between a name and what belongs to it.
    --w is the width of the page. --air is the empty room around every part. */
@@ -91,7 +91,12 @@
 .giant-read { --edge: 0.075; margin-bottom: calc(var(--name) * 0.21 + var(--under)); }
 .giant-part { margin-top: var(--air); }
 .ground { scroll-margin-top: 0; padding-block: calc(var(--air) - 16px) var(--air); background: var(--tone); color: var(--on); }
-.giant-part + .ground, .roll, .roll + .ground { margin-top: calc(var(--air) + 24px); }
+/* The yellow turns into the light blue, from the middle of Thoughts to the middle of Reading. The steps start and end
+   slowly, so there is no edge. */
+#thoughts, #reading { --a: #f6dc45; --b: #dbe6fd; --half: color-mix(in oklab, var(--a), var(--b)); }
+#thoughts { background: linear-gradient(var(--a) 50%, color-mix(in oklab, var(--a), var(--b) 4.3%) 62.5%, color-mix(in oklab, var(--a), var(--b) 15.6%) 75%, color-mix(in oklab, var(--a), var(--b) 31.6%) 87.5%, var(--half)); }
+#reading { background: linear-gradient(var(--half), color-mix(in oklab, var(--a), var(--b) 68.4%) 12.5%, color-mix(in oklab, var(--a), var(--b) 84.4%) 25%, color-mix(in oklab, var(--a), var(--b) 95.7%) 37.5%, var(--b) 50%); }
+.giant-part + .ground, .roll, .roll + .hello { margin-top: calc(var(--air) + 24px); }
 
 /* The small name that stays at the top while people look at the projects */
 .stick { --bar: 56px; position: sticky; top: 0; z-index: 10; height: var(--bar); font-size: var(--title-s); font-weight: 500; line-height: var(--bar); letter-spacing: -0.02em; opacity: 0; pointer-events: none; transition: opacity 150ms ease; }

@@ -96,13 +96,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="roll" id="playground" data-toc="Playground">
-        <div className="wrap"><h2 className="giant giant-play"><span>Playground</span></h2></div>
-        <Gallery pieces={pieces} preview />
-        <div className="wrap"><Link className="go" href="/playground">Explore all design work <Arrow /></Link></div>
-      </section>
-
-      <section className="ground" id="reading" data-toc="Reading" data-tone="lilac">
+      <section className="ground" id="reading" data-toc="Reading" data-tone="sky">
         <div className="wrap">
           <h2 className="giant giant-read"><span>Reading</span></h2>
           <Link href="/reading" className="marked">
@@ -115,6 +109,12 @@ export default async function Home() {
             <p className="go">Papers and articles I save, with the passages I highlighted <Arrow /></p>
           </Link>
         </div>
+      </section>
+
+      <section className="roll" id="playground" data-toc="Playground">
+        <div className="wrap"><h2 className="giant giant-play"><span>Playground</span></h2></div>
+        <Gallery pieces={pieces} preview />
+        <div className="wrap"><Link className="go" href="/playground">Explore all design work <Arrow /></Link></div>
       </section>
 
       <div className="hello" data-tone="blue">

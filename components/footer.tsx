@@ -19,8 +19,8 @@ export function Footer() {
             <li><Link href="/about">About</Link></li>
             <li><a href="/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
             <li><Link href="/writing/voice-id">Thoughts</Link></li>
-            <li><Link href="/playground">Playground</Link></li>
             <li><Link href="/reading">Reading</Link></li>
+            <li><Link href="/playground">Playground</Link></li>
           </ul>
         </nav>
       </div>

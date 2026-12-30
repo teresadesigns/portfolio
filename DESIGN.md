@@ -16,12 +16,13 @@ The styles are in `app/styles/home.css`. Every part after the opening has a name
 | --- | --- | --- |
 | Work | page | the five projects in an even grid |
 | Thoughts | yellow | one white paper with the essay |
+| Reading | light blue | two white papers with passages Teresa highlighted |
 | Playground | page | the rolling row, from edge to edge |
-| Reading | lilac | two white papers with passages Teresa highlighted |
 | The end and the footer | pen blue | “Still curious?” and “Let’s connect” |
 
 - The whole word shows. On a computer, the essay starts next to “Thoughts”. The rolling pictures stand in front of “Playground”, and half of its tails show, or the y looks like a v.
-- The yellow, lilac and blue grounds and the white papers stay the same in dark mode.
+- The yellow turns into the light blue slowly, from the middle of Thoughts to the middle of Reading. Teresa chose this, and it is the only gradient on the site.
+- The yellow and blue grounds and the white papers stay the same in dark mode.
 - In Work, pictures in a row have the same height, and titles, roles and results start on the same lines. No tiles of different heights. Teresa tried a mosaic with round tiles and found it too messy.
 - Under a project comes the title, then Teresa’s role with the method and the number of people in bold, then what came out of it. Recruiters look for the role first.
 - Every part has a lot of empty room around it, `--air` in `home.css`, 128 to 176px on a computer and 104px on a phone. Teresa wants the page calm, not like a shop. The dark strip starts just below the first screen, and its black goes 28px above and below the photos, 20px on a phone.
