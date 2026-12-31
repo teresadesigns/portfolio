@@ -49,7 +49,7 @@ export function NextWall() {
 
   return (
     <>
-      <a href={`mailto:${EMAIL}`} onClick={copy} className="wall wall-next" data-tone="lilac">
+      <a href={`mailto:${EMAIL}`} onClick={copy} className="wall wall-next" data-tone="lilac" data-copied={copied || undefined}>
         <span>What’s in your users’ way?</span>
         <div>
           <small>{copied ? "My email address is copied" : "Let’s find out together"}</small>
