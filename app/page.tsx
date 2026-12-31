@@ -54,7 +54,7 @@ export default async function Home() {
           <h1 className="sr-only">Teresa Yeh studies what stands between people and the support they need.</h1>
           <p className="gap-say" aria-hidden="true">Teresa Yeh studies what stands between</p>
           <div className="gap-field">
-            <p className="gap-end" aria-hidden="true"><strong>people</strong></p>
+            <p className="gap-end" aria-hidden="true">people</p>
             {walls.map((w) => (
               <Link key={w.href} href={w.href} className="wall" data-tone={project(w.href).tone}>
                 <span>{w.says}</span>

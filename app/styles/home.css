@@ -211,7 +211,7 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
   .gap-end:first-child, .gap-end:last-child { grid-area: auto; margin-inline: var(--side); font-size: 7.2cqw; font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; }
   .gap-end:first-child { padding-bottom: 6px; }
   .gap-end:last-child { padding-top: 8px; text-align: left; white-space: nowrap; }
-  .gap-end strong { font-size: inherit; font-weight: 700; }
+  .gap-end strong { font-size: inherit; font-weight: inherit; }
   .wall, .wall.wall-next { grid-area: auto; justify-content: center; gap: 4px; width: 82%; height: auto; min-height: 74px; margin: 0; padding: 8px 16px; }
   .wall:nth-of-type(odd) { padding-left: var(--side); }
   .wall:nth-of-type(even) { margin-left: 18%; }
