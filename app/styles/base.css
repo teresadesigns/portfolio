@@ -17,7 +17,8 @@ strong, b { font-weight: 600; }
 i { font-style: normal; }
 p, dd, li, blockquote { text-wrap: pretty; }
 figcaption { text-wrap: balance; }
-.title-rest { display: inline-block; }
+/* Each part of a title with a colon is its own block, or Safari breaks the short first part in two. */
+.title-part { display: inline-block; }
 .arrow { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; stroke-width: 2.25; }
 .arrow.out { transform: rotate(-45deg); }
 @media (hover: hover) and (pointer: fine) { :is(a.go, .end-all a, .page-top a, .facts a):hover { color: var(--foreground); } }

@@ -196,7 +196,7 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
   .strip-item { gap: 16px; margin-right: 32px; }
   .work { margin-bottom: 88px; }
   .work, .work:nth-child(-n + 2) { grid-column: span 6; }
-  /* A real height, not an aspect-ratio. Safari makes the subgrid row too short with an aspect-ratio, and the title goes under the picture. */
+  /* A real height, not an aspect-ratio. With a subgrid, Safari works out the row from the width of one column of twelve, not the whole picture, and the title goes under the picture. */
   .work-pic, .work:nth-child(-n + 2) .work-pic { height: calc((var(--w) - 24px) / 2 / 1.1); }
   .work:nth-child(1) { grid-column: 1 / -1; }
   .work:nth-child(1) .work-pic { height: calc(var(--w) / 1.6); }
@@ -231,7 +231,14 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
   .stick { --bar: 48px; }
   .stick + * { margin-top: -48px; }
   .work, .work:nth-child(-n + 2) { grid-column: 1 / -1; }
-  .work-pic, .work:nth-child(-n + 2) .work-pic { height: calc(var(--w) / 1.15); }
+  /* One project to a row, so the rows don't have to line up. Plain blocks can't lose the title under the picture. */
+  .work, .work > a { display: block; }
+  .work { margin-bottom: 56px; }
+  .work-pic, .work:nth-child(-n + 2) .work-pic { height: calc(100vw / 1.15); margin-inline: calc(-1 * var(--side)); }
+  .work h3 { margin-top: 20px; font-size: min(6.7vw, 28px); line-height: 1.12; letter-spacing: -0.03em; }
+  .work .title-part:first-child { white-space: nowrap; }
+  .work h3 + p { margin-top: 10px; color: var(--muted); font-weight: 400; }
+  .work h3 + p + p { display: none; }
   .sheet-think { padding: 24px; }
   .sheet-think p { margin-top: 16px; }
   .marked { grid-template-columns: minmax(0, 1fr); gap: 16px; }

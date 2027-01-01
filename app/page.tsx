@@ -33,7 +33,7 @@ function WorkItem({ project: p, note }: { project: Project; note?: string }) {
       <Link href={p.href} aria-labelledby={`${id}-title`} aria-describedby={`${id}-role ${id}-out`}>
         <Panel href={p.href}>
           <div className="work-pic">
-            <Picture href={p.href} sizes="(max-width: 860px) calc(100vw - 48px), 60vw" />
+            <Picture href={p.href} sizes="(max-width: 600px) 100vw, (max-width: 860px) calc(100vw - 48px), 60vw" />
             {note && <span>{note}</span>}
           </div>
         </Panel>
