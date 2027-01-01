@@ -196,9 +196,10 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
   .strip-item { gap: 16px; margin-right: 32px; }
   .work { margin-bottom: 88px; }
   .work, .work:nth-child(-n + 2) { grid-column: span 6; }
-  .work-pic, .work:nth-child(-n + 2) .work-pic { height: auto; aspect-ratio: 1.1; }
+  /* A real height, not an aspect-ratio. Safari makes the subgrid row too short with an aspect-ratio, and the title goes under the picture. */
+  .work-pic, .work:nth-child(-n + 2) .work-pic { height: calc((var(--w) - 24px) / 2 / 1.1); }
   .work:nth-child(1) { grid-column: 1 / -1; }
-  .work:nth-child(1) .work-pic { aspect-ratio: 1.6; }
+  .work:nth-child(1) .work-pic { height: calc(var(--w) / 1.6); }
   #thoughts .wrap { grid-template-columns: minmax(0, 1fr); }
   .giant-think { margin-bottom: calc(var(--name) * 0.21 + var(--under)); }
   .sheet-think > p:not(.sheet-foot) { max-width: 34em; }
@@ -230,7 +231,7 @@ main:has(.home) + .foot a:focus-visible { outline-color: #fff; }
   .stick { --bar: 48px; }
   .stick + * { margin-top: -48px; }
   .work, .work:nth-child(-n + 2) { grid-column: 1 / -1; }
-  .work-pic, .work:nth-child(-n + 2) .work-pic { aspect-ratio: 1.15; }
+  .work-pic, .work:nth-child(-n + 2) .work-pic { height: calc(var(--w) / 1.15); }
   .sheet-think { padding: 24px; }
   .sheet-think p { margin-top: 16px; }
   .marked { grid-template-columns: minmax(0, 1fr); gap: 16px; }
